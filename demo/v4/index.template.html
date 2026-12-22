@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111513">
+  <meta name="description" content="Год в галопе — интерактивный отчёт проектного офиса за 2026 год: дашборды, люди, проекты и финишная прямая.">
+  <title>Год в галопе — 2026</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">К содержанию</a>
+  <!-- ICON_SPRITE -->
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-goto="team" aria-label="Год в галопе — на обзор года">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><use href="#horseshoe"></use></svg>
+      </span>
+      <span class="brand-copy"><strong>Год в галопе</strong><small>проектный офис · 2026</small></span>
+    </button>
+    <nav class="mainnav" aria-label="Основная навигация">
+      <button class="nav-btn" type="button" data-goto="team">Обзор года</button>
+      <div class="crew-menu" id="crewMenu">
+        <button class="nav-btn" type="button" id="crewBtn" aria-expanded="false" aria-controls="crewDropdown">
+          Экипаж <span class="count">9</span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8l4-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="crew-dropdown" id="crewDropdown" role="menu" aria-label="Участники года"><div id="crewOptions" style="display:contents"></div></div>
+      </div>
+      <button class="nav-btn" type="button" data-goto="personal">Вне трассы</button>
+      <button class="nav-btn" type="button" data-goto="final">Финал</button>
+    </nav>
+    <div class="top-actions">
+      <span class="season-pill"><i></i>сезон 2026</span>
+      <button class="round-btn" id="fullscreenBtn" type="button" aria-label="Открыть на весь экран" title="Во весь экран (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <noscript><div style="padding:40px;text-align:center;font-weight:700">Для интерактивного отчёта нужен JavaScript. Откройте файл в Chrome, Edge или Firefox.</div></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

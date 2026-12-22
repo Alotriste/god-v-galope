@@ -1,0 +1,17 @@
+﻿# Internal working materials — not part of the public showcase
+/ТЗ_*
+/build_tz.py
+/make_cover.py
+/assets/
+/demo/_v1/
+/demo/v2/
+/demo/v3/
+
+# Local tools and caches
+/_work/
+/_pub_profile/
+*.chrome-profile*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

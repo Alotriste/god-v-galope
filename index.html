@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d6ff3f">
+  <meta name="description" content="Год в галопе — интерактивный годовой отчёт проектного офиса: живые дашборды, рисованные лошади, личные отчёты и шаблоны.">
+  <title>Год в галопе — интерактивный годовой отчёт</title>
+  <style>
+    @font-face{font-family:'Manrope';src:url('demo/v4/assets/fonts/manrope-cyrillic.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:'Manrope';src:url('demo/v4/assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    :root{--ink:#111513;--paper:#f3f0e6;--lime:#d6ff3f;--blue:#3155ff;--orange:#ff8a4c;--cyan:#63e2ff;--pink:#ff9ed2;--violet:#a996ff;--mint:#59e6a8;--muted:#62685f;--line:rgba(17,21,19,.12);--wrap:1540px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope','Segoe UI',system-ui,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    h1,h2,h3,p{margin:0}
+    .wrap{width:min(var(--wrap),calc(100vw - 88px));margin-inline:auto}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+    .mark{width:43px;height:43px;border-radius:14px;background:var(--ink);color:var(--lime);display:grid;place-items:center;transform:rotate(-5deg);transition:transform .3s}
+    .brand:hover .mark{transform:rotate(4deg) scale(1.04)}
+    .mark svg{width:26px;height:26px;fill:none}
+    .brand strong{display:block;font-size:14px;font-weight:800;letter-spacing:.085em;text-transform:uppercase}
+    .brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+    .head-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(17,21,19,.18);border-radius:999px;padding:9px 14px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+    .head-chip i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+    .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:38px;background:var(--lime);border-radius:0 0 54px 54px;padding:64px 56px 88px;margin-bottom:64px}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(17,21,19,.3) 1.05px,transparent 1.15px);background-size:23px 23px;opacity:.48;mask-image:linear-gradient(110deg,transparent 8%,#000 72%,#000 100%)}
+    .hero::after{content:"";position:absolute;left:-240px;bottom:-580px;width:950px;height:800px;border-radius:50%;border:2px solid rgba(17,21,19,.12);pointer-events:none}
+    .copy{position:relative;z-index:2;min-width:0}
+    .art{min-width:0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 15px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+    h1{margin-top:28px;font-size:clamp(78px,10vw,180px);line-height:.81;font-weight:800;letter-spacing:-.077em;text-transform:uppercase}
+    h1 span{color:var(--blue)}
+    .lead{font-size:clamp(17px,1.42vw,23px);line-height:1.46;font-weight:500;max-width:630px;margin-top:32px;color:rgba(17,21,19,.82)}
+    .actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;padding:15px 22px 15px 25px;text-decoration:none;font-size:14px;font-weight:800;line-height:1;white-space:nowrap;transition:transform .22s,background .2s,box-shadow .22s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn .arrow{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;flex:none}
+    .btn-dark{background:var(--ink);color:#fff;box-shadow:0 12px 24px -15px rgba(17,21,19,.65)}
+    .btn-dark .arrow{background:var(--lime);color:var(--ink)}
+    .btn-outline{border:1.6px solid var(--ink);color:var(--ink)}
+    .btn-outline:hover{background:var(--ink);color:#fff}
+    .facts{display:flex;flex-wrap:wrap;gap:22px 30px;margin-top:38px}
+    .fact strong{display:block;font-size:31px;line-height:.9;font-weight:800;letter-spacing:-.055em}
+    .fact span{display:block;font-size:11px;font-weight:700;color:rgba(17,21,19,.62);margin-top:6px}
+    .art{position:relative;z-index:1;min-height:520px;display:flex;align-items:center;justify-content:center}
+    .disc{position:absolute;width:490px;height:490px;max-width:86%;aspect-ratio:1;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+    .disc::after{content:"";position:absolute;inset:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+    .orbit{position:absolute;width:565px;height:565px;max-width:96%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(17,21,19,.3)}
+    .frame{position:relative;z-index:2;width:min(540px,85%);aspect-ratio:1;border-radius:39px;border:4px solid var(--ink);background:var(--ink);overflow:hidden;transform:rotate(2.3deg);box-shadow:20px 22px 0 var(--ink)}
+    .frame img{width:100%;height:100%;object-fit:cover}
+    .frame-tag{position:absolute;z-index:3;left:30px;bottom:26px;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:10px 15px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .frame-tag i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+    .sticker{position:absolute;z-index:4;right:-4px;top:4px;width:150px;height:150px;border-radius:50%;background:var(--orange);border:2px solid var(--ink);box-shadow:6px 7px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase;font-size:10.5px;font-weight:800;line-height:1.16;letter-spacing:.05em;transform:rotate(8deg)}
+    .sticker strong{display:block;font-size:42px;line-height:.86;letter-spacing:-.07em;margin-bottom:5px}
+    .float{position:absolute;z-index:4;right:0;bottom:16px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:15px 18px;box-shadow:7px 8px 0 var(--blue);transform:rotate(-3deg)}
+    .float small{display:block;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .float strong{display:block;font-size:17px;line-height:1.15;letter-spacing:-.025em;margin-top:5px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}
+    .feature{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:300px;background:#fff;border:1px solid var(--line);border-radius:31px;padding:28px 29px 25px;text-decoration:none;transition:transform .28s cubic-bezier(.2,.75,.2,1),box-shadow .28s,border-color .28s}
+    .feature:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 28px 46px -32px rgba(17,21,19,.52)}
+    .feature::before{content:"";position:absolute;right:-55px;top:-75px;width:190px;height:190px;border-radius:50%;background:var(--tint);transition:transform .45s}
+    .feature:hover::before{transform:scale(1.16)}
+    .feature:nth-child(1){--tint:#fff0c9}
+    .feature:nth-child(2){--tint:#dce6ff}
+    .feature:nth-child(3){--tint:#d8f5ea}
+    .fnum{position:relative;z-index:1;display:inline-grid;place-items:center;width:41px;height:29px;border-radius:999px;background:var(--ink);color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.08em;align-self:flex-start}
+    .feature h3{position:relative;z-index:1;font-size:clamp(30px,2.4vw,41px);line-height:.96;font-weight:800;letter-spacing:-.052em;margin-top:31px}
+    .feature p{position:relative;z-index:1;font-size:14px;line-height:1.56;font-weight:500;color:rgba(17,21,19,.68);margin-top:13px;max-width:400px}
+    .flink{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;border-top:1px solid var(--line);padding-top:17px;margin-top:auto;padding-top:18px;font-size:12px;font-weight:800;letter-spacing:.03em}
+    .flink b{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px;transition:background .2s,color .2s,transform .25s}
+    .feature:hover .flink b{background:var(--blue);transform:rotate(-30deg)}
+    .note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:23px;padding:20px 25px;font-size:12.5px;line-height:1.5;font-weight:500;color:rgba(255,255,255,.67);margin-bottom:34px}
+    .note strong{color:var(--lime);font-weight:800;white-space:nowrap}
+    footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;font-weight:600;padding-bottom:32px}
+    @media (max-width:1280px){
+      .hero{padding:54px 36px 72px;gap:22px;border-radius:0 0 42px 42px}
+      .art{min-height:470px}
+      .disc{width:410px;height:410px}.orbit{width:480px;height:480px}
+      .sticker{width:132px;height:132px;font-size:9px}.sticker strong{font-size:36px}
+    }
+    @media (max-width:980px){
+      .wrap{width:calc(100vw - 40px)}
+      .head{padding:16px 0}
+      .hero{grid-template-columns:1fr;padding:38px 24px 48px;margin-bottom:38px}
+      h1{font-size:clamp(66px,19vw,132px)}
+      .lead{margin-top:24px}
+      .art{min-height:420px;margin-top:10px}
+      .disc{width:380px;height:380px}.orbit{width:430px;height:430px}
+      .frame{width:min(410px,78%)}
+      .cards{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
+      .feature{min-height:235px;padding:24px 23px 21px}
+      .feature h3{margin-top:22px}
+      .note{margin-bottom:24px}
+    }
+    @media (max-width:520px){
+      .head-chip{display:none}
+      .brand strong{font-size:12.5px}.brand small{font-size:9px}
+      .hero{padding:32px 20px 38px;border-radius:0 0 32px 32px}
+      .eyebrow{font-size:9px;padding:9px 12px}
+      h1{font-size:clamp(52px,15.4vw,80px);margin-top:22px}
+      .lead{font-size:16px}
+      .btn{padding:13px 17px 13px 20px;font-size:12.5px}
+      .facts{gap:16px 24px;margin-top:28px}.fact strong{font-size:26px}
+      .art{min-height:348px}
+      .disc{width:295px;height:295px}.orbit{width:340px;height:340px}.disc::after{inset:34px}
+      .frame{border-radius:29px;box-shadow:12px 14px 0 var(--ink)}
+      .sticker{width:102px;height:102px;right:-3px;font-size:7.5px}.sticker strong{font-size:28px}
+      .float{padding:11px 13px;border-radius:17px}.float strong{font-size:13.5px}.float small{font-size:7.5px}
+      .frame-tag{left:18px;bottom:17px;font-size:8px;padding:8px 10px}
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap head">
+    <a class="brand" href="index.html" aria-label="Год в галопе — на главную">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M17 14C17 38 23 54 32 54C41 54 47 38 47 14" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></span>
+      <span><strong>Год в галопе</strong><small>проектный офис · 2026</small></span>
+    </a>
+    <span class="head-chip"><i></i>интерактивный годовой отчёт</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="copy">
+        <span class="eyebrow"><i></i>проектный офис · итоги сезона</span>
+        <h1>Год<br>в галопе<span>.</span></h1>
+        <p class="lead">Отчёт команды, который хочется листать: девять характеров, рисованные лошади, живые дашборды, проекты и личные старты. Один файл — открывается сразу в браузере.</p>
+        <div class="actions">
+          <a class="btn btn-dark" href="demo/index.html">Смотреть готовый отчёт <span class="arrow">→</span></a>
+          <a class="btn btn-outline" href="templates/index.html">Смотреть шаблоны <span>↗</span></a>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>9</strong><span>человек в табуне</span></div>
+          <div class="fact"><strong>30</strong><span>рисованных иллюстраций</span></div>
+          <div class="fact"><strong>10</strong><span>интерактивных шаблонов</span></div>
+          <div class="fact"><strong>0</strong><span>установок и интернета</span></div>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="orbit"></div><div class="disc"></div>
+        <div class="frame"><img src="demo/v4/assets/art/scenes/team.svg" alt=""><span class="frame-tag"><i></i>один табун · 2026</span></div>
+        <div class="sticker"><strong>9</strong>лошадиных сил</div>
+        <div class="float"><small>Темп сезона</small><strong>32 события · 23 проекта</strong></div>
+      </div>
+    </section>
+
+    <section class="wrap cards" aria-label="Что внутри">
+      <a class="feature" href="demo/index.html">
+        <span class="fnum">01</span>
+        <h3>Готовый отчёт</h3>
+        <p>Обложка, «Пульс года», экипаж, портфель, лента событий, барьеры, личные старты и финал. Нажмите на имя менеджера — откроется его личный дашборд.</p>
+        <span class="flink">Открыть отчёт <b>→</b></span>
+      </a>
+      <a class="feature" href="templates/team/index.html">
+        <span class="fnum">02</span>
+        <h3>Личные дашборды</h3>
+        <p>У каждого из девяти менеджеров — свои акцент и лошадь, портфель проектов, «что сделано», фокус по проектам, подковы, хронология и отпуска с хобби.</p>
+        <span class="flink">Открыть общий шаблон <b>→</b></span>
+      </a>
+      <a class="feature" href="templates/index.html">
+        <span class="fnum">03</span>
+        <h3>Шаблоны</h3>
+        <p>Общий шаблон команды, девять именных личных шаблонов и пустой личный шаблон с подсказками. Всё автономно и готово к заполнению.</p>
+        <span class="flink">Все шаблоны <b>→</b></span>
+      </a>
+    </section>
+
+    <section class="wrap">
+      <div class="note"><strong>Это демо-пример.</strong><span>Цифры, цитаты, проекты и отпускные истории — вымышленные заглушки, чтобы показать дизайн и функциональность. Перед реальным показом их нужно заменить своими данными.</span></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Год в галопе · v4 · 2026</span>
+    <span>Иллюстрации — переработка Twemoji (CC BY 4.0) · шрифт Manrope (SIL OFL)</span>
+  </footer>
+</body>
+</html>

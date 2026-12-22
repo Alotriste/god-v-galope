@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111513">
+  <meta name="description" content="{{NAME}} — личный отчёт сезона 2026 в концепции «Год в галопе»: дашборд, подковы и хронология.">
+  <title>{{NAME}} — личный отчёт · Год в галопе</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">К содержанию</a>
+  <!-- ICON_SPRITE -->
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#view-manager" aria-label="Год в галопе — к началу личного отчёта">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><use href="#horseshoe"></use></svg>
+      </span>
+      <span class="brand-copy"><strong>Год в галопе</strong><small>личный отчёт · 2026</small></span>
+    </a>
+    <nav class="mainnav manager-nav" aria-label="Разделы личного отчёта">
+      <a class="nav-btn" href="#profile-{{ID}}">Дашборд</a>
+      <a class="nav-btn" href="#projects-{{ID}}">Проекты</a>
+      <a class="nav-btn" href="#achievements-{{ID}}">Подковы</a>
+      <a class="nav-btn" href="#storyline-{{ID}}">Хронология</a>
+      <a class="nav-btn" href="#offtime-{{ID}}">Вне трассы</a>
+    </nav>
+    <div class="top-actions">
+      <span class="season-pill"><i></i>сезон 2026</span>
+      <button class="round-btn" id="fullscreenBtn" type="button" aria-label="Открыть на весь экран" title="Во весь экран (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <noscript><div style="padding:40px;text-align:center;font-weight:700">Для интерактивного отчёта нужен JavaScript. Откройте файл в Chrome, Edge или Firefox.</div></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
