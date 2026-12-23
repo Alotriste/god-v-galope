@@ -91,9 +91,17 @@ async function go(viewId, selector=null, offset=18){
   await go('p02','#storyline-p02',100); await shot('live-33-danil-work-event.png');
   console.log('danil-event', await evaluate(`JSON.stringify([...document.querySelectorAll('#view-p02 #storyline-p02 .event-card')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()))`));
   await go('p05','#timelog-p05',100); await shot('live-34-lobodina-timelog.png');
-  console.log('timelog-p05', await evaluate(`JSON.stringify({records:document.querySelectorAll('#timelog-p05 .log-record').length,open:document.querySelector('#timelog-p05 .log-record')?.open,hours:document.querySelector('#timelog-p05 .log-hours')?.innerText,comment:document.querySelector('#timelog-p05 .log-comment')?.innerText.length})`));
+  console.log('timelog-p05-closed', await evaluate(`JSON.stringify({open:document.querySelector('#timelog-p05 .log-record--year').open,summary:document.querySelector('#timelog-p05 .log-record--year > summary').innerText.replace(/\\s+/g,' ').trim()})`));
+  await evaluate(`document.querySelector('#timelog-p05 .log-record--year > summary').click()`); await sleep(350); await shot('live-41-lobodina-timelog-expanded.png');
+  console.log('timelog-p05-opened', await evaluate(`JSON.stringify({open:document.querySelector('#timelog-p05 .log-record--year').open,task:document.querySelector('#timelog-p05 .log-task-detail strong')?.innerText,activity:document.querySelector('#timelog-p05 .log-facts span:nth-child(3)')?.innerText.replace(/\\s+/g,' ').trim()})`));
   await go('p07','#timelog-p07',100); await shot('live-35-yaroslav-timelog.png');
-  console.log('timelog-p07', await evaluate(`JSON.stringify({records:document.querySelectorAll('#timelog-p07 .log-record').length,task:document.querySelector('#timelog-p07 .log-task')?.innerText,hours:document.querySelector('#timelog-p07 .log-hours')?.innerText})`));
+  console.log('timelog-p07-closed', await evaluate(`JSON.stringify({open:document.querySelector('#timelog-p07 .log-record--year').open,summary:document.querySelector('#timelog-p07 .log-record--year > summary').innerText.replace(/\\s+/g,' ').trim()})`));
+  await evaluate(`document.querySelector('#timelog-p07 .log-record--year > summary').click()`); await sleep(350); await shot('live-42-yaroslav-timelog-expanded.png');
+  console.log('timelog-p07-opened', await evaluate(`JSON.stringify({task:document.querySelector('#timelog-p07 .log-task-detail strong')?.innerText,comment:document.querySelector('#timelog-p07 .log-comment')?.innerText})`));
+  await go('p03','#timelog-p03',100); await shot('live-43-ruslan-zero-hours.png');
+  console.log('timelog-p03-zero', await evaluate(`JSON.stringify({hours:document.querySelector('#timelog-p03 .log-hours')?.innerText.replace(/\\s+/g,' ').trim(),open:document.querySelector('#timelog-p03 .log-record--year').open})`));
+  await evaluate(`document.querySelector('#timelog-p03 .log-record--year > summary').click()`); await sleep(300);
+  console.log('timelog-p03-zero-open', await evaluate(`document.querySelector('#timelog-p03 .year-log-empty')?.innerText.replace(/\\s+/g,' ').trim()`));
   await go('p09','#offtime-p09',100); await shot('live-36-margarita-offtime.png');
   // раскрываем список трудозатрат в «Что уже собрано»
   await go('team','#coverage',80);

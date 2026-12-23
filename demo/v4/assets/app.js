@@ -552,38 +552,49 @@ function renderTimelineSection(){
   </section>`;
 }
 
-/* ---------- трудозатраты: раскрываемые записи ---------- */
-function timelogEntry(row, i, opts = {}){
-  const open = opts.open ? ' open' : '';
+/* ---------- списанные часы за весь год: раскрываемые записи ---------- */
+function timelogDetail(row, cls = ''){
   const comment = row.comment ? `<div class="log-comment">${escapeHtml(row.comment)}</div>` : `<div class="log-comment log-comment--empty">Без комментария</div>`;
-  return `<details class="log-record"${open} data-log-entry>
-    <summary class="log-summary">
+  return `<div class="log-body${cls ? ' ' + cls : ''}">
+    <div class="log-task-detail"><small>На что списаны часы</small><strong>${escapeHtml(row.task)}</strong></div>
+    <div class="log-facts">
+      <span><small>Проект</small>${escapeHtml(row.project)}</span>
+      <span><small>Дата</small>${escapeHtml(row.date)}</span>
+      <span><small>Деятельность</small>${escapeHtml(row.activity)}</span>
+      <span><small>Сотрудник</small>${escapeHtml(row.user)}</span>
+    </div>
+    <div class="log-comment-wrap"><div class="log-comment-label">Комментарий из выгрузки</div>${comment}</div>
+    ${row.source ? `<div class="log-source">Источник: ${escapeHtml(row.source)}</div>` : ''}
+  </div>`;
+}
+function timelogEntry(row){
+  return `<details class="log-record" data-log-entry>
+    <summary class="log-summary" aria-label="${fmtHours(row.hours)} ч — раскрыть, на что списаны часы">
       <span class="log-hours"><strong>${fmtHours(row.hours)}</strong><small>ч</small></span>
-      <span class="log-main"><span class="log-meta-line">${escapeHtml(row.date)} · ${escapeHtml(row.project)}</span><span class="log-task">${escapeHtml(row.task)}</span></span>
       <span class="log-toggle" aria-hidden="true">+</span>
     </summary>
-    <div class="log-body">
-      <div class="log-facts">
-        <span><small>Проект</small>${escapeHtml(row.project)}</span>
-        <span><small>Дата</small>${escapeHtml(row.date)}</span>
-        <span><small>Деятельность</small>${escapeHtml(row.activity)}</span>
-        <span><small>Сотрудник</small>${escapeHtml(row.user)}</span>
-      </div>
-      <div class="log-comment-wrap"><div class="log-comment-label">Комментарий из выгрузки</div>${comment}</div>
-      ${row.source ? `<div class="log-source">Источник: ${escapeHtml(row.source)}</div>` : ''}
-    </div>
+    ${timelogDetail(row)}
   </details>`;
 }
 function renderTimelog(p){
   const t = p.timelog;
   const rows = (t && t.rows) || [];
-  if (!rows.length) return '';
+  const hours = t ? Number(t.hours) || 0 : 0;
+  const note = rows.length
+    ? `В файле трудозатрат — ${rows.length} ${plural(rows.length,['запись','записи','записей'])} на ${fmtHours(hours)} ч. Пока видно только число часов: раскрой карточку, чтобы узнать, на что они списаны.`
+    : 'В выгрузке трудозатрат за год — 0 ч. Раскрой карточку, чтобы убедиться.';
   return `<section class="section timelog-section" id="timelog-${p.id}">
     <div class="section-head section-head--compact">
-      <div><span class="eyebrow"><span class="idx">трудозатраты</span>куда ушли часы</span><h2 class="display-title">Часы <em>в выгрузке</em></h2></div>
-      <p class="section-note">В файле трудозатрат — ${rows.length} ${plural(rows.length,['запись','записи','записей'])} на ${fmtHours(t.hours)} ч. Это все часы участника в выгрузке: раскрой запись, чтобы увидеть задачу, активность и комментарий.</p>
+      <div><span class="eyebrow"><span class="idx">трудозатраты</span>списанные часы за весь год</span><h2 class="display-title">Списанные часы <em>за весь год</em></h2></div>
+      <p class="section-note">${note}</p>
     </div>
-    <div class="timelog-list">${rows.map((row,i) => timelogEntry(row,i,{open:true})).join('')}</div>
+    <details class="log-record log-record--year reveal" data-year-log>
+      <summary class="log-summary year-log-summary" aria-label="${fmtHours(hours)} ч — раскрыть подробности">
+        <span class="log-hours"><strong>${fmtHours(hours)}</strong><small>ч</small></span>
+        <span class="log-toggle" aria-hidden="true">+</span>
+      </summary>
+      ${rows.length ? rows.map(r => timelogDetail(r, 'year-log-entry')).join('') : '<div class="log-body year-log-empty"><strong>0 часов за весь год.</strong><span>За целый год — ни одного списанного часа. Совсем ничего.</span></div>'}
+    </details>
   </section>`;
 }
 
@@ -597,14 +608,14 @@ function renderCoverage(){
   const noTimelog = people.filter(p => !p.timelog).map(p => p.name);
   const logRows = people.flatMap(p => (p.timelog && p.timelog.rows) ? p.timelog.rows : []);
   const timelogExtra = logRows.length ? `<details class="coverage-log">
-    <summary><span>Раскрыть, куда списаны часы</span><b>${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} · ${fmtHours(TOTAL_TIMELOG_HOURS)} ч</b></summary>
-    <div class="coverage-log-list">${logRows.map((r,i) => timelogEntry(r,i)).join('')}</div>
+    <summary><span>Раскрыть, куда списаны часы за весь год</span><b>${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} · ${fmtHours(TOTAL_TIMELOG_HOURS)} ч</b></summary>
+    <div class="coverage-log-list">${logRows.map(r => timelogEntry(r)).join('')}</div>
   </details>` : '';
   const cards = [
     {num:'01', title:'Авторские задачи', text:`${TOTAL_TASKS} задач, ${TOTAL_CLOSED} закрыто. Выгрузки загружены по ${TASKS_FILLED} из ${people.length} менеджеров.${noTasks.length ? ` Задачи из Redmine не выгружались: ${noTasks.join(', ')} (файл пустой).` : ''}`, foot:`${TASKS_FILLED} / ${people.length} · выгрузки задач`, filled:TASKS_FILLED, color:'#d6ff3f'},
     {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} авторская карточка о сборке отчёта` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
     {num:'03', title:'Личные события', text:`Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
-    {num:'04', title:'Трудозатраты', text:`Всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' По остальным данных пока нет.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
+    {num:'04', title:'Списанные часы за весь год', text:`В выгрузке всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' У остальных — 0&nbsp;ч.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
   ];
   return `<section class="barriers-band" id="coverage">
     <div class="section-head">
@@ -851,7 +862,7 @@ function renderDataCard(p,i){
       ${row(!!ts, 'Задачи', ts ? `${ts.total} · ${ts.closed} закрыто` : 'не выгружались')}
       ${row((p.kpi || []).length > 0, 'Достижения', (p.kpi || []).length ? `${p.kpi.length} шт.` : 'пока нет')}
       ${row(stories > 0, 'Личные события', stories > 0 ? `${stories} шт.` : 'ещё не прислали')}
-      ${row(!!p.timelog, 'Трудозатраты', p.timelog ? `${fmtHours(p.timelog.hours)} ч` : '—')}
+      ${row(!!p.timelog, 'Списанные часы', `${fmtHours(p.timelog ? p.timelog.hours : 0)} ч`)}
     </span>
     <span class="dmap-foot"><span>Открыть дашборд</span><b>→</b></span>
   </button>`;
@@ -879,7 +890,7 @@ function renderFinal(){
     <p>Спасибо за год. Спасибо, что были в седле. Дальше — только вперёд.</p>
     <div class="lineup">${people.map(p => `<button class="lineup-person" type="button" data-goto="${p.id}" style="--accent:${styleOf(p.id).accent}" aria-label="Открыть профиль: ${p.name}"><span class="lineup-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span class="lineup-name">${p.name}</span><span class="lineup-num">№ ${p.num}</span></button>`).join('')}</div>
     <div class="closing-actions"><button class="btn btn-lime" type="button" data-goto="team">К началу <span class="btn-ic">↑</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные истории <span>↗</span></button></div>
-    <details class="photo-credits"><summary>Иллюстрации, источники и лицензии</summary><ul>${credits}</ul><small>Иллюстрации лошадей — рисованные векторные переработки Twemoji (Twitter/X, CC BY 4.0): изменены цвета и пропорции сцен, добавлены плакатные фоны, обложки и сюжеты. Шрифт Manrope — SIL OFL. Иконки — <a href="https://fontawesome.com/license/free" target="_blank" rel="noreferrer">Font Awesome Free 6.7.2</a>, CC BY 4.0, и собственная подкова проекта.<br>Источники живых данных: годовой отчёт УРИТ за 2026 год, матрица личного вклада сотрудников, выгрузки авторских задач, личные события и трудозатраты из папки «Отчеты за 2026». Там, где данных пока нет, интерфейс честно показывает «ещё собирается».</small></details>
+    <details class="photo-credits"><summary>Иллюстрации, источники и лицензии</summary><ul>${credits}</ul><small>Иллюстрации лошадей — рисованные векторные переработки Twemoji (Twitter/X, CC BY 4.0): изменены цвета и пропорции сцен, добавлены плакатные фоны, обложки и сюжеты. Шрифт Manrope — SIL OFL. Иконки — <a href="https://fontawesome.com/license/free" target="_blank" rel="noreferrer">Font Awesome Free 6.7.2</a>, CC BY 4.0, и собственная подкова проекта.<br>Источники живых данных: годовой отчёт УРИТ за 2026 год, матрица личного вклада сотрудников, выгрузки авторских задач, личные события и списанные часы из папки «Отчеты за 2026». Там, где данных пока нет, интерфейс честно показывает «ещё собирается».</small></details>
     <div class="credits">Год в галопе · живые данные 2026 · рисованные лошади</div>
   </section>`;
 }
