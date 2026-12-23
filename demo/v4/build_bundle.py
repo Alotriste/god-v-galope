@@ -57,7 +57,12 @@ def main() -> None:
         p = assets / name.removeprefix("assets/")
         js = js.replace(name, data_uri(p, "image/svg+xml"))
         print("art  ", name, p.stat().st_size)
-    if re.search(r"assets/art/[a-z0-9/_-]+\.svg", js):
+    photos = sorted(set(re.findall(r"assets/photos/[a-z0-9/_-]+\.jpe?g", js)))
+    for name in photos:
+        p = assets / name.removeprefix("assets/")
+        js = js.replace(name, data_uri(p, "image/jpeg"))
+        print("photo", name, p.stat().st_size)
+    if re.search(r"assets/(?:art/[a-z0-9/_-]+\.svg|photos/[a-z0-9/_-]+\.jpe?g)", js):
         raise SystemExit("Остались невстроенные ссылки на изображения")
     js = js.replace("</script", "<\\/script")
 

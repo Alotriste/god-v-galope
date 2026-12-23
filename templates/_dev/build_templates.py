@@ -54,10 +54,11 @@ def embed_art_refs(js: str) -> str:
         p = ASSETS / rel.removeprefix('assets/')
         if not p.exists():
             raise SystemExit(f'Missing art: {p}')
-        return data_uri(p, 'image/svg+xml')
-    js = re.sub(r'assets/art/[a-z0-9/_-]+\.svg', repl, js)
-    if 'assets/art/' in js:
-        raise SystemExit('Unembedded art references remain')
+        mime = 'image/svg+xml' if p.suffix.lower() == '.svg' else 'image/jpeg'
+        return data_uri(p, mime)
+    js = re.sub(r'assets/(?:art/[a-z0-9/_-]+\.svg|photos/[a-z0-9/_-]+\.jpe?g)', repl, js)
+    if re.search(r'assets/(?:art/|photos/)', js):
+        raise SystemExit('Unembedded image references remain')
     return js
 
 
@@ -65,8 +66,7 @@ def js_const(name: str, value) -> str:
     return f'const {name} = {json.dumps(value, ensure_ascii=False, indent=2)};'
 
 
-def data_block(person_ids: list[str], data: dict, art: dict, avatars: dict, covers: dict, media: dict,
-               ach_counts: dict, team_size: int, heading: str, featured: dict | None = None) -> str:
+def data_block(heading: str, data: dict, art: dict, avatars: dict, covers: dict, media: dict) -> str:
     """Собрать редактируемый блок данных для автономной страницы."""
     orig = (ASSETS / 'data.js').read_text(encoding='utf-8')
     a = orig.index('/* --------------------------------------------------------------------------\n   Утилиты')
@@ -81,8 +81,6 @@ def data_block(person_ids: list[str], data: dict, art: dict, avatars: dict, cove
         '',
         utils,
         '',
-        js_const('FEATURED', featured) if featured is not None else 'const FEATURED = {};',
-        '',
         js_const('ART', art),
         js_const('AVATARS', avatars),
         js_const('COVERS', covers),
@@ -94,24 +92,21 @@ def data_block(person_ids: list[str], data: dict, art: dict, avatars: dict, cove
     return '\n'.join(lines)
 
 
-def manager_source(person: dict, heading: str, ach_counts: dict, team_size: int) -> tuple[str, dict]:
+def manager_source(person: dict, heading: str) -> tuple[str, dict]:
     pid = person['id']
     data = {
+        'year': DATA.get('year', 2026),
         'team': DATA['team'],
-        'achievements': {k: DATA['achievements'][k] for k in person['achievements']},
         'people': [person],
+        'projects': person.get('projects', []),
         'teamEvents': [],
-        'barriers': [],
-        'nominations': [],
-        'achCounts': {k: ach_counts[k] for k in person['achievements']},
-        'teamSize': team_size,
     }
-    return data_block([pid], data, {pid: DEMO['ART'][pid]}, {}, {}, {}, ach_counts, team_size, heading), data
+    return data_block(heading, data, {pid: DEMO['ART'][pid]}, {}, {}, {}), data
 
 
-def render_manager(person: dict, *, template_path: Path, heading: str, ach_counts: dict, team_size: int) -> str:
+def render_manager(person: dict, *, template_path: Path, heading: str) -> str:
     pid = person['id']
-    source, _ = manager_source(person, heading, ach_counts, team_size)
+    source, _ = manager_source(person, heading)
     template = template_path.read_text(encoding='utf-8')
     icons = (ASSETS / 'icons.svg').read_text(encoding='utf-8').strip()
     page = template.replace('<!-- ICON_SPRITE -->', icons)
@@ -138,7 +133,7 @@ def render_manager(person: dict, *, template_path: Path, heading: str, ach_count
 
 
 def placeholder_person() -> dict:
-    return {
+    p = {
         'id': 'p01', 'num': '01', 'name': 'Имя Фамилия', 'navSub': 'направление',
         'role': 'Должность · направление',
         'breed': 'Порода-метафора', 'coat': 'цвет характера', 'coatHex': '#d6ff3f',
@@ -193,6 +188,12 @@ def placeholder_person() -> dict:
              'highlights': ['Личная победа года'], 'tags': ['хобби', 'вдохновение']},
         ],
     }
+    p.update({
+        'fullName': 'Имя Фамилия',
+        'highlight': {'label': 'Главное в работе', 'text': 'Коротко опишите главный результат года.'},
+        'kpi': [], 'taskStats': None, 'lifeEvents': [], 'timelog': None, 'h1Report': '',
+    })
+    return p
 
 
 def placeholder_team() -> tuple[dict, dict]:
@@ -272,19 +273,12 @@ def placeholder_team() -> tuple[dict, dict]:
 def build_team_template() -> None:
     team_dir = TEMPLATES / 'team'
     team_dir.mkdir(parents=True, exist_ok=True)
-    data, featured = DATA, DEMO['FEATURED']
     app = (ASSETS / 'app.js').read_text(encoding='utf-8')
-    app = app.replace('Год в галопе · v4 · рисованные лошади · демо-данные · 2026',
-                      'Год в галопе · шаблон общего отчёта · v4')
     template = (V4 / 'index.template.html').read_text(encoding='utf-8')
     page = template.replace('<!-- ICON_SPRITE -->', (ASSETS / 'icons.svg').read_text(encoding='utf-8').strip())
-    page = page.replace('<title>Год в галопе — 2026</title>', '<title>Год в галопе — общий шаблон</title>')
-    page = page.replace('<meta name="description" content="Год в галопе — интерактивный отчёт проектного офиса за 2026 год: дашборды, люди, проекты и финишная прямая.">',
-                        '<meta name="description" content="Общий шаблон интерактивного годового отчёта «Год в галопе»: замените демо-данные своими.">')
+    page = page.replace('<title>Год в галопе — 2026</title>', '<title>Год в галопе — 2026 · живые данные</title>')
     page = page.replace('<link rel="stylesheet" href="assets/styles.css">', '<style>\n' + css_inline() + '\n</style>')
-    js = data_block([p['id'] for p in data['people']], data, DEMO['ART'], DEMO['AVATARS'], DEMO['COVERS'],
-                    DEMO['MEDIA'], DEMO['ACH_COUNTS'], len(data['people']),
-                    'ОБЩИЙ ШАБЛОН · ПРИМЕР ЗАПОЛНЕНИЯ ПО КАЖДОМУ МЕНЕДЖЕРУ', featured=featured) + '\n' + app
+    js = data_block('ОБЩИЙ ОТЧЁТ · ЖИВЫЕ ДАННЫЕ 2026', DATA, DEMO['ART'], DEMO['AVATARS'], DEMO['COVERS'], DEMO['MEDIA']) + '\n' + app
     js = embed_art_refs(js).replace('</script', '<\\/script')
     old = '<script src="assets/data.js"></script>\n  <script src="assets/app.js"></script>'
     assert old in page
@@ -294,7 +288,6 @@ def build_team_template() -> None:
     out = team_dir / 'index.html'
     out.write_text(page, encoding='utf-8')
     print('team   ', out.relative_to(ROOT), out.stat().st_size)
-
 
 HUB_CSS = r"""
 .hub-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0;flex-wrap:wrap}
@@ -364,7 +357,7 @@ def build_hub() -> None:
             f'<span class="hub-avatar"><img src="{av}" alt=""></span>'
             f'<span class="hub-name">{html.escape(p["name"])}</span>'
             f'<span class="hub-role">{html.escape(p["role"])}</span>'
-            f'<span class="hub-foot"><span>Личный шаблон</span><span>открыть →</span></span></a>'
+            f'<span class="hub-foot"><span>Личный дашборд</span><span>открыть →</span></span></a>'
         )
     cards.append(
         '<a class="hub-card hub-card--blank" href="managers/manager-template.html" style="--accent:#d6ff3f;--tint:#efffc0">'
@@ -381,7 +374,7 @@ def build_hub() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#d6ff3f">
   <meta name="description" content="Шаблоны интерактивного годового отчёта «Год в галопе»: общий отчёт и личные шаблоны для каждого менеджера.">
-  <title>Шаблоны — Год в галопе</title>
+  <title>Отчёт и шаблоны — Год в галопе</title>
   <style>{css}</style>
 </head>
 <body>
@@ -389,36 +382,36 @@ def build_hub() -> None:
   {icons}
   <div class="wrap">
     <header class="hub-head">
-      <a class="hub-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#horseshoe"></use></svg></span>Год в галопе · шаблоны</a>
+      <a class="hub-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#horseshoe"></use></svg></span>Год в галопе · 2026</a>
       <a class="hub-head-link" href="../demo/index.html">Смотреть готовый отчёт ↗</a>
     </header>
   </div>
   <main id="main">
     <section class="hub-hero">
       <div class="wrap">
-        <span class="eyebrow"><span class="idx">v4</span>шаблоны отчёта</span>
-        <h1>Тот же стиль.<br><em>Ваши данные.</em></h1>
-        <p class="hub-lead">Общий отчёт команды и девять личных шаблонов — по одному на каждого менеджера. Внутри — примеры заполнения: проекты и результаты, «что сделано», подковы, хронология и жизнь вне офиса. Открывайте, смотрите дашборды и заменяйте тексты своими.</p>
+        <span class="eyebrow"><span class="idx">2026</span>живые данные</span>
+        <h1>Живые данные.<br><em>Один отчёт.</em></h1>
+        <p class="hub-lead">Отчёт команды, собранный из реальных рабочих файлов: 37 проектов годового отчёта УРИТ, 372 авторские задачи, 69 личных достижений, 15 фотографий и истории, которыми уже поделились коллеги. Девять личных дашбордов — по одному на каждого менеджера.</p>
         <div class="hub-quick">
-          <a class="btn btn-dark" href="team/index.html">Открыть общий шаблон <span class="btn-ic">↘</span></a>
+          <a class="btn btn-dark" href="../demo/index.html">Смотреть готовый отчёт <span class="btn-ic">↘</span></a>
           <a class="btn btn-outline" href="managers/manager-template.html">Пустой личный шаблон <span>→</span></a>
         </div>
-        <p class="hub-note">Каждый файл автономный: интернет, сервер и установка не нужны.</p>
+        <p class="hub-note">Данные 2026 · часть историй ещё собирается · каждый файл автономный</p>
       </div>
     </section>
     <section class="hub-section">
       <div class="wrap">
         <div class="section-head">
-          <div><span class="eyebrow"><span class="idx">01</span>общий</span><h2 class="display-title">Шаблон <em>команды</em></h2></div>
-          <p class="section-note">Полный интерактивный отчёт: обложка, «Пульс года», экипаж, портфель, лента событий, барьеры, личные старты и финал.</p>
+          <div><span class="eyebrow"><span class="idx">01</span>общий</span><h2 class="display-title">Отчёт <em>команды</em></h2></div>
+          <p class="section-note">Живой интерактивный отчёт: 37 проектов (17 завершено, 20 в работе), 372 авторские задачи, 69 личных достижений, 15 фотографий, раскрываемые трудозатраты, карта данных и финал.</p>
         </div>
         <a class="hub-team" href="team/index.html">
           <span class="hub-team-media"><img src="{team_uri}" alt=""></span>
           <span class="hub-team-copy">
-            <span class="eyebrow"><span class="idx">team</span>общий шаблон</span>
+            <span class="eyebrow"><span class="idx">team</span>общий отчёт</span>
             <h3>Вся команда<br>в одном отчёте.</h3>
-            <p>Пример заполнения по каждому из девяти менеджеров: нажмите на карточку участника — откроется его личный дашборд с проектами, результатами, подковами, лентой года и историями вне офиса.</p>
-            <span class="hub-team-go">Открыть шаблон команды <span>→</span></span>
+            <p>Реальные проекты и задачи, личные достижения из матрицы вклада, хронология закрытых задач и события. Нажмите на карточку участника — откроется его личный дашборд.</p>
+            <span class="hub-team-go">Открыть общий отчёт <span>→</span></span>
           </span>
         </a>
       </div>
@@ -426,16 +419,16 @@ def build_hub() -> None:
     <section class="hub-section">
       <div class="wrap">
         <div class="section-head">
-          <div><span class="eyebrow"><span class="idx">02</span>личные</span><h2 class="display-title">Шаблоны <em>менеджеров</em></h2></div>
-          <p class="section-note">У каждого — свой акцент, рисованная лошадь, портфель проектов, результаты, хронология и личные истории. Это отдельные автономные файлы: внутри только данные этого менеджера.</p>
+          <div><span class="eyebrow"><span class="idx">02</span>личные</span><h2 class="display-title">Дашборды <em>менеджеров</em></h2></div>
+          <p class="section-note">У каждого — свой акцент, рисованная лошадь, реальные проекты, задачи, достижения, хронология и личные истории. Пустые состояния показывают, какие данные ещё собираются. Это отдельные автономные файлы: внутри только данные этого менеджера.</p>
         </div>
         <div class="hub-grid">{''.join(cards)}</div>
       </div>
     </section>
   </main>
   <footer class="wrap hub-foot-note">
-    <span>Год в галопе · v4 · рисованные лошади, общие и личные шаблоны</span>
-    <span>Как заполнять: <a href="README.md">templates/README.md</a> · Готовый пример: <a href="../demo/index.html">demo/index.html</a></span>
+    <span>Год в галопе · живые данные 2026 · рисованные лошади</span>
+    <span>Как читать и обновлять: <a href="README.md">templates/README.md</a> · Описание отчёта: <a href="../demo/README.md">demo/README.md</a></span>
   </footer>
 </body>
 </html>'''
@@ -452,15 +445,12 @@ def main() -> None:
     team_size = len(people)
     for person in people:
         heading = f"ЛИЧНЫЙ ОТЧЁТ · {person['name'].upper()} · {person['navSub'].upper()}"
-        page = render_manager(person, template_path=template_path, heading=heading,
-                              ach_counts=DEMO['ACH_COUNTS'], team_size=team_size)
+        page = render_manager(person, template_path=template_path, heading=heading)
         out = managers / f"{SLUGS[person['id']]}.html"
         out.write_text(page, encoding='utf-8')
         print('manager', out.relative_to(ROOT), out.stat().st_size)
     blank = placeholder_person()
-    page = render_manager(blank, template_path=template_path,
-                          heading='ЛИЧНЫЙ ШАБЛОН · ЗАПОЛНИТЕ ПОД СЕБЯ',
-                          ach_counts={'leader': 1, 'gold': 4, 'clean_run': 5, 'oats': 3}, team_size=9)
+    page = render_manager(blank, template_path=template_path, heading='ЛИЧНЫЙ ШАБЛОН · ЗАПОЛНИТЕ ПОД СЕБЯ')
     out = managers / 'manager-template.html'
     out.write_text(page, encoding='utf-8')
     print('blank  ', out.relative_to(ROOT), out.stat().st_size)

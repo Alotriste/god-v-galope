@@ -25,19 +25,24 @@ const PERSON_STYLE = {
 const styleOf = id => PERSON_STYLE[id] || {accent:'#d6ff3f', tint:'#efffc0'};
 
 const STATUS_META = {
-  done:{label:'Доведены', color:'#d6ff3f'},
-  live:{label:'Работают', color:'#63e2ff'},
-  work:{label:'В работе', color:'#ff9b52'}
+  done:{label:'Завершено', color:'#d6ff3f'},
+  work:{label:'В работе', color:'#ff9b52'},
+  live:{label:'Работают', color:'#63e2ff'}
 };
+const STATUS_KEYS = ['done','work'];
 const TYPE_STYLE = {
-  'Старт':{bg:'#3155ff', fg:'#ffffff'},
-  'Рывок':{bg:'#ff9b52', fg:'#111513'},
-  'Барьер':{bg:'#ff7498', fg:'#111513'},
-  'Финиш':{bg:'#d6ff3f', fg:'#111513'}
+  'Релиз':{bg:'#3155ff', fg:'#ffffff'},
+  'CR':{bg:'#ff9b52', fg:'#111513'},
+  'История':{bg:'#63e2ff', fg:'#111513'},
+  'Эпик':{bg:'#a996ff', fg:'#111513'},
+  'Баг':{bg:'#ff7498', fg:'#111513'},
+  'Ошибка':{bg:'#ff7498', fg:'#111513'},
+  'Задача':{bg:'#d6ff3f', fg:'#111513'},
+  'Процесс':{bg:'#59e6a8', fg:'#111513'}
 };
 const BARRIER_ACCENTS = ['#d6ff3f','#63e2ff','#ff9b52','#ff9ed2'];
 const AWARD_COLORS = ['#d6ff3f','#63e2ff','#ff9ed2','#ffb86b','#a996ff','#ffd84a'];
-const PROFILE_STATE_ORDER = ['done','live','work'];
+const PROFILE_STATE_ORDER = ['done','work'];
 const OFFTIME_KIND = {
   'Отпуск': {icon:'ic-route', bg:'var(--accent)'},
   'Хобби': {icon:'ic-heart', bg:'#63e2ff'},
@@ -64,32 +69,55 @@ function monthIndex(date){
   return MONTHS.indexOf(name);
 }
 function initials(name){ return String(name).trim().slice(0,1).toUpperCase(); }
+function escapeHtml(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function fmtHours(n){ n = Number(n) || 0; return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace('.', ','); }
+function photoCount(p){
+  const a = (p.offtime || []).reduce((n,x) => n + (Array.isArray(x.photos) ? x.photos.length : 0), 0);
+  const b = (p.lifeEvents || []).reduce((n,x) => n + (x && typeof x === 'object' && Array.isArray(x.photos) ? x.photos.length : 0), 0);
+  return a + b;
+}
 
-const RARITY_TOTALS = {gold:0, silver:0, bronze:0};
-people.forEach(p => p.achievements.forEach(id => { RARITY_TOTALS[rarityKey(achCount[id] || 0)]++; }));
 const STATUS_COUNTS = {done:0, live:0, work:0};
-Object.values(FEATURED).forEach(f => { STATUS_COUNTS[f.state] = (STATUS_COUNTS[f.state] || 0) + 1; });
-const TOTAL_EVENTS = people.reduce((sum,p) => sum + p.events.length, 0);
-const TOTAL_ACH = totalAch;
+projects.forEach(pr => { STATUS_COUNTS[pr.state] = (STATUS_COUNTS[pr.state] || 0) + 1; });
+const TOTAL_PROJECTS = projects.length;
+const TOTAL_KPI = people.reduce((sum,p) => sum + (p.kpi || []).length, 0);
+const KPI_FILLED = people.filter(p => (p.kpi || []).length).length;
+const MATRIX_KPI = people.reduce((sum,p) => sum + (p.kpi || []).filter(it => !it.custom).length, 0);
+const CUSTOM_KPI_COUNT = TOTAL_KPI - MATRIX_KPI;
+const KPI_FACTOR_COUNT = new Set(people.flatMap(p => (p.kpi || []).filter(it => !it.custom).map(it => it.num))).size;
+const TASKS_FILLED = people.filter(p => p.taskStats).length;
+const PERSONAL_FILLED = people.filter(p => p.personal).length;
+const TIMELOG_FILLED = people.filter(p => p.timelog).length;
+const TOTAL_TASKS = people.reduce((sum,p) => sum + (p.taskStats ? p.taskStats.total : 0), 0);
+const TOTAL_CLOSED = people.reduce((sum,p) => sum + (p.taskStats ? p.taskStats.closed : 0), 0);
+const TOTAL_PHOTOS = people.reduce((sum,p) => sum + photoCount(p), 0);
+const TOTAL_TIMELOG_HOURS = people.reduce((sum,p) => sum + (p.timelog ? p.timelog.hours : 0), 0);
+const TOTAL_ACH = TOTAL_KPI;
 
 /* ---------- данные графиков ---------- */
 function activityCounts(personId = 'all'){
-  const counts = Array(12).fill(0);
-  const list = personId === 'all' ? people.flatMap(p => p.events) : (PEOPLE_MAP[personId]?.events || []);
-  list.forEach(e => { const i = monthIndex(e.date); if (i >= 0) counts[i]++; });
-  return counts;
+  if (personId === 'all') return people.reduce((acc,p) => {
+    if (p.taskStats) p.taskStats.monthly.forEach((n,i) => { acc[i] += n; });
+    return acc;
+  }, Array(12).fill(0));
+  const p = PEOPLE_MAP[personId];
+  return p && p.taskStats ? p.taskStats.monthly.slice() : Array(12).fill(0);
 }
 function activitySummary(personId = 'all'){
   const counts = activityCounts(personId);
   const total = counts.reduce((a,b) => a + b, 0);
   const max = Math.max(1, ...counts);
   const tops = counts.map((n,i) => n === max && n > 0 ? i : -1).filter(i => i >= 0);
+  const p = personId === 'all' ? null : PEOPLE_MAP[personId];
+  if (p && !p.taskStats) return `${p.name}: ${p.taskStatsNote || 'выгрузка авторских задач пока не заполнена'}`;
+  if (total === 0) return `${p ? p.name + ': ' : 'Команда: '}закрытых задач в выгрузке пока нет`;
   if (personId === 'all') {
-    return `${total} ${plural(total,['событие','события','событий'])} в ленте года · пик — ${MONTHS_NOM[tops[0]]} (${max})`;
+    return `${total} ${plural(total,['закрытая задача','закрытые задачи','закрытых задач'])} в выгрузках · пик — ${MONTHS_NOM[tops[0]]} (${max})`;
   }
-  const p = PEOPLE_MAP[personId];
   const label = tops.length === 1 ? `пик — ${MONTHS_NOM[tops[0]]}` : `активнее всего — ${tops.map(i => MONTHS_NOM[i]).join(', ')}`;
-  return `${p.name}: ${total} ${plural(total,['событие','события','событий'])} · ${label}`;
+  return `${p.name}: ${total} ${plural(total,['закрытая задача','закрытые задачи','закрытых задач'])} · ${label}`;
 }
 function activityBars(personId = 'all'){
   const counts = activityCounts(personId);
@@ -107,14 +135,14 @@ function activityBars(personId = 'all'){
 
 /* ---------- личный дашборд: фокус по проектам ---------- */
 function profileFocusItems(p){
-  return (p.projects || [])
-    .map(pr => ({name:pr.name, count:(pr.done || []).length}))
-    .sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, 'ru'));
+  if (!p.taskStats) return [];
+  return p.taskStats.byProject.slice(0, 6).map(x => ({name:x.name, count:x.count}));
 }
 function profileFocusBars(p){
   const items = profileFocusItems(p);
+  if (!items.length) return `<div class="focus-empty">${p.taskStats ? 'В выгрузке пока нет задач по проектам.' : (p.taskStatsNote || 'Выгрузка авторских задач пока не заполнена — данные ещё собираются.')}</div>`;
   const max = Math.max(1, ...items.map(x => x.count));
-  return `<div class="focus-chart">${items.map((x,i) => `<div class="focus-row" title="${x.name}: ${x.count} ${plural(x.count,['шаг','шага','шагов'])}">
+  return `<div class="focus-chart">${items.map((x,i) => `<div class="focus-row" title="${x.name}: ${x.count} ${plural(x.count,['задача','задачи','задач'])}">
     <span class="focus-rank">${String(i + 1).padStart(2,'0')}</span>
     <span class="focus-label">${x.name}</span>
     <span class="focus-track"><i style="--w:${Math.max(8, Math.round(x.count / max * 100))}%"></i></span>
@@ -122,10 +150,13 @@ function profileFocusBars(p){
   </div>`).join('')}</div>`;
 }
 function profileFocusSummary(p){
+  if (!p.taskStats) return `${p.name}: ${p.taskStatsNote || 'выгрузка авторских задач пока не заполнена'}`;
   const items = profileFocusItems(p);
-  const total = items.reduce((sum,x) => sum + x.count, 0);
+  const total = p.taskStats.total;
+  const closed = p.taskStats.closed;
   const top = items[0];
-  return `${total} ${plural(total,['шаг','шага','шагов'])} по проектам${top ? ` · больше всего — ${top.name} (${top.count})` : ''}`;
+  const base = `${total} ${plural(total,['задача','задачи','задач'])} в выгрузке · ${closed} ${plural(closed,['закрыта','закрыты','закрыто'])}`;
+  return `${base}${top ? ` · больше всего — ${top.name} (${top.count})` : ''}`;
 }
 
 /* ---------- личный дашборд: портфель проектов ---------- */
@@ -149,12 +180,14 @@ function profileProjectCard(pr, i, p){
   const results = pr.results || [];
   const tags = pr.tags || [];
   const done = pr.done || [];
+  const description = pr.description || '';
   return `<article class="pf-card reveal" data-pf-card data-state="${state}" style="--delay:${i * 55}ms;--state-color:${meta.color}">
-    <div class="pf-card-top"><span class="pf-card-idx">проект ${String(i + 1).padStart(2,'0')}</span><span class="pf-state"><i></i>${pr.status || meta.label}</span></div>
+    <div class="pf-card-top"><span class="pf-card-idx">${pr.code ? '#' + pr.code : 'проект ' + String(i + 1).padStart(2,'0')}</span><span class="pf-state"><i></i>${pr.status || meta.label}</span></div>
     <h3 class="pf-name">${pr.name}</h3>
-    <div class="pf-meta"><span>${pr.role || ''}</span><span>${pr.period || ''}</span></div>
-    <p class="pf-desc">${pr.summary || ''}</p>
+    <div class="pf-meta"><span>${pr.role || (pr.ownersRaw ? 'Ответственный' : '')}</span><span>${pr.period || ''}</span></div>
+    ${pr.summary && !description ? `<p class="pf-desc">${pr.summary}</p>` : ''}
     ${done.length ? `<div class="pf-done"><div class="pf-done-title">Что сделано</div><ul>${done.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    ${description ? `<div class="pf-done pf-done--text"><div class="pf-done-title">Результат по годовому отчёту</div><p class="pf-report-text">${description}</p></div>` : ''}
     ${results.length ? `<div class="pf-results">${results.map(r => `<div class="pf-result"><strong>${r.value}</strong><span>${r.label}</span></div>`).join('')}</div>` : ''}
     ${tags.length ? `<div class="pf-tags">${tags.map(t => `<span>#${t}</span>`).join('')}</div>` : ''}
   </article>`;
@@ -167,7 +200,13 @@ function profileProjectCards(p, filter = 'all'){
 }
 function renderProfileProjects(p){
   const total = (p.projects || []).length;
-  if (!total) return '';
+  if (!total) return `<section class="section profile-projects" id="projects-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">портфель</span>мои проекты</span><h2 class="display-title">Мой <em>портфель</em></h2></div>
+      <p class="section-note">${p.projectsNote || 'В годовом отчёте УРИТ пока нет проектов, где этот участник указан ответственным.'}</p>
+    </div>
+    <div class="empty-panel"><div class="empty-panel-mark">${symbol('ic-route')}</div><div><h3>Портфель пока пуст</h3><p>${p.projectsEmptyText || p.projectsNote || 'В годовом отчёте УРИТ ещё нет проектов с этим ответственным. Если данные появятся — карточки проектов и фильтры заполнятся автоматически.'}</p></div></div>
+  </section>`;
   const counts = profileStateCounts(p);
   const doneEnd = (counts.done / total * 360).toFixed(1);
   const liveEnd = ((counts.done + counts.live) / total * 360).toFixed(1);
@@ -190,42 +229,68 @@ function renderProfileProjects(p){
 }
 
 /* ---------- личный дашборд: жизнь вне трассы ---------- */
+function photoButton(ph, cls = 'photo-thumb'){
+  const alt = escapeHtml(ph.alt || 'Фото из личного архива');
+  const pos = ph.position ? ` style="object-position:${escapeHtml(ph.position)}"` : '';
+  return `<button class="${cls}${ph.portrait ? ' ' + cls + '--portrait' : ''}" type="button" data-lightbox="${escapeHtml(ph.src)}" data-photo-caption="${alt}" aria-label="Открыть фото: ${alt}"><img src="${escapeHtml(ph.src)}" alt="${alt}" loading="lazy"${pos}></button>`;
+}
 function offtimeCard(item, i){
   const st = OFFTIME_KIND[item.kind] || OFFTIME_KIND['Хобби'];
   const isTrip = item.kind === 'Отпуск';
   const highlights = item.highlights || [];
   const tags = item.tags || [];
+  const photos = item.photos || [];
+  const hasFoot = highlights.length || (isTrip && item.days);
   return `<article class="offtime-card${isTrip ? ' offtime-card--trip' : ''} reveal" style="--kind-bg:${st.bg};--delay:${i * 60}ms">
     <div class="offtime-top">
       <span class="offtime-kind">${symbol(st.icon)}${item.kind}</span>
-      <span class="offtime-dates">${item.dates || ''}</span>
+      ${item.dates ? `<span class="offtime-dates">${item.dates}</span>` : ''}
     </div>
     <h3 class="offtime-title">${item.title}</h3>
-    <div class="offtime-place">${symbol('ic-route')}${item.place || ''}</div>
+    ${item.place ? `<div class="offtime-place">${symbol('ic-route')}${item.place}</div>` : ''}
     <p class="offtime-story">${item.story || ''}</p>
-    <div class="offtime-foot">
+    ${photos.length ? `<div class="offtime-gallery offtime-gallery--${photos.length === 1 ? 'single' : 'multi'}">${photos.map(ph => photoButton(ph, 'offtime-photo')).join('')}</div>` : ''}
+    ${hasFoot ? `<div class="offtime-foot">
       <div class="offtime-highlights">${highlights.map(h => `<span>${h}</span>`).join('')}</div>
       ${isTrip && item.days ? `<span class="offtime-days"><strong>${item.days}</strong>${plural(item.days,['день','дня','дней'])}</span>` : ''}
-    </div>
+    </div>` : ''}
     ${tags.length ? `<div class="offtime-tags">${tags.map(t => `<span>#${t}</span>`).join('')}</div>` : ''}
   </article>`;
 }
 function renderOfftime(p){
   const items = p.offtime || [];
-  if (!items.length) return '';
+  const life = (p.lifeEvents || []).map(x => typeof x === 'string' ? { text:x, photos:[] } : x);
+  if (!items.length && !life.length) return `<section class="section offtime-section" id="offtime-${p.id}">
+    <div class="offtime-band offtime-band--empty">
+      <div class="offtime-head">
+        <div><span class="eyebrow"><span class="idx">вне трассы</span>жизнь после работы</span><h2 class="display-title">Отдых <em>и хобби</em></h2></div>
+      </div>
+      <div class="empty-panel empty-panel--soft"><div class="empty-panel-mark">${symbol('ic-route')}</div><div><h3>Пока нет данных</h3><p>Личные события, поездки и хобби ещё не присланы. Как только информация появится, добавлю её в этот блок.</p></div></div>
+    </div>
+  </section>`;
   const trips = items.filter(x => x.kind === 'Отпуск');
   const days = trips.reduce((sum,x) => sum + (Number(x.days) || 0), 0);
+  const totalStories = items.length + life.length;
+  const totalPhotos = photoCount(p);
+  const kpis = [];
+  if (trips.length) kpis.push(`<div class="offtime-kpi"><strong>${trips.length}</strong><span>${plural(trips.length,['отпуск','отпуска','отпусков'])}</span></div>`);
+  if (days > 0) kpis.push(`<div class="offtime-kpi"><strong>${days}</strong><span>${plural(days,['день','дня','дней'])} в отпуске</span></div>`);
+  if (totalStories) kpis.push(`<div class="offtime-kpi"><strong>${totalStories}</strong><span>${plural(totalStories,['история','истории','историй'])}</span></div>`);
+  if (totalPhotos) kpis.push(`<div class="offtime-kpi offtime-kpi--photos"><strong>${totalPhotos}</strong><span>фото из архива</span></div>`);
   return `<section class="section offtime-section" id="offtime-${p.id}">
     <div class="offtime-band">
       <div class="offtime-head">
         <div><span class="eyebrow"><span class="idx">вне трассы</span>жизнь после работы</span><h2 class="display-title">Отдых <em>и хобби</em></h2></div>
-        <div class="offtime-kpis" aria-label="Итоги вне работы">
-          <div class="offtime-kpi"><strong>${trips.length}</strong><span>${plural(trips.length,['отпуск','отпуска','отпусков'])}</span></div>
-          <div class="offtime-kpi"><strong>${days}</strong><span>${plural(days,['день','дня','дней'])} вне офиса</span></div>
-          <div class="offtime-kpi"><strong>${items.length}</strong><span>${plural(items.length,['история','истории','историй'])}</span></div>
-        </div>
+        <div class="offtime-kpis" aria-label="Итоги вне работы">${kpis.join('')}</div>
       </div>
       <div class="offtime-grid">${items.map(offtimeCard).join('')}</div>
+      ${life.length ? `<div class="life-strip reveal">
+        <div class="life-strip-head"><span>Личные события года</span><b>${life.length}</b></div>
+        <ol class="life-list${life.some(x => (x.photos || []).length) ? ' life-list--photos' : ''}">${life.map((ev,i) => {
+          const photos = ev.photos || [];
+          return `<li class="life-item${photos.length ? ' has-photo' : ''}"><i class="life-index">${String(i + 1).padStart(2,'0')}</i><div class="life-entry"><span class="life-text">${ev.text || ''}</span>${photos.length ? `<div class="life-thumbs">${photos.map(ph => photoButton(ph, 'life-thumb')).join('')}</div>` : ''}</div></li>`;
+        }).join('')}</ol>
+      </div>` : ''}
     </div>
   </section>`;
 }
@@ -261,14 +326,14 @@ function iconArrow(){ return '→'; }
 /* ---------- team: hero ---------- */
 function renderTicker(){
   const items = [
-    `${people.length} лошадиных сил`,
-    `${TOTAL_ACH} ${plural(TOTAL_ACH,['подкова','подковы','подков'])}`,
-    `${TOTAL_EVENTS} ${plural(TOTAL_EVENTS,['событие','события','событий'])}`,
-    '23 проекта в портфеле',
-    `${DATA.barriers.length} барьера взяли`,
-    '3 года в Redmine',
-    '1 новая платформа',
-    '0 остановок на релизе'
+    `${TOTAL_PROJECTS} проектов в годовом отчёте`,
+    `${STATUS_COUNTS.done} завершено · ${STATUS_COUNTS.work} в работе`,
+    `${TOTAL_KPI} личных достижений`,
+    `${TOTAL_TASKS} задач в авторских выгрузках`,
+    `${TOTAL_CLOSED} задач закрыто`,
+    `${people.length} человек · один табун`,
+    `${PERSONAL_FILLED} из ${people.length} рассказали о личном`,
+    `${TASKS_FILLED} из ${people.length} выгрузок задач уже в отчёте`
   ];
   const group = `<div class="ticker-group">${items.map(t => `<span class="ticker-item"><i>✦</i>${t}</span>`).join('')}</div>`;
   return `<div class="ticker" aria-hidden="true"><div class="ticker-track">${group}${group}</div></div>`;
@@ -302,9 +367,9 @@ function renderHero(){
         </div>
         <div class="hero-sticker"><svg viewBox="0 0 64 64"><use href="#horseshoe"></use></svg><strong>${people.length}</strong>лошадиных сил</div>
         <div class="hero-float">
-          <small>Темп сезона</small>
-          <div class="hf-line"><strong>${TOTAL_EVENTS} ${plural(TOTAL_EVENTS,['событие','события','событий'])}</strong>${sparkline(counts)}</div>
-          <div class="hf-sub">от первого старта до финиша</div>
+          <small>Закрытые задачи · 2026</small>
+          <div class="hf-line"><strong>${TOTAL_CLOSED} ${plural(TOTAL_CLOSED,['закрыта','закрыты','закрыто'])}</strong>${sparkline(counts)}</div>
+          <div class="hf-sub">в авторских выгрузках команды</div>
         </div>
       </div>
     </div>
@@ -316,7 +381,7 @@ function renderActivityCard(){
   const options = `<option value="all"${state.activityPerson === 'all' ? ' selected' : ''}>вся команда</option>` + people.map(p => `<option value="${p.id}"${state.activityPerson === p.id ? ' selected' : ''}>${p.name} · ${p.navSub}</option>`).join('');
   return `<article class="card chart-card chart-activity reveal" style="--delay:90ms">
     <div class="chart-head">
-      <div><div class="over">Ритм года</div><h3>Активность по месяцам</h3></div>
+      <div><div class="over">Задачи года</div><h3>Закрытые задачи по месяцам</h3></div>
       <label class="select-pill">срез <select id="activityPerson" aria-label="Выбрать участника для графика">${options}</select></label>
     </div>
     <div class="activity-chart" id="activityChart" role="img" aria-label="${activitySummary(state.activityPerson)}">${activityBars(state.activityPerson)}</div>
@@ -324,14 +389,13 @@ function renderActivityCard(){
   </article>`;
 }
 function renderStatusCard(){
-  const total = Object.values(STATUS_COUNTS).reduce((a,b) => a + b, 0);
+  const total = TOTAL_PROJECTS;
   const doneEnd = (STATUS_COUNTS.done / total * 360).toFixed(1);
-  const liveEnd = ((STATUS_COUNTS.done + STATUS_COUNTS.live) / total * 360).toFixed(1);
-  const order = ['done','live','work'];
+  const order = STATUS_KEYS;
   return `<article class="card chart-status reveal" style="--delay:130ms">
     <div class="chart-head"><div><div class="over">Портфель</div><h3>Статус проектов</h3></div></div>
     <div class="status-body">
-      <div class="donut" style="--a:${doneEnd}deg;--b:${liveEnd}deg" aria-hidden="true"><div class="donut-center"><strong>${total}</strong><small>проектов</small></div></div>
+      <div class="donut" style="--a:${doneEnd}deg;--b:${doneEnd}deg" aria-hidden="true"><div class="donut-center"><strong>${total}</strong><small>проектов</small></div></div>
       <div class="status-legend" aria-label="Фильтр проектов по статусу">
         ${order.map(key => {
           const meta = STATUS_META[key];
@@ -340,27 +404,29 @@ function renderStatusCard(){
         }).join('')}
       </div>
     </div>
-    <div class="status-hint">Нажми на статус — покажу подходящие проекты в портфеле.</div>
+    <div class="status-hint">${STATUS_COUNTS.done} завершено · ${STATUS_COUNTS.work} в работе. Нажми на статус — покажу проекты в портфеле.</div>
   </article>`;
 }
 function renderQuarterlyLabel(){
   return `янв — дек 2026`;
 }
 function renderPulse(){
+  const mainCount = projects.filter(pr => pr.section === 'Основные задачи').length;
+  const otherCount = TOTAL_PROJECTS - mainCount;
   return `<section class="section" id="pulse">
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">01</span>дашборд</span><h2 class="display-title">Пульс <em>года</em></h2></div>
-        <p class="section-note">Не витрина достижений, а приборная панель сезона: темп, люди, проекты и то, что двигало команду вперёд.</p>
+        <p class="section-note">Живая приборная панель сезона: проекты и задачи из рабочих файлов, личные достижения из матрицы вклада и данные, которые уже собраны.</p>
       </div>
       <div class="bento">
         <article class="card kpi-main reveal">
           <div class="kpi-deco">${symbol('ic-gauge-high')}</div>
           <div>
-            <div class="card-label">Проектов в портфеле</div>
-            <div class="big-number">23</div>
-            <h3>проекта<br>в одном ритме</h3>
-            <p class="kpi-desc">От ЦР и «Чёрных списков» до VK Teams, Redmine и ИИ-ассистента.</p>
+            <div class="card-label">Проектов в годовом отчёте</div>
+            <div class="big-number">${TOTAL_PROJECTS}</div>
+            <h3>проектов<br>в одном ритме</h3>
+            <p class="kpi-desc">${STATUS_COUNTS.done} завершено и ${STATUS_COUNTS.work} в работе: ${mainCount} основных задач и ${otherCount} прочих — от Цифрового рубля и антифрода до Redmine, VK Teams и ИИ.</p>
           </div>
           <button class="card-link" type="button" data-filter-state="all" data-jump-projects="1"><span>Открыть портфель года</span><span>↗</span></button>
         </article>
@@ -373,20 +439,20 @@ function renderPulse(){
         </article>
         <article class="card kpi-horseshoes reveal" style="--delay:85ms">
           <div class="topline"><div class="card-label">Личные достижения</div><span class="sh-mark">${symbol('horseshoe')}</span></div>
-          <div class="big-number">${TOTAL_ACH}</div>
-          <h3>${plural(TOTAL_ACH,['подкова','подковы','подков'])} в табуне</h3>
+          <div class="big-number">${TOTAL_KPI}</div>
+          <h3>личных<br>достижений</h3>
           <div class="rarity-mini">
-            <span><i style="--c:#ffd43b"></i><b>${RARITY_TOTALS.gold}</b> золотых</span>
-            <span><i style="--c:#a8b8ff"></i><b>${RARITY_TOTALS.silver}</b> серебряных</span>
-            <span><i style="--c:#ff9d6c"></i><b>${RARITY_TOTALS.bronze}</b> бронзовых</span>
+            <span><i style="--c:#ffd43b"></i><b>${KPI_FILLED}</b> из ${people.length} заполнили</span>
+            <span><i style="--c:#a8b8ff"></i><b>${KPI_FACTOR_COUNT}</b> категорий</span>
+            <span><i style="--c:#59e6a8"></i><b>${MATRIX_KPI}</b> из матрицы</span>
           </div>
         </article>
         <article class="card kpi-barriers reveal" style="--delay:120ms">
-          <div class="card-label">Что было сложно</div>
-          <div class="big-number">${DATA.barriers.length}</div>
-          <h3>барьера<br>взяли</h3>
-          <p>без поиска виноватых и без остановки процесса</p>
-          <svg class="watermark" viewBox="0 0 640 512" aria-hidden="true"><use href="#ic-road-barrier"></use></svg>
+          <div class="card-label">Авторские задачи</div>
+          <div class="big-number">${TOTAL_TASKS}</div>
+          <h3>задач<br>в выгрузках</h3>
+          <p>${TOTAL_CLOSED} закрыто · ${TASKS_FILLED} из ${people.length} менеджеров</p>
+          <svg class="watermark" viewBox="0 0 448 512" aria-hidden="true"><use href="#ic-flag-checkered"></use></svg>
         </article>
         ${renderActivityCard()}
         ${renderStatusCard()}
@@ -424,60 +490,53 @@ function renderCrew(){
 }
 
 /* ---------- team: projects ---------- */
-function projectCard(p,i){
-  const f = FEATURED[p.id];
-  if (!f) return '';
-  const ps = styleOf(p.id);
-  const status = STATUS_META[f.state] || STATUS_META.work;
-  return `<article class="project-card reveal" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 35}ms" data-project="${p.id}">
-    <div class="project-media">
-      <img src="${COVERS[p.id]}" alt="" loading="lazy">
-      <span class="status-chip status-chip--${f.state}"><i style="--c:${f.state === 'done' ? '#111513' : f.state === 'live' ? '#0f9b74' : '#e85218'}"></i>${f.status}</span>
-      <span class="project-num">${p.num}</span>
-    </div>
-    <div class="project-body">
-      <div class="project-overline">Ключевой проект · ${p.name}</div>
-      <h3 class="project-title">${f.name}</h3>
-      <button class="project-owner" type="button" data-goto="${p.id}" aria-label="Открыть профиль владельца: ${p.name}">
-        <span class="owner-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span>${p.name}
-      </button>
-      <div class="project-stats">
-        ${f.stats.map(s => `<div class="project-stat"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}
-      </div>
+function projectCard(pr,i){
+  const lead = PEOPLE_MAP[pr.owners[0]] || people[0];
+  const ps = styleOf(lead.id);
+  const state = STATUS_KEYS.includes(pr.state) ? pr.state : 'work';
+  const meta = STATUS_META[state];
+  const owners = pr.owners.map(id => PEOPLE_MAP[id]).filter(Boolean);
+  return `<article class="rpr-card reveal" data-rpr data-state="${state}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${Math.min(i,12) * 28}ms">
+    <div class="rpr-top"><span class="rpr-code">${pr.code ? '#' + pr.code : pr.section}</span><span class="rpr-state" style="--state-color:${meta.color}"><i></i>${pr.status}</span></div>
+    <h3 class="rpr-title">${pr.name}</h3>
+    <p class="rpr-desc">${pr.summary || pr.description}</p>
+    <div class="rpr-foot">
+      <div class="rpr-owners">${owners.map(o => `<button class="rpr-owner" type="button" data-goto="${o.id}" aria-label="Открыть профиль: ${o.name}"><span class="owner-avatar"><img src="${AVATARS[o.id]}" alt="" loading="lazy"></span>${o.name}</button>`).join('')}</div>
+      <div class="rpr-tags">${(pr.tags || []).map(t => `<span>${t}</span>`).join('')}</div>
     </div>
   </article>`;
 }
 function projectCards(filter = state.projectFilter){
-  const list = people.map((p,i) => ({p,i})).filter(({p}) => filter === 'all' || FEATURED[p.id]?.state === filter);
+  const list = projects.map((pr,i) => ({pr,i})).filter(({pr}) => filter === 'all' || pr.state === filter);
   if (!list.length) return `<div class="empty-state">В этом статусе пока нет проектов — выбери другой фильтр.</div>`;
-  return list.map(({p,i}) => projectCard(p,i)).join('');
+  return list.map(({pr,i}) => projectCard(pr,i)).join('');
 }
 function projectFilters(){
-  const opts = [{key:'all', label:'Все проекты', count:Object.keys(FEATURED).length}].concat(['done','live','work'].map(key => ({key, label:STATUS_META[key].label, count:STATUS_COUNTS[key]})));
+  const opts = [{key:'all', label:'Все проекты', count:TOTAL_PROJECTS}].concat(STATUS_KEYS.map(key => ({key, label:STATUS_META[key].label, count:STATUS_COUNTS[key]})));
   return opts.map(o => `<button class="filter-btn${state.projectFilter === o.key ? ' is-active' : ''}" type="button" data-filter-state="${o.key}" aria-pressed="${state.projectFilter === o.key}">${o.label}<span>${o.count}</span></button>`).join('');
 }
 function renderProjects(){
   return `<section class="section" id="projects">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">03</span>портфель</span><h2 class="display-title">Проекты, в которые <em>мы играли</em></h2></div>
-        <p class="section-note">Девять ключевых проектов — по одному на каждого. Фильтруй по статусу и переходи к личному дашборду владельца.</p>
+        <div><span class="eyebrow"><span class="idx">03</span>портфель</span><h2 class="display-title">Проекты <em>года</em></h2></div>
+        <p class="section-note">${TOTAL_PROJECTS} проектов годового отчёта УРИТ: ${STATUS_COUNTS.done} завершено, ${STATUS_COUNTS.work} в работе. Фильтруй по статусу и открывай профиль ответственного.</p>
       </div>
       <div class="filter-row" id="projectFilters" aria-label="Фильтр проектов по статусу">${projectFilters()}</div>
-      <div class="project-grid" id="projectGrid">${projectCards(state.projectFilter)}</div>
+      <div class="rpr-grid" id="projectGrid">${projectCards(state.projectFilter)}</div>
     </div>
   </section>`;
 }
 
 /* ---------- timeline ---------- */
 function renderEvent(e, i, withPeople){
-  const ts = TYPE_STYLE[e.type] || TYPE_STYLE['Рывок'];
+  const ts = TYPE_STYLE[e.type] || TYPE_STYLE['Задача'];
   return `<article class="event-card reveal" style="--type-bg:${ts.bg};--type-fg:${ts.fg};--delay:${i * 45}ms">
     <div class="event-top"><span class="event-type">${e.type}</span><time class="event-date">${e.date}</time></div>
     <div class="event-project">${e.project}</div>
     <h3 class="event-title">${e.title}</h3>
     <p class="event-desc">${e.desc}</p>
-    <div class="event-result"><span class="event-result-label">Результат</span><strong>${e.result}</strong>${e.metric ? `<span class="event-metric">${e.metric}</span>` : ''}</div>
+    <div class="event-result"><span class="event-result-label">${e.resultLabel || 'Результат'}</span><strong>${e.result}</strong>${e.metric ? `<span class="event-metric">${e.metric}</span>` : ''}</div>
     ${withPeople && e.people && e.people.length ? `<div class="event-people">${e.people.map(personChip).join('')}</div>` : ''}
   </article>`;
 }
@@ -486,24 +545,79 @@ function renderTimelineSection(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">04</span>хронология</span><h2 class="display-title">Лента <em>забега</em></h2></div>
-        <p class="section-note">${DATA.teamEvents.length} ${plural(DATA.teamEvents.length,['командное событие','командных события','командных событий'])}. Листай вбок — и наблюдай, как разгонялся год.</p>
+        <p class="section-note">${DATA.teamEvents.length} ${plural(DATA.teamEvents.length,['свежая закрытая задача','свежие закрытые задачи','свежих закрытых задач'])} — по одной от каждого, кто закрывал задачи в выгрузке. Листай вбок.</p>
       </div>
       <div class="timeline-scroller" tabindex="0" aria-label="Командные события года, горизонтальная лента"><div class="timeline-track">${DATA.teamEvents.map((e,i) => renderEvent(e,i,true)).join('')}</div></div>
     </div>
   </section>`;
 }
 
-/* ---------- barriers ---------- */
-function renderBarriers(){
-  return `<section class="barriers-band" id="barriers">
+/* ---------- трудозатраты: раскрываемые записи ---------- */
+function timelogEntry(row, i, opts = {}){
+  const open = opts.open ? ' open' : '';
+  const comment = row.comment ? `<div class="log-comment">${escapeHtml(row.comment)}</div>` : `<div class="log-comment log-comment--empty">Без комментария</div>`;
+  return `<details class="log-record"${open} data-log-entry>
+    <summary class="log-summary">
+      <span class="log-hours"><strong>${fmtHours(row.hours)}</strong><small>ч</small></span>
+      <span class="log-main"><span class="log-meta-line">${escapeHtml(row.date)} · ${escapeHtml(row.project)}</span><span class="log-task">${escapeHtml(row.task)}</span></span>
+      <span class="log-toggle" aria-hidden="true">+</span>
+    </summary>
+    <div class="log-body">
+      <div class="log-facts">
+        <span><small>Проект</small>${escapeHtml(row.project)}</span>
+        <span><small>Дата</small>${escapeHtml(row.date)}</span>
+        <span><small>Деятельность</small>${escapeHtml(row.activity)}</span>
+        <span><small>Сотрудник</small>${escapeHtml(row.user)}</span>
+      </div>
+      <div class="log-comment-wrap"><div class="log-comment-label">Комментарий из выгрузки</div>${comment}</div>
+      ${row.source ? `<div class="log-source">Источник: ${escapeHtml(row.source)}</div>` : ''}
+    </div>
+  </details>`;
+}
+function renderTimelog(p){
+  const t = p.timelog;
+  const rows = (t && t.rows) || [];
+  if (!rows.length) return '';
+  return `<section class="section timelog-section" id="timelog-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">трудозатраты</span>куда ушли часы</span><h2 class="display-title">Часы <em>в выгрузке</em></h2></div>
+      <p class="section-note">В файле трудозатрат — ${rows.length} ${plural(rows.length,['запись','записи','записей'])} на ${fmtHours(t.hours)} ч. Это все часы участника в выгрузке: раскрой запись, чтобы увидеть задачу, активность и комментарий.</p>
+    </div>
+    <div class="timelog-list">${rows.map((row,i) => timelogEntry(row,i,{open:true})).join('')}</div>
+  </section>`;
+}
+
+/* ---------- team: что уже собрано из данных ---------- */
+function renderCoverage(){
+  const noTasks = people.filter(p => !p.taskStats).map(p => p.name);
+  const noKpi = people.filter(p => !(p.kpi || []).length).map(p => p.name);
+  const shortName = p => p.id === 'p05' ? 'Ира Лободина' : p.id === 'p06' ? 'Ира Фролова' : p.name;
+  const noPersonal = people.filter(p => !(p.offtime || []).length && !(p.lifeEvents || []).length).map(p => p.name);
+  const yesPersonal = people.filter(p => (p.offtime || []).length || (p.lifeEvents || []).length).map(shortName);
+  const noTimelog = people.filter(p => !p.timelog).map(p => p.name);
+  const logRows = people.flatMap(p => (p.timelog && p.timelog.rows) ? p.timelog.rows : []);
+  const timelogExtra = logRows.length ? `<details class="coverage-log">
+    <summary><span>Раскрыть, куда списаны часы</span><b>${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} · ${fmtHours(TOTAL_TIMELOG_HOURS)} ч</b></summary>
+    <div class="coverage-log-list">${logRows.map((r,i) => timelogEntry(r,i)).join('')}</div>
+  </details>` : '';
+  const cards = [
+    {num:'01', title:'Авторские задачи', text:`${TOTAL_TASKS} задач, ${TOTAL_CLOSED} закрыто. Выгрузки загружены по ${TASKS_FILLED} из ${people.length} менеджеров.${noTasks.length ? ` Задачи из Redmine не выгружались: ${noTasks.join(', ')} (файл пустой).` : ''}`, foot:`${TASKS_FILLED} / ${people.length} · выгрузки задач`, filled:TASKS_FILLED, color:'#d6ff3f'},
+    {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} авторская карточка о сборке отчёта` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
+    {num:'03', title:'Личные события', text:`Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
+    {num:'04', title:'Трудозатраты', text:`Всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' По остальным данных пока нет.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
+  ];
+  return `<section class="barriers-band" id="coverage">
     <div class="section-head">
-      <div><span class="eyebrow eyebrow--light"><span class="idx">05</span>что было сложно</span><h2 class="display-title">Барьеры, которые <em>мы взяли</em></h2></div>
-      <p class="section-note">${DATA.barriers.length} ${plural(DATA.barriers.length,['история','истории','историй'])} без поиска виноватых. Только то, как команда шла через сложное.</p>
+      <div><span class="eyebrow eyebrow--light"><span class="idx">05</span>данные 2026</span><h2 class="display-title">Что уже <em>собрано</em></h2></div>
+      <p class="section-note">Отчёт собран только из живых данных: годовой отчёт УРИТ, матрица личного вклада, авторские задачи и личные истории. Часть информации ещё в пути — блоки покажут её, как только она появится.</p>
     </div>
     <div class="barrier-grid">
-      ${DATA.barriers.map((b,i) => `<article class="barrier-card reveal" style="--accent:${BARRIER_ACCENTS[i % BARRIER_ACCENTS.length]};--delay:${i * 60}ms">
-        <div class="barrier-top"><span class="barrier-num">${String(i + 1).padStart(2,'0')}</span><span class="barrier-arrow" aria-hidden="true">↗</span></div>
-        <h3>${b.title}</h3><p>${b.text}</p><div class="barrier-result">${b.result}</div>
+      ${cards.map((c,i) => `<article class="barrier-card reveal" style="--accent:${c.color};--delay:${i * 60}ms">
+        <div class="barrier-top"><span class="barrier-num">${c.num}</span><span class="barrier-arrow" aria-hidden="true">↗</span></div>
+        <h3>${c.title}</h3><p>${c.text}</p>
+        <div class="coverage-meter" aria-hidden="true"><i style="width:${(c.filled / people.length * 100).toFixed(0)}%"></i></div>
+        <div class="barrier-result">${c.foot}</div>
+        ${c.extra || ''}
       </article>`).join('')}
     </div>
   </section>`;
@@ -511,11 +625,11 @@ function renderBarriers(){
 function renderTeamCta(){
   return `<section class="wrap"><div class="cta-banner reveal">
     <div class="cta-copy"><span class="eyebrow">дальше</span><h2>Год — это люди.</h2><p>Девять характеров, девять личных дашбордов и одна общая дистанция. Познакомься с каждым.</p></div>
-    <div class="cta-actions"><button class="btn btn-lime" type="button" data-goto="personal">Личные старты <span class="btn-ic">→</span></button><button class="btn btn-ghost-light" type="button" data-goto="final">К финалу <span>↗</span></button></div>
+    <div class="cta-actions"><button class="btn btn-lime" type="button" data-goto="personal">Личные события <span class="btn-ic">→</span></button><button class="btn btn-ghost-light" type="button" data-goto="final">К финалу <span>↗</span></button></div>
   </div></section>`;
 }
 function renderTeam(){
-  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderBarriers() + renderTeamCta();
+  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderCoverage() + renderTeamCta();
 }
 
 /* ---------- profile ---------- */
@@ -525,16 +639,45 @@ function renderVital(s,i){
     <div><div class="vital-value">${s.value}${s.suffix ? `<small>${s.suffix}</small>` : ''}</div><div class="vital-label">${s.label}</div><div class="vital-note">${s.note}</div></div>
   </article>`;
 }
-function achievementCard(id,i){
-  const info = DATA.achievements[id];
-  const count = achCount[id] || 0;
-  const rc = rarityKey(count);
-  return `<article class="ach-card rarity-${rc} reveal" style="--delay:${i * 55}ms">
-    <div class="ach-top"><div class="ach-medal">${achIcon(id)}</div><svg class="ach-stamp" viewBox="0 0 64 64" aria-hidden="true"><use href="#horseshoe"></use></svg></div>
-    <h3 class="ach-title">${info.title}</h3>
-    <p class="ach-desc">${info.desc}</p>
-    <div class="ach-meta"><i></i>${count} из ${teamSize} · ${rarityName(count)}</div>
+const KPI_TONE = ['#d6ff3f','#63e2ff','#ff8a4c','#ff9ed2','#a996ff','#59e6a8','#ffd84a','#ff7164'];
+function kpiCard(it,i){
+  const custom = !!it.custom;
+  const limit = 280;
+  const long = it.text.length > limit;
+  let excerpt = it.text;
+  if (long) {
+    let end = it.text.lastIndexOf(' ', limit);
+    if (end < limit * 0.55) end = limit;
+    excerpt = it.text.slice(0, end).replace(/[,\s;:.]+$/, '') + '…';
+  }
+  return `<article class="kcard${custom ? ' kcard--custom' : ''} reveal"${custom ? ' data-kpi-custom="true"' : ''} style="--kp-color:${KPI_TONE[i % KPI_TONE.length]};--delay:${Math.min(i,8) * 40}ms">
+    <div class="kcard-top"><span class="kcard-num">${custom ? (it.num || '★') : String(it.num).padStart(2,'0')}</span><span class="kcard-tag">${it.label}</span><span class="kcard-icon">${symbol(it.icon)}</span></div>
+    <p class="kcard-text">${excerpt}</p>
+    ${long ? `<details class="kcard-full"><summary>Читать полностью</summary><p>${it.text}</p></details>` : ''}
   </article>`;
+}
+function renderKpiAchievements(p){
+  const items = p.kpi || [];
+  if (!items.length) return `<section class="section" id="achievements-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">достижения</span>матрица личного вклада</span><h2 class="display-title">Личные <em>достижения</em></h2></div>
+      <p class="section-note">Личные достижения ещё собираются: по этому участнику матрица пока не заполнена.</p>
+    </div>
+    <div class="empty-panel"><div class="empty-panel-mark">${symbol('horseshoe')}</div><div><h3>Достижения ещё собираются</h3><p>Информации о личных достижениях по этому участнику пока нет. Как только она появится, блок заполнится автоматически.</p></div></div>
+  </section>`;
+  const matrixCount = items.filter(it => !it.custom).length;
+  const customCount = items.length - matrixCount;
+  const sectionEyebrow = customCount ? 'личные достижения' : 'матрица личного вклада';
+  const sectionNote = customCount
+    ? `${matrixCount} ${plural(matrixCount,['факт','факта','фактов'])} вклада из матрицы эффективности + ${customCount === 1 ? 'авторская карточка' : 'авторские карточки'} о сборке отчёта. Тексты из матрицы и отдельная карточка автора.`
+    : `${items.length} ${plural(items.length,['факт','факта','фактов'])} вклада из матрицы эффективности. Формулировки — из исходных данных участника.`;
+  return `<section class="section" id="achievements-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">достижения</span>${sectionEyebrow}</span><h2 class="display-title">Личные <em>достижения</em></h2></div>
+      <p class="section-note">${sectionNote}</p>
+    </div>
+    <div class="kpi-grid">${items.map(kpiCard).join('')}</div>
+  </section>`;
 }
 function renderProfile(p, options = {}){
   const solo = options.solo === true;
@@ -542,7 +685,27 @@ function renderProfile(p, options = {}){
   const idx = people.findIndex(x => x.id === p.id);
   const prev = people[(idx - 1 + people.length) % people.length];
   const next = people[(idx + 1) % people.length];
-  const uniqueProjects = new Set(p.events.map(e => e.project)).size;
+  const projectCount = (p.projects || []).length;
+  const kpiItems = p.kpi || [];
+  const kpiCount = kpiItems.length;
+  const hasCustomKpi = kpiItems.some(it => it.custom);
+  const rhythmNote = [
+    p.taskStats ? `${p.taskStats.total} ${plural(p.taskStats.total,['задача','задачи','задач'])} в выгрузке, ${p.taskStats.closed} ${plural(p.taskStats.closed,['закрыта','закрыты','закрыто'])}` : 'задачи из Redmine не выгружались',
+    projectCount ? `${projectCount} ${plural(projectCount,['проект','проекта','проектов'])} в годовом отчёте` : 'проектов в годовом отчёте пока нет',
+    `${kpiCount} ${plural(kpiCount,['достижение','достижения','достижений'])}`
+  ].join(' · ');
+  const taskEventCount = p.events.filter(e => !e.custom).length;
+  const editorialEventCount = p.events.length - taskEventCount;
+  let timelineNote;
+  if (p.events.length) {
+    const parts = [];
+    if (taskEventCount) parts.push(`${taskEventCount} ${plural(taskEventCount,['закрытая задача','закрытые задачи','закрытых задач'])} из авторской выгрузки`);
+    if (editorialEventCount) parts.push(editorialEventCount === 1 ? 'рабочий эпизод из личного отчёта за 1-е полугодие 2026' : `${editorialEventCount} рабочих эпизода из личного отчёта`);
+    const joined = parts.join(' · ');
+    timelineNote = joined.charAt(0).toUpperCase() + joined.slice(1) + '. Листай вбок, чтобы пройти по событиям года.';
+  } else {
+    timelineNote = p.taskStats ? 'В авторской выгрузке пока нет закрытых задач.' : 'Задачи из Redmine не выгружались — как только появится выгрузка, здесь появятся закрытые задачи.';
+  }
   const pStyle = `--accent:${ps.accent};--tint:${ps.tint}`;
   return `<div class="profile-view" data-person="${p.id}" style="${pStyle}">
   <section class="profile-hero">
@@ -557,7 +720,7 @@ function renderProfile(p, options = {}){
       <div class="profile-art" aria-hidden="true">
         <span class="watermark">${p.num}</span><div class="orbit"></div><div class="disc"></div>
         <div class="profile-frame"><img src="${ART[p.id]}" alt=""></div>
-        <div class="profile-sticker"><strong>${p.achievements.length}</strong>${plural(p.achievements.length,['подкова','подковы','подков'])}<br>в активе</div>
+        <div class="profile-sticker"><strong>${kpiCount || '—'}</strong>${kpiCount ? plural(kpiCount,['достижение','достижения','достижений']) : 'данные<br>собираются'}<br>${kpiCount ? (hasCustomKpi ? 'в личном зачёте' : 'в матрице') : ''}</div>
       </div>
     </div>
   </section>
@@ -566,7 +729,7 @@ function renderProfile(p, options = {}){
     <section class="section" id="profile-${p.id}">
       <div class="section-head section-head--compact">
         <div><span class="eyebrow"><span class="idx">личный дашборд</span>сезон 2026</span><h2 class="display-title">Ритм <em>года</em></h2></div>
-        <p class="section-note">${p.events.length} ${plural(p.events.length,['событие','события','событий'])} в ленте, ${uniqueProjects} ${plural(uniqueProjects,['проект','проекта','проектов'])} и ${p.achievements.length} ${plural(p.achievements.length,['подкова','подковы','подков'])}. Личный срез общего забега.</p>
+        <p class="section-note">${rhythmNote}.</p>
       </div>
       <div class="profile-dash-grid">
         <article class="card chart-card profile-activity reveal">
@@ -580,28 +743,23 @@ function renderProfile(p, options = {}){
           <div class="activity-chart" data-profile-chart role="img" aria-label="${activitySummary(p.id)}">${activityBars(p.id)}</div>
           <div class="chart-insight" data-profile-insight>${activitySummary(p.id)}</div>
         </article>
-        <blockquote class="quote-card reveal" style="--delay:70ms">
-          <div class="quote-mark" aria-hidden="true">“</div>
-          <p class="quote-text">${p.quote}</p>
-          <footer class="quote-foot"><i></i>${p.name} · стартовый номер ${p.num}</footer>
+        <blockquote class="quote-card quote-card--fact reveal" style="--delay:70ms">
+          <div class="quote-mark" aria-hidden="true">✦</div>
+          <p class="quote-text">${p.highlight.text}</p>
+          <footer class="quote-foot"><i></i>${p.highlight.label} · ${p.fullName}</footer>
         </blockquote>
       </div>
     </section>
     ${renderProfileProjects(p)}
-    <section class="section" id="achievements-${p.id}">
-      <div class="section-head section-head--compact">
-        <div><span class="eyebrow"><span class="idx">подковы</span>личные достижения</span><h2 class="display-title">Чем <em>запомнился</em></h2></div>
-        <p class="section-note">${p.achievements.length} ${plural(p.achievements.length,['подкова','подковы','подков'])}. Редкость — по числу людей, у которых есть такая же.</p>
-      </div>
-      <div class="ach-grid">${p.achievements.map(achievementCard).join('')}</div>
-    </section>
+    ${renderKpiAchievements(p)}
     <section class="section" id="storyline-${p.id}">
       <div class="section-head section-head--compact">
         <div><span class="eyebrow"><span class="idx">хронология</span>лента дистанции</span><h2 class="display-title">Твои <em>повороты</em></h2></div>
-        <p class="section-note">${p.events.length} ${plural(p.events.length,['событие','события','событий'])} в 2026 году. Листай вбок, чтобы пройти дистанцию от первого до последнего.</p>
+        <p class="section-note">${timelineNote}</p>
       </div>
-      <div class="timeline-scroller" tabindex="0" aria-label="Личные события года, горизонтальная лента"><div class="timeline-track timeline-track--compact">${p.events.map((e,i) => renderEvent(e,i,false)).join('')}</div></div>
+      ${p.events.length ? `<div class="timeline-scroller" tabindex="0" aria-label="События года, горизонтальная лента"><div class="timeline-track timeline-track--compact${p.events.length === 1 ? ' timeline-track--single' : ''}">${p.events.map((e,i) => renderEvent(e,i,false)).join('')}</div></div>` : `<div class="empty-panel empty-panel--soft"><div class="empty-panel-mark">${symbol('ic-flag-checkered')}</div><div><h3>Закрытых задач пока нет</h3><p>${p.taskStats ? 'В авторской выгрузке пока нет задач со статусом «Закрыто».' : (p.taskStatsNote || 'Авторская выгрузка задач по этому участнику пока не загружена.')}</p></div></div>`}
     </section>
+    ${renderTimelog(p)}
     ${renderOfftime(p)}
     ${solo ? `<footer class="cta-banner solo-outro reveal">
       <div class="cta-copy"><span class="eyebrow">личный финиш · 2026</span><h2>${p.name},<br>твой год.</h2><p>Спасибо за этот забег. Дальше — только вперёд.</p></div>
@@ -622,7 +780,7 @@ function renderPersonalHero(){
     <div class="wrap inner-hero-grid">
       <div class="inner-hero-copy">
         <span class="pill pill--ink">вне трассы</span>
-        <h1><span>Личные</span><span><em>старты.</em></span></h1>
+        <h1><span>Личные</span><span><em>истории.</em></span></h1>
         <p class="inner-hero-lead">Вне трассы, но в том же седле. Здесь только то, чем захотели поделиться.</p>
         <p class="inner-hero-note">Участие добровольное. Без рейтингов, цифр и шуток — просто человеческие истории, которые делают табун живым.</p>
         <div class="hero-cta"><button class="btn btn-dark" type="button" data-scroll="stories">Читать истории <span class="btn-ic">↓</span></button></div>
@@ -630,7 +788,7 @@ function renderPersonalHero(){
       <div class="inner-art" aria-hidden="true">
         <div class="orbit"></div><div class="disc"></div>
         <div class="inner-photo"><img src="${MEDIA.personal}" alt=""></div>
-        <div class="inner-sticker"><strong>${people.length}</strong>историй<br>вне офиса</div>
+        <div class="inner-sticker"><strong>${PERSONAL_FILLED}</strong>из ${people.length}<br>рассказали</div>
         <div class="inner-float"><small>Вне трассы</small><strong>То, что делает нас живыми</strong></div>
       </div>
     </div>
@@ -638,11 +796,12 @@ function renderPersonalHero(){
 }
 function renderStoryCard(p,i){
   const ps = styleOf(p.id);
+  const photos = photoCount(p);
   return `<button class="story-card reveal" type="button" data-goto="${p.id}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 40}ms" aria-label="Открыть профиль: ${p.name}">
     <span class="story-head"><span class="story-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span><span class="story-name" style="display:block">${p.name}</span><span class="story-role" style="display:block">${p.role}</span></span></span>
     <span class="story-quote-mark" aria-hidden="true">“</span>
     <span class="story-text" style="display:block">${p.personal}</span>
-    <span class="story-foot"><span>Личный старт · ${p.num}</span><span class="story-arrow" aria-hidden="true">↗</span></span>
+    <span class="story-foot"><span>Личные события · ${p.num}${photos ? ` · ${photos} фото` : ''}</span><span class="story-arrow" aria-hidden="true">↗</span></span>
   </button>`;
 }
 function renderPersonal(){
@@ -651,10 +810,11 @@ function renderPersonal(){
   <section class="section" id="stories">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">люди</span>вне работы</span><h2 class="display-title">Карточки <em>стартов</em></h2></div>
-        <p class="section-note">${stories.length} ${plural(stories.length,['история','истории','историй'])}. Маленькие личные победы, путешествия и увлечения — то, из чего тоже складывается команда.</p>
+        <div><span class="eyebrow"><span class="idx">люди</span>вне работы</span><h2 class="display-title">Личные <em>события</em></h2></div>
+        <p class="section-note">${stories.length} из ${people.length} уже поделились${TOTAL_PHOTOS ? `, а в их историях — ${TOTAL_PHOTOS} фотографий` : ''}. Поездки, хобби и маленькие личные победы — то, из чего тоже складывается команда. Остальные истории ещё собираются.</p>
       </div>
       <div class="stories-grid">${stories.map(renderStoryCard).join('')}</div>
+      ${stories.length < people.length ? `<div class="stories-missing"><b>Ждём истории от:</b> ${people.filter(p => !p.personal).map(p => p.name).join(', ')}.</div>` : ''}
     </div>
   </section>`;
 }
@@ -666,54 +826,61 @@ function renderFinalHero(){
       <div class="inner-hero-copy">
         <span class="pill" style="background:var(--lime);color:var(--ink)">Финал · 2026</span>
         <h1><span>Финишная</span><span><em>прямая.</em></span></h1>
-        <p class="inner-hero-lead">Шесть номинаций, девять характеров и один табун.</p>
-        <p class="inner-hero-note">Главное — не скорость на одном отрезке, а то, что мы дошли до этого круга вместе. Пора раздать подковы.</p>
-        <div class="hero-cta"><button class="btn btn-lime" type="button" data-scroll="awards">К номинациям <span class="btn-ic">↓</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные старты <span>↗</span></button></div>
+        <p class="inner-hero-lead">Девять человек, ${TOTAL_PROJECTS} проектов и один общий финиш.</p>
+        <p class="inner-hero-note">Год собран из реальных отчётов, задач и историй. Ниже — карта данных: что уже есть по каждому менеджеру и что ещё в пути.</p>
+        <div class="hero-cta"><button class="btn btn-lime" type="button" data-scroll="datamap">К карте данных <span class="btn-ic">↓</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные истории <span>↗</span></button></div>
       </div>
       <div class="inner-art" aria-hidden="true">
         <div class="orbit"></div><div class="disc"></div>
         <div class="inner-photo"><img src="${MEDIA.final}" alt=""></div>
-        <div class="inner-sticker"><strong>${DATA.nominations.length}</strong>номинаций<br>без рейтинга</div>
-        <div class="inner-float"><small>Призовой круг</small><strong>Финиш. Аплодисменты.</strong></div>
+        <div class="inner-sticker"><strong>${TOTAL_PROJECTS}</strong>проектов<br>в отчёте</div>
+        <div class="inner-float"><small>Данные 2026</small><strong>${people.length} участников · ${TASKS_FILLED} выгрузок</strong></div>
       </div>
     </div>
   </section>`;
 }
-function renderAward(n,i){
-  const ids = n.winnerIds || [];
-  return `<article class="award reveal" style="--award-bg:${AWARD_COLORS[i % AWARD_COLORS.length]};--delay:${i * 55}ms">
-    <div class="award-top"><span class="award-index">номинация ${String(i + 1).padStart(2,'0')}</span><span class="award-star" aria-hidden="true">✦</span></div>
-    <h3 class="award-title">${n.title}</h3>
-    <div class="award-winner">
-      ${ids.length > 1 && n.winnerLabel ? `<span class="award-team">${n.winnerLabel}</span>` : ''}
-      <div class="award-people">${ids.map(id => { const p = PEOPLE_MAP[id]; if (!p) return ''; return `<button class="winner-chip" type="button" data-goto="${id}" style="--accent:${styleOf(id).accent}" aria-label="Победитель: ${p.name}. Открыть профиль"><i>${initials(p.name)}</i>${p.name}</button>`; }).join('')}</div>
-    </div>
-    <p class="award-reason">${n.reason}</p>
-  </article>`;
+function renderDataCard(p,i){
+  const ps = styleOf(p.id);
+  const ts = p.taskStats;
+  const stories = (p.offtime || []).length + (p.lifeEvents || []).length;
+  const row = (ok, label, val) => `<span class="dmap-row ${ok ? 'is-ok' : 'is-wait'}"><i></i><span>${label}</span><b>${val}</b></span>`;
+  return `<button class="dmap-card reveal" type="button" data-goto="${p.id}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 35}ms" aria-label="Открыть дашборд: ${p.fullName}">
+    <span class="dmap-top"><span class="dmap-num">${p.num}</span><span class="dmap-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span></span>
+    <span class="dmap-name">${p.fullName}</span><span class="dmap-role">${p.role}</span>
+    <span class="dmap-list">
+      ${row(!!ts, 'Задачи', ts ? `${ts.total} · ${ts.closed} закрыто` : 'не выгружались')}
+      ${row((p.kpi || []).length > 0, 'Достижения', (p.kpi || []).length ? `${p.kpi.length} шт.` : 'пока нет')}
+      ${row(stories > 0, 'Личные события', stories > 0 ? `${stories} шт.` : 'ещё не прислали')}
+      ${row(!!p.timelog, 'Трудозатраты', p.timelog ? `${fmtHours(p.timelog.hours)} ч` : '—')}
+    </span>
+    <span class="dmap-foot"><span>Открыть дашборд</span><b>→</b></span>
+  </button>`;
 }
 function renderFinal(){
+  const totalStories = people.reduce((sum,p) => sum + (p.offtime || []).length + (p.lifeEvents || []).length, 0);
   const credits = ART_CREDITS.map(c => {
     const license = c.licenseUrl ? `<a href="${c.licenseUrl}" target="_blank" rel="noreferrer">${c.license}</a>` : c.license;
     const title = c.url ? `<a href="${c.url}" target="_blank" rel="noreferrer">${c.title}</a>` : c.title;
     return `<li><strong>${c.role}:</strong> ${title} — ${c.author}, ${license}</li>`;
   }).join('');
   return `${renderFinalHero()}
-  <section class="section" id="awards">
+  <section class="section" id="datamap">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">призовой круг</span>финал 2026</span><h2 class="display-title">Шесть <em>номинаций</em></h2></div>
-        <p class="section-note">Шесть равноправных номинаций. Без рейтинга и звания «лучший» — только признание характера и вклада в общий забег.</p>
+        <div><span class="eyebrow"><span class="idx">данные 2026</span>что уже есть</span><h2 class="display-title">Карта <em>данных</em></h2></div>
+        <p class="section-note">${TOTAL_PROJECTS} проектов, ${TOTAL_TASKS} задач, ${TOTAL_KPI} личных достижений и ${totalStories} личных историй. Нажми на карточку — откроется дашборд участника; серые строки показывают, чего ещё ждём.</p>
       </div>
-      <div class="awards-grid">${DATA.nominations.map(renderAward).join('')}</div>
+      <div class="dmap-legend" aria-hidden="true"><span><i class="is-ok"></i>данные есть</span><span><i class="is-wait"></i>ещё собираются</span></div>
+      <div class="dmap-grid">${people.map(renderDataCard).join('')}</div>
     </div>
   </section>
   <section class="closing reveal">
     <h2><span class="lime">${people.length} лошадиных сил</span><span class="sub">Одна команда.</span></h2>
     <p>Спасибо за год. Спасибо, что были в седле. Дальше — только вперёд.</p>
     <div class="lineup">${people.map(p => `<button class="lineup-person" type="button" data-goto="${p.id}" style="--accent:${styleOf(p.id).accent}" aria-label="Открыть профиль: ${p.name}"><span class="lineup-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span class="lineup-name">${p.name}</span><span class="lineup-num">№ ${p.num}</span></button>`).join('')}</div>
-    <div class="closing-actions"><button class="btn btn-lime" type="button" data-goto="team">К началу <span class="btn-ic">↑</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные старты <span>↗</span></button></div>
-    <details class="photo-credits"><summary>Иллюстрации, шрифты и лицензии</summary><ul>${credits}</ul><small>Иллюстрации лошадей — рисованные векторные переработки Twemoji (Twitter/X, CC BY 4.0): изменены цвета и пропорции сцен, добавлены плакатные фоны, обложки и сюжеты. Шрифт Manrope — SIL OFL. Иконки — <a href="https://fontawesome.com/license/free" target="_blank" rel="noreferrer">Font Awesome Free 6.7.2</a>, CC BY 4.0, и собственная подкова проекта. Демо-данные, цифры и истории — заглушки для примерки дизайна.</small></details>
-    <div class="credits">Год в галопе · v4 · рисованные лошади · демо-данные · 2026</div>
+    <div class="closing-actions"><button class="btn btn-lime" type="button" data-goto="team">К началу <span class="btn-ic">↑</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные истории <span>↗</span></button></div>
+    <details class="photo-credits"><summary>Иллюстрации, источники и лицензии</summary><ul>${credits}</ul><small>Иллюстрации лошадей — рисованные векторные переработки Twemoji (Twitter/X, CC BY 4.0): изменены цвета и пропорции сцен, добавлены плакатные фоны, обложки и сюжеты. Шрифт Manrope — SIL OFL. Иконки — <a href="https://fontawesome.com/license/free" target="_blank" rel="noreferrer">Font Awesome Free 6.7.2</a>, CC BY 4.0, и собственная подкова проекта.<br>Источники живых данных: годовой отчёт УРИТ за 2026 год, матрица личного вклада сотрудников, выгрузки авторских задач, личные события и трудозатраты из папки «Отчеты за 2026». Там, где данных пока нет, интерфейс честно показывает «ещё собирается».</small></details>
+    <div class="credits">Год в галопе · живые данные 2026 · рисованные лошади</div>
   </section>`;
 }
 
@@ -860,6 +1027,28 @@ function toggleFullscreen(){
     }
   } catch {}
 }
+function ensurePhotoLightbox(){
+  let dialog = document.getElementById('photoLightbox');
+  if (dialog) return dialog;
+  dialog = document.createElement('dialog');
+  dialog.id = 'photoLightbox';
+  dialog.className = 'photo-lightbox';
+  dialog.setAttribute('aria-label', 'Просмотр фотографии');
+  dialog.innerHTML = '<div class="photo-lightbox-inner"><button type="button" class="photo-lightbox-close" aria-label="Закрыть фото">×</button><img class="photo-lightbox-img" src="" alt=""><div class="photo-lightbox-caption"></div></div>';
+  document.body.appendChild(dialog);
+  dialog.addEventListener('click', ev => { if (ev.target === dialog) dialog.close(); });
+  dialog.querySelector('.photo-lightbox-close').addEventListener('click', () => dialog.close());
+  return dialog;
+}
+function openPhotoLightbox(src, caption){
+  const dialog = ensurePhotoLightbox();
+  const img = dialog.querySelector('.photo-lightbox-img');
+  img.src = src;
+  img.alt = caption || 'Фото из личного архива';
+  dialog.querySelector('.photo-lightbox-caption').textContent = caption || '';
+  if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
+  else dialog.setAttribute('open', '');
+}
 
 let revealObserver;
 function renderAll(){
@@ -887,6 +1076,12 @@ activate(REPORT_MODE === 'manager' && SOLO_PERSON ? 'manager' : (VIEW_IDS.includ
 revealIn(app);
 
 document.addEventListener('click', e => {
+  const photoTrigger = e.target.closest('[data-lightbox]');
+  if (photoTrigger) {
+    e.preventDefault();
+    openPhotoLightbox(photoTrigger.dataset.lightbox, photoTrigger.dataset.photoCaption || '');
+    return;
+  }
   const crewToggle = e.target.closest('#crewBtn');
   if (crewToggle) {
     const open = !document.getElementById('crewMenu').classList.contains('is-open');
@@ -930,6 +1125,7 @@ document.addEventListener('change', e => {
 
 document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
 document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog.photo-lightbox[open]')) return;
   if (e.key === 'Escape') { setCrewOpen(false); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const a = document.activeElement;

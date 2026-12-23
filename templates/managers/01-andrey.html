@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111513">
-  <meta name="description" content="Андрей — личный отчёт сезона 2026 в концепции «Год в галопе»: дашборд, подковы и хронология.">
+  <meta name="description" content="Андрей — личный отчёт сезона 2026 в концепции «Год в галопе»: дашборд, достижения, трудозатраты и хронология.">
   <title>Андрей — личный отчёт · Год в галопе</title>
   <style>
 /* ==========================================================================
@@ -1038,6 +1038,211 @@ h1,h2,h3,h4,p,blockquote,figure{margin:0}
   .offtime-days strong{font-size:25px}
 }
 
+
+/* ---------- живые данные 2026: общие пустые состояния и факты ---------- */
+.quote-card--fact .quote-text{font-size:clamp(20px,1.64vw,30px);line-height:1.24}
+.quote-card--fact .quote-mark{font-size:70px;height:40px}
+.focus-empty{font-size:13px;line-height:1.5;font-weight:600;color:var(--muted);padding:30px 0;text-align:center}
+.pf-report-text{font-size:13.5px;line-height:1.55;font-weight:500;color:rgba(17,21,19,.82);margin-top:12px}
+.empty-panel{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;background:#fff;border:1.5px dashed rgba(17,21,19,.22);border-radius:30px;padding:26px 28px}
+.empty-panel-mark{width:58px;height:58px;border-radius:19px;background:var(--paper);display:grid;place-items:center;flex:none;color:var(--blue);transform:rotate(-4deg)}
+.empty-panel-mark svg{width:30px;height:30px;fill:currentColor}
+.empty-panel h3{font-size:24px;line-height:1.05;font-weight:800;letter-spacing:-.04em;margin-bottom:6px}
+.empty-panel p{font-size:13.5px;line-height:1.5;font-weight:500;color:var(--muted);max-width:640px}
+.empty-panel--soft{background:rgba(255,255,255,.55);border-color:rgba(17,21,19,.18)}
+
+/* ---------- личные достижения из матрицы вклада ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:stretch}
+.kcard{position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 25px 22px}
+.kcard::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:var(--kp-color)}
+.kcard::after{content:"";position:absolute;right:-50px;top:-60px;width:170px;height:170px;border-radius:50%;background:var(--kp-color);opacity:.13;pointer-events:none}
+.kcard-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1;margin-bottom:18px}
+.kcard-num{width:36px;height:36px;border-radius:12px;background:var(--kp-color);display:inline-grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.02em;flex:none;transform:rotate(-4deg);border:1.5px solid var(--ink)}
+.kcard-tag{font-size:12px;line-height:1.2;font-weight:800;letter-spacing:.02em;text-transform:uppercase;flex:1;min-width:0}
+.kcard-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--kp-color);flex:none}
+.kcard-icon svg{width:17px;height:17px;fill:currentColor}
+.kcard-text{font-size:13.5px;line-height:1.54;font-weight:500;color:rgba(17,21,19,.82);position:relative;z-index:1}
+.kcard-full{margin-top:12px;position:relative;z-index:1}
+.kcard-full summary{cursor:pointer;font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.02em;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.kcard-full summary::-webkit-details-marker{display:none}
+.kcard-full summary::after{content:"+";font-size:14px;line-height:1}
+.kcard-full[open] summary::after{content:"−"}
+.kcard-full p{margin-top:11px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:rgba(17,21,19,.8);font-weight:500;white-space:pre-line}
+
+/* ---------- портфель года: 37 реальных проектов ---------- */
+.rpr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.rpr-card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:29px;padding:24px 25px 20px;transition:transform .28s var(--ease),box-shadow .28s,border-color .28s}
+.rpr-card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 24px 42px -30px rgba(17,21,19,.45)}
+.rpr-card::before{content:"";position:absolute;right:-46px;top:-64px;width:150px;height:150px;border-radius:50%;background:var(--tint);pointer-events:none}
+.rpr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.rpr-code{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rpr-state{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--state-color);color:var(--ink);padding:7px 10px;font-size:9.5px;line-height:1;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rpr-state i{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.rpr-title{position:relative;z-index:1;font-size:clamp(22px,1.7vw,29px);line-height:1.04;font-weight:800;letter-spacing:-.042em;margin:15px 0 0;text-wrap:balance}
+.rpr-desc{position:relative;z-index:1;font-size:13px;line-height:1.5;font-weight:500;color:rgba(17,21,19,.68);margin-top:10px}
+.rpr-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;position:relative;z-index:1}
+.rpr-owners{display:flex;flex-wrap:wrap;gap:6px}
+.rpr-owner{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font-size:11px;font-weight:700;line-height:1;transition:background .2s}
+.rpr-owner:hover{background:var(--tint)}
+.rpr-owner .owner-avatar{width:23px;height:23px}
+.rpr-tags{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+.rpr-tags span{font-size:9.5px;font-weight:700;color:var(--muted);background:var(--paper);border-radius:999px;padding:5px 8px;line-height:1}
+
+/* ---------- что уже собрано + карта данных ---------- */
+.coverage-meter{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:22px;position:relative;z-index:1}
+.coverage-meter i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.dmap-legend{display:flex;gap:18px;flex-wrap:wrap;margin:-14px 0 20px;font-size:11px;font-weight:700;color:var(--muted)}
+.dmap-legend span{display:inline-flex;align-items:center;gap:7px}
+.dmap-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dmap-legend i.is-ok{background:#40c994}
+.dmap-legend i.is-wait{background:transparent;border:1.5px solid rgba(17,21,19,.3)}
+.dmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.dmap-card{position:relative;overflow:hidden;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--line);border-radius:28px;padding:23px 24px 19px;transition:transform .28s var(--ease),box-shadow .28s,border-color .28s}
+.dmap-card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 24px 42px -30px rgba(17,21,19,.45)}
+.dmap-card::before{content:"";position:absolute;right:-44px;top:-58px;width:150px;height:150px;border-radius:50%;background:var(--tint);pointer-events:none}
+.dmap-top{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:1}
+.dmap-num{display:inline-grid;place-items:center;height:28px;min-width:39px;padding:0 9px;border-radius:999px;background:var(--accent);font-size:11px;font-weight:800;letter-spacing:.06em}
+.dmap-avatar{width:54px;height:54px;border-radius:17px;border:2px solid var(--ink);overflow:hidden;transform:rotate(3deg);background:var(--tint)}
+.dmap-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.dmap-name{position:relative;z-index:1;font-size:25px;line-height:1;font-weight:800;letter-spacing:-.045em;margin-top:15px}
+.dmap-role{position:relative;z-index:1;font-size:11.5px;line-height:1.35;font-weight:600;color:var(--muted);margin-top:5px;min-height:31px}
+.dmap-list{display:flex;flex-direction:column;margin-top:15px;position:relative;z-index:1;border-top:1px solid var(--line)}
+.dmap-row{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:11.5px;font-weight:600;color:rgba(17,21,19,.76);border-bottom:1px solid var(--line)}
+.dmap-row i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--mint)}
+.dmap-row.is-wait{color:var(--muted)}
+.dmap-row.is-wait i{background:transparent;border:1.5px solid rgba(17,21,19,.3)}
+.dmap-row b{margin-left:auto;font-weight:800;font-size:11px;color:var(--ink);white-space:nowrap}
+.dmap-row.is-wait b{color:var(--muted);font-weight:700}
+.dmap-foot{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:15px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+.dmap-foot b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;transition:background .2s,transform .25s}
+.dmap-card:hover .dmap-foot b{background:var(--blue);transform:rotate(-30deg)}
+
+/* ---------- личные события Ярослава и заглушка отсутствующих историй ---------- */
+.life-strip{position:relative;z-index:1;margin-top:18px;background:#fff;border:1px solid rgba(17,21,19,.08);border-radius:30px;padding:26px 28px 24px}
+.life-strip-head{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.life-strip-head b{display:inline-grid;place-items:center;min-width:28px;height:24px;border-radius:999px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.04em}
+.life-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 20px;margin:16px 0 0;padding:0}
+.life-list li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.42;font-weight:600;color:rgba(17,21,19,.84)}
+.life-list i{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--blue);flex:none;padding-top:3px}
+.stories-missing{margin-top:22px;padding:18px 22px;border:1.5px dashed rgba(17,21,19,.2);border-radius:22px;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--muted);background:rgba(255,255,255,.45)}
+.stories-missing b{color:var(--ink);font-weight:800}
+
+@media (max-width:700px){
+  .empty-panel{flex-direction:column;align-items:flex-start;gap:15px;padding:23px 21px;border-radius:25px}
+  .empty-panel h3{font-size:22px}
+  .kpi-grid,.rpr-grid,.dmap-grid{grid-template-columns:1fr}
+  .life-strip{padding:21px 19px 19px;border-radius:26px}
+  .life-list{grid-template-columns:1fr}
+  .rpr-tags{margin-left:0}
+}
+
+/* ---------- фото из личных историй и просмотрщик ---------- */
+.offtime-gallery{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start;margin-top:18px}
+.offtime-gallery--single{grid-template-columns:minmax(0,1fr)}
+.offtime-photo{appearance:none;display:block;position:relative;width:100%;aspect-ratio:4/3;padding:0;margin:0;border:0;border-radius:19px;overflow:hidden;background:#0d110f;cursor:zoom-in;box-shadow:0 0 0 1px rgba(255,255,255,.13) inset}
+.offtime-gallery--single .offtime-photo{aspect-ratio:16/10}
+.offtime-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease),filter .3s}
+.offtime-photo:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.offtime-photo::after{content:"↗";position:absolute;right:11px;bottom:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(17,21,19,.78);color:#fff;font-size:13px;line-height:1;pointer-events:none}
+.offtime-card:not(.offtime-card--trip) .offtime-photo{background:var(--paper);box-shadow:0 0 0 1px rgba(17,21,19,.1) inset}
+.offtime-kpi--photos strong{color:var(--blue)}
+
+.life-list--photos{grid-template-columns:repeat(auto-fit,minmax(345px,1fr));gap:12px 18px;margin-top:18px}
+.life-list--photos .life-item{align-items:flex-start}
+.life-entry{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.life-text{flex:1;min-width:0}
+.life-thumbs{display:flex;gap:6px;flex:none}
+.life-thumb{width:82px;height:82px;padding:0;border:1.5px solid var(--ink);border-radius:17px;overflow:hidden;background:var(--paper);cursor:zoom-in;flex:none;transform:rotate(1.2deg);transition:transform .25s var(--ease),box-shadow .25s}
+.life-thumb:nth-child(even){transform:rotate(-1.6deg)}
+.life-thumb:hover{transform:rotate(0) translateY(-2px);box-shadow:0 10px 18px -12px rgba(17,21,19,.5)}
+.life-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)}
+.life-thumb:hover img{transform:scale(1.06)}
+
+dialog.photo-lightbox{position:fixed;inset:0;margin:auto;border:none;padding:0;background:transparent;max-width:min(1180px,94vw);max-height:92vh;overflow:visible;color:#fff}
+dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:blur(6px)}
+.photo-lightbox-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.photo-lightbox-img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);background:#0d100e}
+.photo-lightbox-close{position:absolute;top:-15px;right:-15px;width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--ink);border:2px solid var(--ink);font-size:26px;line-height:1;font-weight:700;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
+.photo-lightbox-caption{font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.84);text-align:center;max-width:720px}
+.photo-lightbox-caption:empty{display:none}
+.timeline-track--single{grid-auto-columns:minmax(0,460px);width:min(100%,460px)}
+
+/* ---------- карточка автора отчёта ---------- */
+.kcard--custom{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kcard--custom::after{opacity:.2}
+.kcard--custom .kcard-tag{color:#fff}
+.kcard--custom .kcard-text{color:rgba(255,255,255,.87);font-size:14.5px;line-height:1.58}
+.kcard--custom .kcard-icon{background:var(--lime);color:var(--ink)}
+.kcard--custom .kcard-num{background:var(--lime);color:var(--ink)}
+.kcard--custom .kcard-full summary{color:var(--lime)}
+.kcard--custom .kcard-full p{color:rgba(255,255,255,.83);border-top-color:rgba(255,255,255,.16)}
+
+/* ---------- трудозатраты: список списаний ---------- */
+.timelog-list{display:grid;gap:14px}
+.log-record{background:#fff;border:1px solid var(--line);border-left:5px solid #ff9ed2;border-radius:27px;overflow:hidden}
+.log-summary{display:flex;align-items:center;gap:22px;padding:22px 26px;cursor:pointer;list-style:none}
+.log-summary::-webkit-details-marker{display:none}
+.log-summary:hover{background:rgba(17,21,19,.025)}
+.log-hours{display:flex;align-items:baseline;gap:4px;min-width:116px;color:var(--ink);flex:none}
+.log-hours strong{font-size:clamp(42px,4vw,64px);line-height:.82;font-weight:800;letter-spacing:-.06em}
+.log-hours small{font-size:16px;font-weight:800}
+.log-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.log-meta-line{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.log-task{font-size:clamp(16px,1.35vw,22px);line-height:1.25;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.log-toggle{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1;flex:none;transition:transform .22s var(--ease),background .22s}
+.log-record[open] .log-toggle{transform:rotate(45deg);background:var(--blue)}
+.log-body{padding:20px 26px 24px;border-top:1px solid var(--line);background:var(--paper)}
+.log-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px}
+.log-facts span{font-size:12px;font-weight:700;line-height:1.35;color:var(--ink)}
+.log-facts small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;font-weight:800}
+.log-comment-wrap{margin-top:18px;border-top:1px dashed var(--line);padding-top:15px}
+.log-comment-label{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800;margin-bottom:7px}
+.log-comment{font-size:13px;line-height:1.55;color:rgba(17,21,19,.8);font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+.log-comment--empty{font-style:italic;color:var(--muted)}
+.log-source{margin-top:10px;font-size:10px;color:var(--muted);font-weight:600}
+
+.coverage-log{margin-top:15px;border-top:1px solid rgba(255,255,255,.11);padding-top:13px;position:relative;z-index:1}
+.coverage-log>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:11px;font-weight:800;color:#fff;letter-spacing:.02em}
+.coverage-log>summary::-webkit-details-marker{display:none}
+.coverage-log>summary>span::before{content:"+ ";color:var(--accent)}
+.coverage-log[open]>summary>span::before{content:"− "}
+.coverage-log>summary b{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.coverage-log-list{display:grid;gap:10px;margin-top:13px}
+.coverage-log .log-record{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);border-left-color:var(--accent);color:#fff}
+.coverage-log .log-summary{padding:14px 16px;gap:14px}
+.coverage-log .log-hours{min-width:78px;color:#fff}
+.coverage-log .log-hours strong{font-size:31px}
+.coverage-log .log-hours small{font-size:12px}
+.coverage-log .log-meta-line{color:rgba(255,255,255,.5);font-size:9px}
+.coverage-log .log-task{font-size:14px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.coverage-log .log-toggle{width:28px;height:28px;background:var(--accent);color:var(--ink);font-size:16px}
+.coverage-log .log-body{background:rgba(0,0,0,.18);border-top-color:rgba(255,255,255,.09);padding:16px}
+.coverage-log .log-facts span{color:#fff}
+.coverage-log .log-facts small,.coverage-log .log-comment-label{color:rgba(255,255,255,.45)}
+.coverage-log .log-comment{color:rgba(255,255,255,.76)}
+.coverage-log .log-source{color:rgba(255,255,255,.4)}
+.coverage-log .log-comment-wrap{border-top-color:rgba(255,255,255,.11)}
+
+@media (max-width:700px){
+  .life-list--photos{grid-template-columns:1fr}
+  .life-thumb{width:68px;height:68px;border-radius:15px}
+  .offtime-gallery{gap:7px}
+  .offtime-photo{border-radius:15px}
+  .offtime-photo::after{right:8px;bottom:8px;width:25px;height:25px;font-size:11px}
+  .log-summary{gap:14px;padding:18px 18px;align-items:flex-start}
+  .log-hours{min-width:73px}
+  .log-hours strong{font-size:37px}
+  .log-hours small{font-size:12px}
+  .log-task{font-size:15px}
+  .log-toggle{width:29px;height:29px;font-size:17px}
+  .log-body{padding:17px 18px 20px}
+  .coverage-log>summary{align-items:flex-start;flex-wrap:wrap}
+  .coverage-log>summary b{white-space:normal}
+  .photo-lightbox-close{top:-50px;right:0}
+  .kcard--custom .kcard-text{font-size:13.5px}
+  .timeline-track--single{grid-auto-columns:minmax(0,1fr);width:100%}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -1095,7 +1300,7 @@ h1,h2,h3,h4,p,blockquote,figure{margin:0}
     <nav class="mainnav manager-nav" aria-label="Разделы личного отчёта">
       <a class="nav-btn" href="#profile-p01">Дашборд</a>
       <a class="nav-btn" href="#projects-p01">Проекты</a>
-      <a class="nav-btn" href="#achievements-p01">Подковы</a>
+      <a class="nav-btn" href="#achievements-p01">Достижения</a>
       <a class="nav-btn" href="#storyline-p01">Хронология</a>
       <a class="nav-btn" href="#offtime-p01">Вне трассы</a>
     </nav>
@@ -1118,34 +1323,18 @@ h1,h2,h3,h4,p,blockquote,figure{margin:0}
    Меняйте значения ниже. После правок просто сохраните и обновите страницу.
    ========================================================================== */
 const DATA = {
+  "year": 2026,
   "team": {
     "kicker": "Проектный офис · 2026",
-    "lead": "Итоги года проектного офиса. Девять человек, один табун и год, который мы проскакали вместе.",
-    "manifesto": "Год был как длинная скачка: кто-то стартовал с места в карьер, кто-то третий год держал темп в Redmine, кто-то переезжал с Mattermost в VK Teams. <em>Главное — мы финишировали вместе.</em>"
-  },
-  "achievements": {
-    "leader": {
-      "title": "Вожак табуна",
-      "desc": "Собрал команду, держал курс и довёл год до финиша."
-    },
-    "quiet": {
-      "title": "Тихий ход",
-      "desc": "Заранее заметил и снял риск, который мог стать проблемой."
-    },
-    "gold": {
-      "title": "Трофейная подкова",
-      "desc": "Результат с самым заметным измеримым эффектом."
-    },
-    "oats": {
-      "title": "Овёс впрок",
-      "desc": "Прошёл обучение или сертификацию и применил это в деле."
-    }
+    "lead": "Итоги года проектного офиса. Девять человек, 37 проектов и год, который мы проскакали вместе.",
+    "manifesto": "В отчёте — проекты и результаты из годового отчёта УРИТ, авторские задачи из выгрузок, личные достижения из матрицы вклада и события, которыми поделились сами участники."
   },
   "people": [
     {
       "id": "p01",
       "num": "01",
       "name": "Андрей",
+      "fullName": "Андрей Зенько",
       "navSub": "руководитель",
       "role": "Руководитель проектного офиса",
       "breed": "Орловский рысак",
@@ -1155,213 +1344,423 @@ const DATA = {
       "isLeader": true,
       "stats": [
         {
-          "value": 23,
+          "value": "3",
           "suffix": "",
-          "label": "проекта в портфеле",
-          "note": "свёл в единый ритм"
+          "label": "проекта в годовом отчёте",
+          "note": "1 завершён · 2 в работе"
         },
         {
-          "value": 9,
+          "value": "20",
           "suffix": "",
-          "label": "лошадиных сил",
-          "note": "в одной упряжке"
+          "label": "задач в выгрузке",
+          "note": "11 закрыто"
         },
         {
-          "value": 4,
+          "value": "11",
           "suffix": "",
-          "label": "ревью за год",
-          "note": "сверяли курс"
+          "label": "задач закрыто",
+          "note": "из 20 в авторской выгрузке"
         },
         {
-          "value": 1,
+          "value": "15",
           "suffix": "",
-          "label": "табун",
-          "note": "и ни одной отставшей"
+          "label": "направлений в задачах",
+          "note": "от НТИИ до BPMOnline"
         }
       ],
-      "events": [
-        {
-          "date": "20 января",
-          "type": "Старт",
-          "project": "Портфель 2026",
-          "title": "Собрал годовой портфель",
-          "desc": "Разложил инициативы по приоритетам, владельцам и срокам. В одном поле — всё, что влияет на год.",
-          "result": "23 проекта получили владельцев и даты.",
-          "metric": "23 проекта"
+      "highlight": {
+        "label": "Главное в работе",
+        "text": "Реферальная программа завершена: 12 гипотез, 7 на стадии проверки; привлечение ЮЛ — 27 гипотез, 15 проверяются."
+      },
+      "taskStats": {
+        "total": 20,
+        "closed": 11,
+        "monthly": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          3,
+          0,
+          1
+        ],
+        "byStatus": {
+          "Новая": 3,
+          "В работе": 3,
+          "Закрыто": 11,
+          "Исследование": 2,
+          "Экспертиза": 1
         },
-        {
-          "date": "18 апреля",
-          "type": "Рывок",
-          "project": "Портфель 2026",
-          "title": "Ввёл регулярные ревью",
-          "desc": "Раз в месяц — короткая сверка: где мы, что мешает, что меняем. Без длинных презентаций.",
-          "result": "4 ревью за год — и ни одного потерянного проекта.",
-          "metric": "4 ревью"
+        "byTracker": {
+          "Рац. предложение": 1,
+          "Подзадача": 1,
+          "Операционная задача": 7,
+          "История": 1,
+          "CR": 5,
+          "Проблема/Гипотеза/Идея": 2,
+          "Инициатива": 1,
+          "Эпик": 1,
+          "Релиз": 1
         },
-        {
-          "date": "12 ноября",
-          "type": "Финиш",
-          "project": "Портфель 2027",
-          "title": "Защитил ставки на следующий год",
-          "desc": "Собрали три главные ставки года и разложили по владельцам. Дальше — только вперёд.",
-          "result": "Портфель 2027 согласован.",
-          "metric": "3 ставки"
-        }
-      ],
-      "achievements": [
-        "leader",
-        "quiet",
-        "gold",
-        "oats"
-      ],
-      "quote": "Вожак не тот, кто быстрее. Вожак тот, кто знает маршрут.",
-      "personal": "Провёл отпуск в конном походе — без телефона, но с лошадьми.",
+        "byProject": [
+          {
+            "name": "BPMOnline. Направление ФЛ",
+            "count": 2,
+            "closed": 2
+          },
+          {
+            "name": "BPMOnline. Направление ЮЛ",
+            "count": 2,
+            "closed": 1
+          },
+          {
+            "name": "Задачи Проектного офиса",
+            "count": 2,
+            "closed": 1
+          },
+          {
+            "name": "НТИИ",
+            "count": 2,
+            "closed": 0
+          },
+          {
+            "name": "Сарафанное радио",
+            "count": 2,
+            "closed": 0
+          },
+          {
+            "name": "Tessa/Lotus",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "Банковские карты",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "Взаимодействие ГО и ФС (Products)",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "ОПЕРДЕНЬ (Депозиты, Ячейки)",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "Обновления ПО и Тех. работы",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "Отдел интеграции",
+            "count": 1,
+            "closed": 0
+          },
+          {
+            "name": "Персональные данные",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "Платежные сервисы (КП, МФЦ, BSP, ТСО)",
+            "count": 1,
+            "closed": 0
+          },
+          {
+            "name": "Развитие redmine",
+            "count": 1,
+            "closed": 1
+          },
+          {
+            "name": "Рационализаторские предложения",
+            "count": 1,
+            "closed": 0
+          }
+        ]
+      },
       "projects": [
         {
-          "name": "Портфель 2026",
-          "state": "done",
-          "status": "собран",
-          "role": "Владелец портфеля",
-          "period": "январь — ноябрь 2026",
-          "summary": "Собрал все инициативы года в один управляемый портфель: приоритеты, владельцы, сроки.",
-          "done": [
-            "Разложил 23 проекта по приоритетам и владельцам",
-            "Ввёл ежемесячные ревью вместо длинных презентаций",
-            "Довёл портфель до финиша без потерянных проектов",
-            "Синхронизировал девять владельцев и снял главные блокеры"
-          ],
-          "results": [
-            {
-              "value": "23",
-              "label": "проекта в одном поле"
-            },
-            {
-              "value": "4",
-              "label": "ревью за год"
-            }
-          ],
-          "tags": [
-            "портфель",
-            "управление",
-            "ритм"
-          ]
-        },
-        {
-          "name": "Портфель 2027",
+          "id": "prj26",
+          "code": "128567",
+          "name": "Привлечение ЮЛ",
           "state": "work",
-          "status": "в работе",
-          "role": "Архитектор ставок",
-          "period": "ноябрь — декабрь 2026",
-          "summary": "Защитил главные ставки следующего года и разложил их по владельцам.",
-          "done": [
-            "Сформулировал три главные ставки года",
-            "Согласовал владельцев и сроки",
-            "Утвердил портфель 2027"
-          ],
-          "results": [
-            {
-              "value": "3",
-              "label": "ставки на 2027"
-            },
-            {
-              "value": "9",
-              "label": "владельцев"
-            }
-          ],
+          "status": "В работе",
+          "due": "31.12.2026",
+          "period": "до 31.12.2026",
+          "section": "Прочие задачи",
           "tags": [
-            "стратегия",
-            "2027"
+            "Развитие"
+          ],
+          "typeRaw": "Развитие",
+          "owners": [
+            "p03",
+            "p01"
+          ],
+          "ownersRaw": "Зенько А. Маркин Р.",
+          "summary": "Сформированы 27 гипотез, из которых 15 на стадии проверки.",
+          "description": "Сформированы 27 гипотез, из которых 15 на стадии проверки. Выполнена аналитика клиентского пути РКО (конверсия 64,3%) и сформированы новые целевые сегменты клиентов. Запущены пилоты по таргетированной рекламе, работе с заемщиками без РКО и действующими клиентами - владельцами ЮЛ. Разработана система сбора информации о потенциальных клиентах и функционал оценки предложения продуктов."
+        },
+        {
+          "id": "prj27",
+          "code": "128568",
+          "name": "Реферальная программа",
+          "state": "done",
+          "status": "Завершено",
+          "due": "",
+          "period": "завершён в 2026",
+          "section": "Прочие задачи",
+          "tags": [
+            "Развитие"
+          ],
+          "typeRaw": "Развитие",
+          "owners": [
+            "p03",
+            "p01"
+          ],
+          "ownersRaw": "Зенько А. Маркин Р.",
+          "summary": "Сформировано 12 гипотез, из которых 7 на стадии проверки.",
+          "description": "Сформировано 12 гипотез, из которых 7 на стадии проверки. Проверены механики привлечения через действующих клиентов, зарплатные проекты, офлайн-мероприятия, партнеров и таргетированные рекламные кампании. Наиболее эффективные цифровые каналы привлечения (таргет)."
+        },
+        {
+          "id": "prj36",
+          "code": "156928",
+          "name": "Внедрение расчетов в криптовалюте по ВЭД",
+          "state": "work",
+          "status": "В работе",
+          "due": "29.01.2027",
+          "period": "до 29.01.2027",
+          "section": "Прочие задачи",
+          "tags": [
+            "Развитие"
+          ],
+          "typeRaw": "Развитие",
+          "owners": [
+            "p06",
+            "p01"
+          ],
+          "ownersRaw": "Зенько А. Фролова И.",
+          "summary": "Проведен анализ рынка доступного ПО для собственного ЦД и ОООЦВ, партнерских платформ для проведения платежей в криптовалюте.",
+          "description": "Проведен анализ рынка доступного ПО для собственного ЦД и ОООЦВ, партнерских платформ для проведения платежей в криптовалюте. Проведен анализ доступных путей для Банка в рамках участия в пилоте, собрана ориентировочная стоимость каждого из вариантов и выполнен SWOT-анализ. Определен поставщик для пилотного платежа, подписаны NDA и договор. Проведение тестовой сделки запланировано на январь 2027."
+        }
+      ],
+      "kpi": [],
+      "events": [
+        {
+          "date": "11 декабря",
+          "dt": "2026-12-11T17:03:00",
+          "type": "CR",
+          "tracker": "CR",
+          "project": "Взаимодействие ГО и ФС (Products)",
+          "title": "Механизм импорта данных из баз Lotus для формирования базы знаний в Products",
+          "desc": "Закрытая задача #153671.",
+          "result": "Задача закрыта",
+          "resultLabel": "Статус",
+          "metric": "#153671",
+          "people": [
+            "p01"
           ]
         },
         {
-          "name": "Команда проектного офиса",
-          "state": "live",
-          "status": "в ритме",
-          "role": "Вожак табуна",
-          "period": "весь 2026 год",
-          "summary": "Собрал команду из девяти человек и удержал общий темп на всей дистанции.",
-          "done": [
-            "Подобрал роли под сильные стороны каждого",
-            "Ни один участник не сошёл с дистанции"
-          ],
-          "results": [
-            {
-              "value": "9",
-              "label": "человек в табуне"
-            },
-            {
-              "value": "1",
-              "label": "общая цель"
-            }
-          ],
-          "tags": [
-            "команда",
-            "лидерство"
+          "date": "30 октября",
+          "dt": "2026-10-30T18:27:00",
+          "type": "Задача",
+          "tracker": "Операционная задача",
+          "project": "Задачи Проектного офиса",
+          "title": "Планирование и согласование квартального планирования (4 кв. 2026)",
+          "desc": "Закрытая задача #153856.",
+          "result": "Задача закрыта",
+          "resultLabel": "Статус",
+          "metric": "#153856",
+          "people": [
+            "p01"
+          ]
+        },
+        {
+          "date": "01 июля",
+          "dt": "2026-07-01T12:27:00",
+          "type": "CR",
+          "tracker": "CR",
+          "project": "Развитие redmine",
+          "title": "Функционал расчета Эффекта в Redmine",
+          "desc": "Закрытая задача #108129.",
+          "result": "Задача закрыта",
+          "resultLabel": "Статус",
+          "metric": "#108129",
+          "people": [
+            "p01"
+          ]
+        },
+        {
+          "date": "18 мая",
+          "dt": "2026-05-18T17:03:00",
+          "type": "Задача",
+          "tracker": "Инициатива",
+          "project": "Персональные данные",
+          "title": "Уничтожение ПД - этап 1",
+          "desc": "Закрытая задача #128234.",
+          "result": "Задача закрыта",
+          "resultLabel": "Статус",
+          "metric": "#128234",
+          "people": [
+            "p01"
+          ]
+        },
+        {
+          "date": "30 апреля",
+          "dt": "2026-04-30T09:33:00",
+          "type": "Релиз",
+          "tracker": "Релиз",
+          "project": "Обновления ПО и Тех. работы",
+          "title": "Запуск процедуры обезличивания данных",
+          "desc": "Закрытая задача #108405.",
+          "result": "Задача закрыта",
+          "resultLabel": "Статус",
+          "metric": "#108405",
+          "people": [
+            "p01"
           ]
         }
       ],
       "offtime": [
         {
           "kind": "Отпуск",
-          "title": "Конный поход в горах",
-          "place": "Горный маршрут",
-          "dates": "июль 2026",
-          "days": 8,
-          "story": "Провёл отпуск в конном походе — без телефона, но с лошадьми.",
+          "title": "Питер",
+          "place": "Санкт-Петербург",
+          "dates": "2026",
+          "story": "Был впервые в Питере — пожил бы с удовольствием в этом городе какое-то время.",
+          "tags": [
+            "путешествие",
+            "впервые"
+          ]
+        },
+        {
+          "kind": "Отпуск",
+          "title": "Китай",
+          "place": "Китай",
+          "dates": "2026",
+          "story": "Посетил Китай — 5 городов.",
           "highlights": [
-            "8 дней вне сети",
-            "В седле каждый день"
+            "5 городов"
           ],
           "tags": [
-            "лошади",
-            "горы",
-            "офлайн"
+            "путешествие"
           ]
         },
         {
           "kind": "Хобби",
-          "title": "Походная кухня",
-          "place": "Выезды на природу",
-          "dates": "май — сентябрь 2026",
-          "story": "Собрал свою походную кухню: котелок, горелка и фирменный чай на травах.",
+          "title": "Вейкборд",
+          "dates": "2026",
+          "story": "Впервые покатался на вейкборде — получилось, будем наращивать навыки в следующем году.",
+          "tags": [
+            "спорт",
+            "впервые"
+          ]
+        },
+        {
+          "kind": "Хобби",
+          "title": "Эндуро",
+          "dates": "2026",
+          "story": "Проехал 1000 км по полям на Эндурике.",
           "highlights": [
-            "Фирменный чай на травах"
+            "1000 км по полям"
           ],
           "tags": [
-            "костёр",
-            "отдых"
+            "мотоцикл"
           ]
         }
-      ]
+      ],
+      "lifeEvents": [
+        "Не поменял машину и не поменял ноутбук)",
+        "Впервые не отмечал День рождения"
+      ],
+      "personal": "Питер, Китай — 5 городов, вейкборд и эндуро.",
+      "timelog": null,
+      "h1Report": ""
     }
   ],
-  "teamEvents": [],
-  "barriers": [],
-  "nominations": [],
-  "achCounts": {
-    "leader": 1,
-    "quiet": 4,
-    "gold": 4,
-    "oats": 5
-  },
-  "teamSize": 9
+  "projects": [
+    {
+      "id": "prj26",
+      "code": "128567",
+      "name": "Привлечение ЮЛ",
+      "state": "work",
+      "status": "В работе",
+      "due": "31.12.2026",
+      "period": "до 31.12.2026",
+      "section": "Прочие задачи",
+      "tags": [
+        "Развитие"
+      ],
+      "typeRaw": "Развитие",
+      "owners": [
+        "p03",
+        "p01"
+      ],
+      "ownersRaw": "Зенько А. Маркин Р.",
+      "summary": "Сформированы 27 гипотез, из которых 15 на стадии проверки.",
+      "description": "Сформированы 27 гипотез, из которых 15 на стадии проверки. Выполнена аналитика клиентского пути РКО (конверсия 64,3%) и сформированы новые целевые сегменты клиентов. Запущены пилоты по таргетированной рекламе, работе с заемщиками без РКО и действующими клиентами - владельцами ЮЛ. Разработана система сбора информации о потенциальных клиентах и функционал оценки предложения продуктов."
+    },
+    {
+      "id": "prj27",
+      "code": "128568",
+      "name": "Реферальная программа",
+      "state": "done",
+      "status": "Завершено",
+      "due": "",
+      "period": "завершён в 2026",
+      "section": "Прочие задачи",
+      "tags": [
+        "Развитие"
+      ],
+      "typeRaw": "Развитие",
+      "owners": [
+        "p03",
+        "p01"
+      ],
+      "ownersRaw": "Зенько А. Маркин Р.",
+      "summary": "Сформировано 12 гипотез, из которых 7 на стадии проверки.",
+      "description": "Сформировано 12 гипотез, из которых 7 на стадии проверки. Проверены механики привлечения через действующих клиентов, зарплатные проекты, офлайн-мероприятия, партнеров и таргетированные рекламные кампании. Наиболее эффективные цифровые каналы привлечения (таргет)."
+    },
+    {
+      "id": "prj36",
+      "code": "156928",
+      "name": "Внедрение расчетов в криптовалюте по ВЭД",
+      "state": "work",
+      "status": "В работе",
+      "due": "29.01.2027",
+      "period": "до 29.01.2027",
+      "section": "Прочие задачи",
+      "tags": [
+        "Развитие"
+      ],
+      "typeRaw": "Развитие",
+      "owners": [
+        "p06",
+        "p01"
+      ],
+      "ownersRaw": "Зенько А. Фролова И.",
+      "summary": "Проведен анализ рынка доступного ПО для собственного ЦД и ОООЦВ, партнерских платформ для проведения платежей в криптовалюте.",
+      "description": "Проведен анализ рынка доступного ПО для собственного ЦД и ОООЦВ, партнерских платформ для проведения платежей в криптовалюте. Проведен анализ доступных путей для Банка в рамках участия в пилоте, собрана ориентировочная стоимость каждого из вариантов и выполнен SWOT-анализ. Определен поставщик для пилотного платежа, подписаны NDA и договор. Проведение тестовой сделки запланировано на январь 2027."
+    }
+  ],
+  "teamEvents": []
 };
 
 /* --------------------------------------------------------------------------
    Утилиты
    -------------------------------------------------------------------------- */
 const people = DATA.people;
+const projects = DATA.projects;
 const byId = Object.fromEntries(people.map(p => [p.id, p]));
-/* В личном шаблоне приходит только один участник, поэтому частоту подков
-   по всей команде можно передать готовыми числами: DATA.achCounts и DATA.teamSize. */
-const achCount = Object.assign({}, DATA.achCounts || {});
-if (!DATA.achCounts) people.forEach(p => p.achievements.forEach(id => { achCount[id] = (achCount[id] || 0) + 1; }));
-const teamSize = DATA.teamSize || people.length;
-const totalAch = people.reduce((sum, p) => sum + p.achievements.length, 0);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tabOrder = ['team', ...people.map(p => p.id), 'personal', 'final'];
-
-const FEATURED = {};
 
 const ART = {
   "p01": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj48ZGVmcz48cGF0dGVybiBpZD0iaHQiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iNy41IiBjeT0iNy41IiByPSIyLjYiIGZpbGw9IiNkNmZmM2YiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjMzE1NWZmIi8+PGNpcmNsZSBjeD0iMzk2IiBjeT0iMjUyIiByPSIyMTQiIGZpbGw9IiNkNmZmM2YiLz48Y2lyY2xlIGN4PSIzOTYiIGN5PSIyNTIiIHI9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzE1NWZmIiBzdHJva2Utb3BhY2l0eT0iLjI4IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI0MzgiIGN5PSI2MDAiIHI9IjIwMCIgZmlsbD0idXJsKCNodCkiLz48Y2lyY2xlIGN4PSIzOTYiIGN5PSIyNTIiIHI9IjI1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExNTEzIiBzdHJva2Utb3BhY2l0eT0iLjMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtZGFzaGFycmF5PSIzIDE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSI0MTQiIHk9IjQxMiIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjExIiByeD0iNS41IiBmaWxsPSIjZmY4YTRjIiB0cmFuc2Zvcm09InJvdGF0ZSgtOSA0MTQgNDEyKSIvPjxyZWN0IHg9IjQxNCIgeT0iNDM1IiB3aWR0aD0iNjMiIGhlaWdodD0iMTEiIHJ4PSI1LjUiIGZpbGw9IiNkNmZmM2YiIHRyYW5zZm9ybT0icm90YXRlKC05IDQxNCA0MzUpIi8+PHBhdGggZD0iTTYxIDMzMmgxOE03MCAzMjN2MTgiIHN0cm9rZT0iI2Q2ZmYzZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTI1IDM3OGgxOE01MzQgMzY5djE4IiBzdHJva2U9IiNmZjhhNGMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iNzYiIHk9IjU0OCIgd2lkdGg9IjQ0OCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiNmZjhhNGMiIHRyYW5zZm9ybT0icm90YXRlKC0zIDMwMCA1NTYpIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQgMzMpIHNjYWxlKDE1IDE1KSIgc3Ryb2tlPSIjMTExNTEzIiBzdHJva2Utd2lkdGg9Ii4yNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiPjxwYXRoIGZpbGw9IiNkNmZmM2YiIGQ9Ik0yOC43MjEgMTIuODQ5czMuODA5IDEuNjQzIDUuNTMyLjQ0OWMxLjcyMy0xLjE5MyAyLjExLTIuNzczIDEuMTU5LTQuNzM2LS45NTEtMS45NjEtMy42MjMtMi43MzItMy43MTItNS4yOTIgMCAwLS4yOTggNC4xNDEgMS41MTMgNS41MDUgMi41NjIgMS45MzMtLjQ0NiA0LjIxLTMuNTIyIDMuODI4LTMuMDc4LS4zODItLjk3LjI0Ni0uOTcuMjQ2eiIvPjxwYXRoIGZpbGw9IiNkMTdiMjEiIGQ9Ik0yMy44NzUgMTkuMzc1cy0uNjI4IDIuNTQyLjE4NyA1LjAzYy4xNDUuMzQxLjA0OS41NTYtLjIwOC42NzgtLjI1Ni4xMjItNC4yOTQgMS41NDItNC43MjkgMS43NzEtLjM5Ni4yMDgtMS4xNDIgMS43OC0xLjIwOCAyLjg1NC44NDQuMjE4IDEuNjI1LjEwNCAxLjYyNS4xMDRzLjAyNS0xLjkxNS4yMDgtMi4wNDJjLjE4My0uMTI3IDUuNjg2LTEuMDQ4IDYuMDYyLTEuNzcxczEuNjExLTMuODg4LjgxMi01LjI5MmMtLjIyNS0uMzk1LS42MzctMS4xNS0uNjM3LTEuMTVsLTIuMTEyLS4xODJ6Ii8+PHBhdGggZmlsbD0iIzExMTUxMyIgZD0iTTE3LjkxNyAyOS43MDhzLS42MTYgMS45OTMuMDA4IDIuMTM4Yy42MDUuMTQxIDEuNjk0LS4zODggMS43NTUtLjY0Ni4wODEtLjM0My4yMTYtMS4xNzkuMDk4LTEuMzY2LS4xMTgtLjE4Ni0xLjg2MS0uMTI2LTEuODYxLS4xMjZ6Ii8+PHBhdGggZmlsbD0iI2QxN2IyMSIgZD0iTTExLjgxMiAyMS44NzVsLS43NS0yLjU2MnMtMi43NjYgMi4xMDUtMy45MzggMy41OTRjLS4zNDQuNDM3LTEuODQ3IDMuMTk4LTEuNzIyIDQuNDEzLjA1LjQ4OC40NzQgMi41ODMuNDc0IDIuNTgzbDEuNjUxLS40NjVzLTEuMzEyLTEuODk2LTEuMDIxLTIuNTYyYzEuNDI4LTMuMjYzIDUuMzA2LTUuMDAxIDUuMzA2LTUuMDAxeiIvPjxwYXRoIGZpbGw9IiMxMTE1MTMiIGQ9Ik03LjY3OSAyOS40MjRjLS4xNzItLjEzOS0xLjgwMy40NzktMS44MDMuNDc5cy4wNTcgMi4wODUuNjk1IDIuMDIyYy42MTgtLjA2MSAxLjQ4LS45MTIgMS40NTUtMS4xNzUtLjAzNC0uMzUxLS4xNzUtMS4xODctLjM0Ny0xLjMyNnoiLz48cGF0aCBmaWxsPSIjZmZiZTU1IiBkPSJNMjcuMTg4IDExLjE4OGMtMy40MzcuMTU2LTcuMjA3LjQzOC05LjUuNDM4LTMuNjU1IDAtNS4yMTktMS40MjgtNi41NjItMi42MjVDOC44MzggNi45NjQgOC4xNjcgNC43NzkgNiA1LjUwMWMwIDAtLjYzMi0uNDExLTEuMjQ3LS43NzhsLS4yNjEtLjE1MmMtLjI1Ni0uMTQ4LS40OTItLjI3Ni0uNjU2LS4zNDctLjE2NC0uMDcyLS4yNTgtLjA4Ny0uMjI4LS4wMS4wMTkuMDUxLjA5My4xNDMuMjM2LjI4Ni40NzIuNDcyLjY3NS45NS43MjggMS4zOTUtMi4wMSAxLjIwMi0yLjA5MyAyLjI3Ni0yLjg3MSAzLjU1Mi0uNDkyLjgwNy0xLjM2IDIuMDU0LTEuNTYgMi41MTUtLjQxMi45NDggMS4wMjQgMi4wNTIgMS43MDYgMS40MDcuODkzLS44NDUuOTYxLTEuMTIyIDIuMDMyLTEuNzQ0Ljk4My0uMDE2IDEuOTc1LS40MTYgMi4zMDgtMS4wMiAwIDAgLjkzOCAyLjA4MyAxLjkzOCAzLjU4M3MyLjUgMy4xMjUgMi41IDMuMTI1Yy0uMTMxIDEuMjI3LjEyIDIuMTc2LjU0OSAyLjkyMi0uMzg1Ljc1Ny0uOTI0IDEuODA3LTEuNDE3IDIuNzQ1LS42NTYgMS4yNDUtMS40NzMgMy4yMjQtMS4yMDggMy42MTguNTM0Ljc5OCAyLjcxOSAyLjkyNiA0LjEzNyAzLjMxMSAxLjAzLjI4IDIuMTQuNDM3IDIuMTQuNDM3bC0uMTkzLTEuNTc0cy0xLjM0My4yMTMtMS44NzUtLjA4M2MtMS40MjctLjc5NS0yLjY2Ni0yLjI0OC0yLjcwOC0yLjU0Mi0uMDctLjQ4NyAzLjg0MS0yLjg2OCA1LjE0LTMuNjQ1IDIuMjY2LjA5NyA2LjAyMi0uMzY5IDguNjI2LTEuNzAyLjk1OCAxLjg2IDIuOTc4IDIuNTEzIDIuOTc4IDIuNTEzcy42NjcgMi4yMDggMS4zNzUgNC4xMjVjLTEuMDE3LjUzMy00LjQ2OCAzLjI1NC00Ljk3NSAzLjg1NC0uNDU2LjU0LS44NTYgMi40OS0uODU2IDIuNDkuODIuMzc1IDEuNTcuMTg3IDEuNTcuMTg3cy4wMzktMS41NjIuMzg1LTIuMDczYy4zNDYtLjUxMSA0LjcwMS0yLjU1OSA1Ljk1OC0zLjQ1OC40OTItLjM1Mi40MDQtLjkwMy4yNjItMS41NTItLjMyMS0xLjQ3MS0uOTctNC43ODEtLjk3MS00Ljc4MiA1LjE0Ni0yLjk3OSA2LjQ1OC0xMS4zMTYtMi4zNTQtMTAuOTE2eiIvPjxwYXRoIGZpbGw9IiMxMTE1MTMiIGQ9Ik0yMi4zMzYgMzMuNzgycy0uNjE2IDEuOTkzLjAwOCAyLjEzOGMuNjA1LjE0MSAxLjY5NC0uMzg4IDEuNzU1LS42NDYuMDgxLS4zNDMuMjE2LTEuMTc5LjA5OC0xLjM2Ni0uMTE4LS4xODctMS44NjEtLjEyNi0xLjg2MS0uMTI2em0tNy42NzYtNS4yOTZjLS4xNjcuMTQ2LjE2NCAxLjg1OS4xNjQgMS44NTlzMi4wNjQuMjk5IDIuMTExLS4zNGMuMDQ1LS42Mi0uNjQ3LTEuNjE0LS45MS0xLjYzNC0uMzUxLS4wMjctMS4xOTgtLjAzMS0xLjM2NS4xMTV6Ii8+PHBhdGggZmlsbD0iI2Q2ZmYzZiIgZD0iTTEyLjY1NSA5LjA3YzEuNzczIDEuNDQ2IDMuMTQ3LjMyMiAzLjE0Ny4zMjItMS4yOTUtLjI3MS0yLjA1Ni0uODY3LTIuNzA4LTEuNTYyLjgzNS0uMTMxIDEuMjg3LS42NjYgMS4yODctLjY2Ni0xLjA2MS0uMDEzLTEuODI0LS4zLTIuNDg1LS42OTktLjU2NS0uNjE0LTEuMjMzLTEuMjAyLTIuMjU0LTEuNjMxLS4yOTQtLjEyNS0uNjA2LS4yMS0uOTIyLS4yNzYtLjA4Ni0uMDI1LS4xNzgtLjA2My0uMjU4LS4wNzMtLjkwNi0uMTE0LTEuODQ1LjA1MS0yLjczNy42MDMtLjMyMi4yLS4yMTQuNjM5LjExNy42MjMgMS43NDEtLjA4NSAyLjg2Ni41ODIgMy40NyAxLjYzMyAyLjE2OSAzLjc3MiA1LjM0NCAzLjg3NSA1LjM0NCAzLjg3NXMtMS4yOS0uNjg4LTIuMDAxLTIuMTQ5eiIvPjxjaXJjbGUgZmlsbD0iIzExMTUxMyIgY3g9IjQuMjUiIGN5PSI4LjA0NyIgcj0iLjM0OSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MjQgMTAwKSByb3RhdGUoMTQpIj48cGF0aCBkPSJNMC0yNEM0LTcgNy00IDI0IDBDNyA0IDQgNyAwIDI0Qy00IDctNyA0LTI0IDBDLTctNC00LTcgMC0yNFoiIGZpbGw9IiNmZjhhNGMiLz48cGF0aCBkPSJNMC0yNEM0LTcgNy00IDI0IDBDNyA0IDQgNyAwIDI0Qy00IDctNyA0LTI0IDBDLTctNC00LTcgMC0yNFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTUxMyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHRyYW5zZm9ybT0ic2NhbGUoLjU2KSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCA2NCkgcm90YXRlKC04KSI+PHJlY3QgeD0iLTMxIiB5PSItMjYiIHdpZHRoPSI2MiIgaGVpZ2h0PSI1MiIgcng9IjE1IiBmaWxsPSIjZmY4YTRjIiBzdHJva2U9IiMxMTE1MTMiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjAiIHk9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTExNTEzIj4wMTwvdGV4dD48L2c+PC9zdmc+"
@@ -1441,19 +1840,24 @@ const PERSON_STYLE = {
 const styleOf = id => PERSON_STYLE[id] || {accent:'#d6ff3f', tint:'#efffc0'};
 
 const STATUS_META = {
-  done:{label:'Доведены', color:'#d6ff3f'},
-  live:{label:'Работают', color:'#63e2ff'},
-  work:{label:'В работе', color:'#ff9b52'}
+  done:{label:'Завершено', color:'#d6ff3f'},
+  work:{label:'В работе', color:'#ff9b52'},
+  live:{label:'Работают', color:'#63e2ff'}
 };
+const STATUS_KEYS = ['done','work'];
 const TYPE_STYLE = {
-  'Старт':{bg:'#3155ff', fg:'#ffffff'},
-  'Рывок':{bg:'#ff9b52', fg:'#111513'},
-  'Барьер':{bg:'#ff7498', fg:'#111513'},
-  'Финиш':{bg:'#d6ff3f', fg:'#111513'}
+  'Релиз':{bg:'#3155ff', fg:'#ffffff'},
+  'CR':{bg:'#ff9b52', fg:'#111513'},
+  'История':{bg:'#63e2ff', fg:'#111513'},
+  'Эпик':{bg:'#a996ff', fg:'#111513'},
+  'Баг':{bg:'#ff7498', fg:'#111513'},
+  'Ошибка':{bg:'#ff7498', fg:'#111513'},
+  'Задача':{bg:'#d6ff3f', fg:'#111513'},
+  'Процесс':{bg:'#59e6a8', fg:'#111513'}
 };
 const BARRIER_ACCENTS = ['#d6ff3f','#63e2ff','#ff9b52','#ff9ed2'];
 const AWARD_COLORS = ['#d6ff3f','#63e2ff','#ff9ed2','#ffb86b','#a996ff','#ffd84a'];
-const PROFILE_STATE_ORDER = ['done','live','work'];
+const PROFILE_STATE_ORDER = ['done','work'];
 const OFFTIME_KIND = {
   'Отпуск': {icon:'ic-route', bg:'var(--accent)'},
   'Хобби': {icon:'ic-heart', bg:'#63e2ff'},
@@ -1480,32 +1884,55 @@ function monthIndex(date){
   return MONTHS.indexOf(name);
 }
 function initials(name){ return String(name).trim().slice(0,1).toUpperCase(); }
+function escapeHtml(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function fmtHours(n){ n = Number(n) || 0; return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace('.', ','); }
+function photoCount(p){
+  const a = (p.offtime || []).reduce((n,x) => n + (Array.isArray(x.photos) ? x.photos.length : 0), 0);
+  const b = (p.lifeEvents || []).reduce((n,x) => n + (x && typeof x === 'object' && Array.isArray(x.photos) ? x.photos.length : 0), 0);
+  return a + b;
+}
 
-const RARITY_TOTALS = {gold:0, silver:0, bronze:0};
-people.forEach(p => p.achievements.forEach(id => { RARITY_TOTALS[rarityKey(achCount[id] || 0)]++; }));
 const STATUS_COUNTS = {done:0, live:0, work:0};
-Object.values(FEATURED).forEach(f => { STATUS_COUNTS[f.state] = (STATUS_COUNTS[f.state] || 0) + 1; });
-const TOTAL_EVENTS = people.reduce((sum,p) => sum + p.events.length, 0);
-const TOTAL_ACH = totalAch;
+projects.forEach(pr => { STATUS_COUNTS[pr.state] = (STATUS_COUNTS[pr.state] || 0) + 1; });
+const TOTAL_PROJECTS = projects.length;
+const TOTAL_KPI = people.reduce((sum,p) => sum + (p.kpi || []).length, 0);
+const KPI_FILLED = people.filter(p => (p.kpi || []).length).length;
+const MATRIX_KPI = people.reduce((sum,p) => sum + (p.kpi || []).filter(it => !it.custom).length, 0);
+const CUSTOM_KPI_COUNT = TOTAL_KPI - MATRIX_KPI;
+const KPI_FACTOR_COUNT = new Set(people.flatMap(p => (p.kpi || []).filter(it => !it.custom).map(it => it.num))).size;
+const TASKS_FILLED = people.filter(p => p.taskStats).length;
+const PERSONAL_FILLED = people.filter(p => p.personal).length;
+const TIMELOG_FILLED = people.filter(p => p.timelog).length;
+const TOTAL_TASKS = people.reduce((sum,p) => sum + (p.taskStats ? p.taskStats.total : 0), 0);
+const TOTAL_CLOSED = people.reduce((sum,p) => sum + (p.taskStats ? p.taskStats.closed : 0), 0);
+const TOTAL_PHOTOS = people.reduce((sum,p) => sum + photoCount(p), 0);
+const TOTAL_TIMELOG_HOURS = people.reduce((sum,p) => sum + (p.timelog ? p.timelog.hours : 0), 0);
+const TOTAL_ACH = TOTAL_KPI;
 
 /* ---------- данные графиков ---------- */
 function activityCounts(personId = 'all'){
-  const counts = Array(12).fill(0);
-  const list = personId === 'all' ? people.flatMap(p => p.events) : (PEOPLE_MAP[personId]?.events || []);
-  list.forEach(e => { const i = monthIndex(e.date); if (i >= 0) counts[i]++; });
-  return counts;
+  if (personId === 'all') return people.reduce((acc,p) => {
+    if (p.taskStats) p.taskStats.monthly.forEach((n,i) => { acc[i] += n; });
+    return acc;
+  }, Array(12).fill(0));
+  const p = PEOPLE_MAP[personId];
+  return p && p.taskStats ? p.taskStats.monthly.slice() : Array(12).fill(0);
 }
 function activitySummary(personId = 'all'){
   const counts = activityCounts(personId);
   const total = counts.reduce((a,b) => a + b, 0);
   const max = Math.max(1, ...counts);
   const tops = counts.map((n,i) => n === max && n > 0 ? i : -1).filter(i => i >= 0);
+  const p = personId === 'all' ? null : PEOPLE_MAP[personId];
+  if (p && !p.taskStats) return `${p.name}: ${p.taskStatsNote || 'выгрузка авторских задач пока не заполнена'}`;
+  if (total === 0) return `${p ? p.name + ': ' : 'Команда: '}закрытых задач в выгрузке пока нет`;
   if (personId === 'all') {
-    return `${total} ${plural(total,['событие','события','событий'])} в ленте года · пик — ${MONTHS_NOM[tops[0]]} (${max})`;
+    return `${total} ${plural(total,['закрытая задача','закрытые задачи','закрытых задач'])} в выгрузках · пик — ${MONTHS_NOM[tops[0]]} (${max})`;
   }
-  const p = PEOPLE_MAP[personId];
   const label = tops.length === 1 ? `пик — ${MONTHS_NOM[tops[0]]}` : `активнее всего — ${tops.map(i => MONTHS_NOM[i]).join(', ')}`;
-  return `${p.name}: ${total} ${plural(total,['событие','события','событий'])} · ${label}`;
+  return `${p.name}: ${total} ${plural(total,['закрытая задача','закрытые задачи','закрытых задач'])} · ${label}`;
 }
 function activityBars(personId = 'all'){
   const counts = activityCounts(personId);
@@ -1523,14 +1950,14 @@ function activityBars(personId = 'all'){
 
 /* ---------- личный дашборд: фокус по проектам ---------- */
 function profileFocusItems(p){
-  return (p.projects || [])
-    .map(pr => ({name:pr.name, count:(pr.done || []).length}))
-    .sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, 'ru'));
+  if (!p.taskStats) return [];
+  return p.taskStats.byProject.slice(0, 6).map(x => ({name:x.name, count:x.count}));
 }
 function profileFocusBars(p){
   const items = profileFocusItems(p);
+  if (!items.length) return `<div class="focus-empty">${p.taskStats ? 'В выгрузке пока нет задач по проектам.' : (p.taskStatsNote || 'Выгрузка авторских задач пока не заполнена — данные ещё собираются.')}</div>`;
   const max = Math.max(1, ...items.map(x => x.count));
-  return `<div class="focus-chart">${items.map((x,i) => `<div class="focus-row" title="${x.name}: ${x.count} ${plural(x.count,['шаг','шага','шагов'])}">
+  return `<div class="focus-chart">${items.map((x,i) => `<div class="focus-row" title="${x.name}: ${x.count} ${plural(x.count,['задача','задачи','задач'])}">
     <span class="focus-rank">${String(i + 1).padStart(2,'0')}</span>
     <span class="focus-label">${x.name}</span>
     <span class="focus-track"><i style="--w:${Math.max(8, Math.round(x.count / max * 100))}%"></i></span>
@@ -1538,10 +1965,13 @@ function profileFocusBars(p){
   </div>`).join('')}</div>`;
 }
 function profileFocusSummary(p){
+  if (!p.taskStats) return `${p.name}: ${p.taskStatsNote || 'выгрузка авторских задач пока не заполнена'}`;
   const items = profileFocusItems(p);
-  const total = items.reduce((sum,x) => sum + x.count, 0);
+  const total = p.taskStats.total;
+  const closed = p.taskStats.closed;
   const top = items[0];
-  return `${total} ${plural(total,['шаг','шага','шагов'])} по проектам${top ? ` · больше всего — ${top.name} (${top.count})` : ''}`;
+  const base = `${total} ${plural(total,['задача','задачи','задач'])} в выгрузке · ${closed} ${plural(closed,['закрыта','закрыты','закрыто'])}`;
+  return `${base}${top ? ` · больше всего — ${top.name} (${top.count})` : ''}`;
 }
 
 /* ---------- личный дашборд: портфель проектов ---------- */
@@ -1565,12 +1995,14 @@ function profileProjectCard(pr, i, p){
   const results = pr.results || [];
   const tags = pr.tags || [];
   const done = pr.done || [];
+  const description = pr.description || '';
   return `<article class="pf-card reveal" data-pf-card data-state="${state}" style="--delay:${i * 55}ms;--state-color:${meta.color}">
-    <div class="pf-card-top"><span class="pf-card-idx">проект ${String(i + 1).padStart(2,'0')}</span><span class="pf-state"><i></i>${pr.status || meta.label}</span></div>
+    <div class="pf-card-top"><span class="pf-card-idx">${pr.code ? '#' + pr.code : 'проект ' + String(i + 1).padStart(2,'0')}</span><span class="pf-state"><i></i>${pr.status || meta.label}</span></div>
     <h3 class="pf-name">${pr.name}</h3>
-    <div class="pf-meta"><span>${pr.role || ''}</span><span>${pr.period || ''}</span></div>
-    <p class="pf-desc">${pr.summary || ''}</p>
+    <div class="pf-meta"><span>${pr.role || (pr.ownersRaw ? 'Ответственный' : '')}</span><span>${pr.period || ''}</span></div>
+    ${pr.summary && !description ? `<p class="pf-desc">${pr.summary}</p>` : ''}
     ${done.length ? `<div class="pf-done"><div class="pf-done-title">Что сделано</div><ul>${done.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    ${description ? `<div class="pf-done pf-done--text"><div class="pf-done-title">Результат по годовому отчёту</div><p class="pf-report-text">${description}</p></div>` : ''}
     ${results.length ? `<div class="pf-results">${results.map(r => `<div class="pf-result"><strong>${r.value}</strong><span>${r.label}</span></div>`).join('')}</div>` : ''}
     ${tags.length ? `<div class="pf-tags">${tags.map(t => `<span>#${t}</span>`).join('')}</div>` : ''}
   </article>`;
@@ -1583,7 +2015,13 @@ function profileProjectCards(p, filter = 'all'){
 }
 function renderProfileProjects(p){
   const total = (p.projects || []).length;
-  if (!total) return '';
+  if (!total) return `<section class="section profile-projects" id="projects-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">портфель</span>мои проекты</span><h2 class="display-title">Мой <em>портфель</em></h2></div>
+      <p class="section-note">${p.projectsNote || 'В годовом отчёте УРИТ пока нет проектов, где этот участник указан ответственным.'}</p>
+    </div>
+    <div class="empty-panel"><div class="empty-panel-mark">${symbol('ic-route')}</div><div><h3>Портфель пока пуст</h3><p>${p.projectsNote || 'В годовом отчёте УРИТ ещё нет проектов с этим ответственным. Если данные появятся — карточки проектов и фильтры заполнятся автоматически.'}</p></div></div>
+  </section>`;
   const counts = profileStateCounts(p);
   const doneEnd = (counts.done / total * 360).toFixed(1);
   const liveEnd = ((counts.done + counts.live) / total * 360).toFixed(1);
@@ -1606,42 +2044,68 @@ function renderProfileProjects(p){
 }
 
 /* ---------- личный дашборд: жизнь вне трассы ---------- */
+function photoButton(ph, cls = 'photo-thumb'){
+  const alt = escapeHtml(ph.alt || 'Фото из личного архива');
+  const pos = ph.position ? ` style="object-position:${escapeHtml(ph.position)}"` : '';
+  return `<button class="${cls}${ph.portrait ? ' ' + cls + '--portrait' : ''}" type="button" data-lightbox="${escapeHtml(ph.src)}" data-photo-caption="${alt}" aria-label="Открыть фото: ${alt}"><img src="${escapeHtml(ph.src)}" alt="${alt}" loading="lazy"${pos}></button>`;
+}
 function offtimeCard(item, i){
   const st = OFFTIME_KIND[item.kind] || OFFTIME_KIND['Хобби'];
   const isTrip = item.kind === 'Отпуск';
   const highlights = item.highlights || [];
   const tags = item.tags || [];
+  const photos = item.photos || [];
+  const hasFoot = highlights.length || (isTrip && item.days);
   return `<article class="offtime-card${isTrip ? ' offtime-card--trip' : ''} reveal" style="--kind-bg:${st.bg};--delay:${i * 60}ms">
     <div class="offtime-top">
       <span class="offtime-kind">${symbol(st.icon)}${item.kind}</span>
-      <span class="offtime-dates">${item.dates || ''}</span>
+      ${item.dates ? `<span class="offtime-dates">${item.dates}</span>` : ''}
     </div>
     <h3 class="offtime-title">${item.title}</h3>
-    <div class="offtime-place">${symbol('ic-route')}${item.place || ''}</div>
+    ${item.place ? `<div class="offtime-place">${symbol('ic-route')}${item.place}</div>` : ''}
     <p class="offtime-story">${item.story || ''}</p>
-    <div class="offtime-foot">
+    ${photos.length ? `<div class="offtime-gallery offtime-gallery--${photos.length === 1 ? 'single' : 'multi'}">${photos.map(ph => photoButton(ph, 'offtime-photo')).join('')}</div>` : ''}
+    ${hasFoot ? `<div class="offtime-foot">
       <div class="offtime-highlights">${highlights.map(h => `<span>${h}</span>`).join('')}</div>
       ${isTrip && item.days ? `<span class="offtime-days"><strong>${item.days}</strong>${plural(item.days,['день','дня','дней'])}</span>` : ''}
-    </div>
+    </div>` : ''}
     ${tags.length ? `<div class="offtime-tags">${tags.map(t => `<span>#${t}</span>`).join('')}</div>` : ''}
   </article>`;
 }
 function renderOfftime(p){
   const items = p.offtime || [];
-  if (!items.length) return '';
+  const life = (p.lifeEvents || []).map(x => typeof x === 'string' ? { text:x, photos:[] } : x);
+  if (!items.length && !life.length) return `<section class="section offtime-section" id="offtime-${p.id}">
+    <div class="offtime-band offtime-band--empty">
+      <div class="offtime-head">
+        <div><span class="eyebrow"><span class="idx">вне трассы</span>жизнь после работы</span><h2 class="display-title">Отдых <em>и хобби</em></h2></div>
+      </div>
+      <div class="empty-panel empty-panel--soft"><div class="empty-panel-mark">${symbol('ic-route')}</div><div><h3>Пока нет данных</h3><p>Личные события, поездки и хобби ещё не присланы. Как только информация появится, добавлю её в этот блок.</p></div></div>
+    </div>
+  </section>`;
   const trips = items.filter(x => x.kind === 'Отпуск');
   const days = trips.reduce((sum,x) => sum + (Number(x.days) || 0), 0);
+  const totalStories = items.length + life.length;
+  const totalPhotos = photoCount(p);
+  const kpis = [];
+  if (trips.length) kpis.push(`<div class="offtime-kpi"><strong>${trips.length}</strong><span>${plural(trips.length,['отпуск','отпуска','отпусков'])}</span></div>`);
+  if (days > 0) kpis.push(`<div class="offtime-kpi"><strong>${days}</strong><span>${plural(days,['день','дня','дней'])} в отпуске</span></div>`);
+  if (totalStories) kpis.push(`<div class="offtime-kpi"><strong>${totalStories}</strong><span>${plural(totalStories,['история','истории','историй'])}</span></div>`);
+  if (totalPhotos) kpis.push(`<div class="offtime-kpi offtime-kpi--photos"><strong>${totalPhotos}</strong><span>фото из архива</span></div>`);
   return `<section class="section offtime-section" id="offtime-${p.id}">
     <div class="offtime-band">
       <div class="offtime-head">
         <div><span class="eyebrow"><span class="idx">вне трассы</span>жизнь после работы</span><h2 class="display-title">Отдых <em>и хобби</em></h2></div>
-        <div class="offtime-kpis" aria-label="Итоги вне работы">
-          <div class="offtime-kpi"><strong>${trips.length}</strong><span>${plural(trips.length,['отпуск','отпуска','отпусков'])}</span></div>
-          <div class="offtime-kpi"><strong>${days}</strong><span>${plural(days,['день','дня','дней'])} вне офиса</span></div>
-          <div class="offtime-kpi"><strong>${items.length}</strong><span>${plural(items.length,['история','истории','историй'])}</span></div>
-        </div>
+        <div class="offtime-kpis" aria-label="Итоги вне работы">${kpis.join('')}</div>
       </div>
       <div class="offtime-grid">${items.map(offtimeCard).join('')}</div>
+      ${life.length ? `<div class="life-strip reveal">
+        <div class="life-strip-head"><span>Личные события года</span><b>${life.length}</b></div>
+        <ol class="life-list${life.some(x => (x.photos || []).length) ? ' life-list--photos' : ''}">${life.map((ev,i) => {
+          const photos = ev.photos || [];
+          return `<li class="life-item${photos.length ? ' has-photo' : ''}"><i class="life-index">${String(i + 1).padStart(2,'0')}</i><div class="life-entry"><span class="life-text">${ev.text || ''}</span>${photos.length ? `<div class="life-thumbs">${photos.map(ph => photoButton(ph, 'life-thumb')).join('')}</div>` : ''}</div></li>`;
+        }).join('')}</ol>
+      </div>` : ''}
     </div>
   </section>`;
 }
@@ -1677,14 +2141,14 @@ function iconArrow(){ return '→'; }
 /* ---------- team: hero ---------- */
 function renderTicker(){
   const items = [
-    `${people.length} лошадиных сил`,
-    `${TOTAL_ACH} ${plural(TOTAL_ACH,['подкова','подковы','подков'])}`,
-    `${TOTAL_EVENTS} ${plural(TOTAL_EVENTS,['событие','события','событий'])}`,
-    '23 проекта в портфеле',
-    `${DATA.barriers.length} барьера взяли`,
-    '3 года в Redmine',
-    '1 новая платформа',
-    '0 остановок на релизе'
+    `${TOTAL_PROJECTS} проектов в годовом отчёте`,
+    `${STATUS_COUNTS.done} завершено · ${STATUS_COUNTS.work} в работе`,
+    `${TOTAL_KPI} личных достижений`,
+    `${TOTAL_TASKS} задач в авторских выгрузках`,
+    `${TOTAL_CLOSED} задач закрыто`,
+    `${people.length} человек · один табун`,
+    `${PERSONAL_FILLED} из ${people.length} рассказали о личном`,
+    `${TASKS_FILLED} из ${people.length} выгрузок задач уже в отчёте`
   ];
   const group = `<div class="ticker-group">${items.map(t => `<span class="ticker-item"><i>✦</i>${t}</span>`).join('')}</div>`;
   return `<div class="ticker" aria-hidden="true"><div class="ticker-track">${group}${group}</div></div>`;
@@ -1718,9 +2182,9 @@ function renderHero(){
         </div>
         <div class="hero-sticker"><svg viewBox="0 0 64 64"><use href="#horseshoe"></use></svg><strong>${people.length}</strong>лошадиных сил</div>
         <div class="hero-float">
-          <small>Темп сезона</small>
-          <div class="hf-line"><strong>${TOTAL_EVENTS} ${plural(TOTAL_EVENTS,['событие','события','событий'])}</strong>${sparkline(counts)}</div>
-          <div class="hf-sub">от первого старта до финиша</div>
+          <small>Закрытые задачи · 2026</small>
+          <div class="hf-line"><strong>${TOTAL_CLOSED} ${plural(TOTAL_CLOSED,['закрыта','закрыты','закрыто'])}</strong>${sparkline(counts)}</div>
+          <div class="hf-sub">в авторских выгрузках команды</div>
         </div>
       </div>
     </div>
@@ -1732,7 +2196,7 @@ function renderActivityCard(){
   const options = `<option value="all"${state.activityPerson === 'all' ? ' selected' : ''}>вся команда</option>` + people.map(p => `<option value="${p.id}"${state.activityPerson === p.id ? ' selected' : ''}>${p.name} · ${p.navSub}</option>`).join('');
   return `<article class="card chart-card chart-activity reveal" style="--delay:90ms">
     <div class="chart-head">
-      <div><div class="over">Ритм года</div><h3>Активность по месяцам</h3></div>
+      <div><div class="over">Задачи года</div><h3>Закрытые задачи по месяцам</h3></div>
       <label class="select-pill">срез <select id="activityPerson" aria-label="Выбрать участника для графика">${options}</select></label>
     </div>
     <div class="activity-chart" id="activityChart" role="img" aria-label="${activitySummary(state.activityPerson)}">${activityBars(state.activityPerson)}</div>
@@ -1740,14 +2204,13 @@ function renderActivityCard(){
   </article>`;
 }
 function renderStatusCard(){
-  const total = Object.values(STATUS_COUNTS).reduce((a,b) => a + b, 0);
+  const total = TOTAL_PROJECTS;
   const doneEnd = (STATUS_COUNTS.done / total * 360).toFixed(1);
-  const liveEnd = ((STATUS_COUNTS.done + STATUS_COUNTS.live) / total * 360).toFixed(1);
-  const order = ['done','live','work'];
+  const order = STATUS_KEYS;
   return `<article class="card chart-status reveal" style="--delay:130ms">
     <div class="chart-head"><div><div class="over">Портфель</div><h3>Статус проектов</h3></div></div>
     <div class="status-body">
-      <div class="donut" style="--a:${doneEnd}deg;--b:${liveEnd}deg" aria-hidden="true"><div class="donut-center"><strong>${total}</strong><small>проектов</small></div></div>
+      <div class="donut" style="--a:${doneEnd}deg;--b:${doneEnd}deg" aria-hidden="true"><div class="donut-center"><strong>${total}</strong><small>проектов</small></div></div>
       <div class="status-legend" aria-label="Фильтр проектов по статусу">
         ${order.map(key => {
           const meta = STATUS_META[key];
@@ -1756,27 +2219,29 @@ function renderStatusCard(){
         }).join('')}
       </div>
     </div>
-    <div class="status-hint">Нажми на статус — покажу подходящие проекты в портфеле.</div>
+    <div class="status-hint">${STATUS_COUNTS.done} завершено · ${STATUS_COUNTS.work} в работе. Нажми на статус — покажу проекты в портфеле.</div>
   </article>`;
 }
 function renderQuarterlyLabel(){
   return `янв — дек 2026`;
 }
 function renderPulse(){
+  const mainCount = projects.filter(pr => pr.section === 'Основные задачи').length;
+  const otherCount = TOTAL_PROJECTS - mainCount;
   return `<section class="section" id="pulse">
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">01</span>дашборд</span><h2 class="display-title">Пульс <em>года</em></h2></div>
-        <p class="section-note">Не витрина достижений, а приборная панель сезона: темп, люди, проекты и то, что двигало команду вперёд.</p>
+        <p class="section-note">Живая приборная панель сезона: проекты и задачи из рабочих файлов, личные достижения из матрицы вклада и данные, которые уже собраны.</p>
       </div>
       <div class="bento">
         <article class="card kpi-main reveal">
           <div class="kpi-deco">${symbol('ic-gauge-high')}</div>
           <div>
-            <div class="card-label">Проектов в портфеле</div>
-            <div class="big-number">23</div>
-            <h3>проекта<br>в одном ритме</h3>
-            <p class="kpi-desc">От ЦР и «Чёрных списков» до VK Teams, Redmine и ИИ-ассистента.</p>
+            <div class="card-label">Проектов в годовом отчёте</div>
+            <div class="big-number">${TOTAL_PROJECTS}</div>
+            <h3>проектов<br>в одном ритме</h3>
+            <p class="kpi-desc">${STATUS_COUNTS.done} завершено и ${STATUS_COUNTS.work} в работе: ${mainCount} основных задач и ${otherCount} прочих — от Цифрового рубля и антифрода до Redmine, VK Teams и ИИ.</p>
           </div>
           <button class="card-link" type="button" data-filter-state="all" data-jump-projects="1"><span>Открыть портфель года</span><span>↗</span></button>
         </article>
@@ -1789,20 +2254,20 @@ function renderPulse(){
         </article>
         <article class="card kpi-horseshoes reveal" style="--delay:85ms">
           <div class="topline"><div class="card-label">Личные достижения</div><span class="sh-mark">${symbol('horseshoe')}</span></div>
-          <div class="big-number">${TOTAL_ACH}</div>
-          <h3>${plural(TOTAL_ACH,['подкова','подковы','подков'])} в табуне</h3>
+          <div class="big-number">${TOTAL_KPI}</div>
+          <h3>личных<br>достижений</h3>
           <div class="rarity-mini">
-            <span><i style="--c:#ffd43b"></i><b>${RARITY_TOTALS.gold}</b> золотых</span>
-            <span><i style="--c:#a8b8ff"></i><b>${RARITY_TOTALS.silver}</b> серебряных</span>
-            <span><i style="--c:#ff9d6c"></i><b>${RARITY_TOTALS.bronze}</b> бронзовых</span>
+            <span><i style="--c:#ffd43b"></i><b>${KPI_FILLED}</b> из ${people.length} заполнили</span>
+            <span><i style="--c:#a8b8ff"></i><b>${KPI_FACTOR_COUNT}</b> категорий</span>
+            <span><i style="--c:#59e6a8"></i><b>${MATRIX_KPI}</b> из матрицы</span>
           </div>
         </article>
         <article class="card kpi-barriers reveal" style="--delay:120ms">
-          <div class="card-label">Что было сложно</div>
-          <div class="big-number">${DATA.barriers.length}</div>
-          <h3>барьера<br>взяли</h3>
-          <p>без поиска виноватых и без остановки процесса</p>
-          <svg class="watermark" viewBox="0 0 640 512" aria-hidden="true"><use href="#ic-road-barrier"></use></svg>
+          <div class="card-label">Авторские задачи</div>
+          <div class="big-number">${TOTAL_TASKS}</div>
+          <h3>задач<br>в выгрузках</h3>
+          <p>${TOTAL_CLOSED} закрыто · ${TASKS_FILLED} из ${people.length} менеджеров</p>
+          <svg class="watermark" viewBox="0 0 448 512" aria-hidden="true"><use href="#ic-flag-checkered"></use></svg>
         </article>
         ${renderActivityCard()}
         ${renderStatusCard()}
@@ -1840,60 +2305,53 @@ function renderCrew(){
 }
 
 /* ---------- team: projects ---------- */
-function projectCard(p,i){
-  const f = FEATURED[p.id];
-  if (!f) return '';
-  const ps = styleOf(p.id);
-  const status = STATUS_META[f.state] || STATUS_META.work;
-  return `<article class="project-card reveal" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 35}ms" data-project="${p.id}">
-    <div class="project-media">
-      <img src="${COVERS[p.id]}" alt="" loading="lazy">
-      <span class="status-chip status-chip--${f.state}"><i style="--c:${f.state === 'done' ? '#111513' : f.state === 'live' ? '#0f9b74' : '#e85218'}"></i>${f.status}</span>
-      <span class="project-num">${p.num}</span>
-    </div>
-    <div class="project-body">
-      <div class="project-overline">Ключевой проект · ${p.name}</div>
-      <h3 class="project-title">${f.name}</h3>
-      <button class="project-owner" type="button" data-goto="${p.id}" aria-label="Открыть профиль владельца: ${p.name}">
-        <span class="owner-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span>${p.name}
-      </button>
-      <div class="project-stats">
-        ${f.stats.map(s => `<div class="project-stat"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}
-      </div>
+function projectCard(pr,i){
+  const lead = PEOPLE_MAP[pr.owners[0]] || people[0];
+  const ps = styleOf(lead.id);
+  const state = STATUS_KEYS.includes(pr.state) ? pr.state : 'work';
+  const meta = STATUS_META[state];
+  const owners = pr.owners.map(id => PEOPLE_MAP[id]).filter(Boolean);
+  return `<article class="rpr-card reveal" data-rpr data-state="${state}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${Math.min(i,12) * 28}ms">
+    <div class="rpr-top"><span class="rpr-code">${pr.code ? '#' + pr.code : pr.section}</span><span class="rpr-state" style="--state-color:${meta.color}"><i></i>${pr.status}</span></div>
+    <h3 class="rpr-title">${pr.name}</h3>
+    <p class="rpr-desc">${pr.summary || pr.description}</p>
+    <div class="rpr-foot">
+      <div class="rpr-owners">${owners.map(o => `<button class="rpr-owner" type="button" data-goto="${o.id}" aria-label="Открыть профиль: ${o.name}"><span class="owner-avatar"><img src="${AVATARS[o.id]}" alt="" loading="lazy"></span>${o.name}</button>`).join('')}</div>
+      <div class="rpr-tags">${(pr.tags || []).map(t => `<span>${t}</span>`).join('')}</div>
     </div>
   </article>`;
 }
 function projectCards(filter = state.projectFilter){
-  const list = people.map((p,i) => ({p,i})).filter(({p}) => filter === 'all' || FEATURED[p.id]?.state === filter);
+  const list = projects.map((pr,i) => ({pr,i})).filter(({pr}) => filter === 'all' || pr.state === filter);
   if (!list.length) return `<div class="empty-state">В этом статусе пока нет проектов — выбери другой фильтр.</div>`;
-  return list.map(({p,i}) => projectCard(p,i)).join('');
+  return list.map(({pr,i}) => projectCard(pr,i)).join('');
 }
 function projectFilters(){
-  const opts = [{key:'all', label:'Все проекты', count:Object.keys(FEATURED).length}].concat(['done','live','work'].map(key => ({key, label:STATUS_META[key].label, count:STATUS_COUNTS[key]})));
+  const opts = [{key:'all', label:'Все проекты', count:TOTAL_PROJECTS}].concat(STATUS_KEYS.map(key => ({key, label:STATUS_META[key].label, count:STATUS_COUNTS[key]})));
   return opts.map(o => `<button class="filter-btn${state.projectFilter === o.key ? ' is-active' : ''}" type="button" data-filter-state="${o.key}" aria-pressed="${state.projectFilter === o.key}">${o.label}<span>${o.count}</span></button>`).join('');
 }
 function renderProjects(){
   return `<section class="section" id="projects">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">03</span>портфель</span><h2 class="display-title">Проекты, в которые <em>мы играли</em></h2></div>
-        <p class="section-note">Девять ключевых проектов — по одному на каждого. Фильтруй по статусу и переходи к личному дашборду владельца.</p>
+        <div><span class="eyebrow"><span class="idx">03</span>портфель</span><h2 class="display-title">Проекты <em>года</em></h2></div>
+        <p class="section-note">${TOTAL_PROJECTS} проектов годового отчёта УРИТ: ${STATUS_COUNTS.done} завершено, ${STATUS_COUNTS.work} в работе. Фильтруй по статусу и открывай профиль ответственного.</p>
       </div>
       <div class="filter-row" id="projectFilters" aria-label="Фильтр проектов по статусу">${projectFilters()}</div>
-      <div class="project-grid" id="projectGrid">${projectCards(state.projectFilter)}</div>
+      <div class="rpr-grid" id="projectGrid">${projectCards(state.projectFilter)}</div>
     </div>
   </section>`;
 }
 
 /* ---------- timeline ---------- */
 function renderEvent(e, i, withPeople){
-  const ts = TYPE_STYLE[e.type] || TYPE_STYLE['Рывок'];
+  const ts = TYPE_STYLE[e.type] || TYPE_STYLE['Задача'];
   return `<article class="event-card reveal" style="--type-bg:${ts.bg};--type-fg:${ts.fg};--delay:${i * 45}ms">
     <div class="event-top"><span class="event-type">${e.type}</span><time class="event-date">${e.date}</time></div>
     <div class="event-project">${e.project}</div>
     <h3 class="event-title">${e.title}</h3>
     <p class="event-desc">${e.desc}</p>
-    <div class="event-result"><span class="event-result-label">Результат</span><strong>${e.result}</strong>${e.metric ? `<span class="event-metric">${e.metric}</span>` : ''}</div>
+    <div class="event-result"><span class="event-result-label">${e.resultLabel || 'Результат'}</span><strong>${e.result}</strong>${e.metric ? `<span class="event-metric">${e.metric}</span>` : ''}</div>
     ${withPeople && e.people && e.people.length ? `<div class="event-people">${e.people.map(personChip).join('')}</div>` : ''}
   </article>`;
 }
@@ -1902,24 +2360,79 @@ function renderTimelineSection(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">04</span>хронология</span><h2 class="display-title">Лента <em>забега</em></h2></div>
-        <p class="section-note">${DATA.teamEvents.length} ${plural(DATA.teamEvents.length,['командное событие','командных события','командных событий'])}. Листай вбок — и наблюдай, как разгонялся год.</p>
+        <p class="section-note">${DATA.teamEvents.length} ${plural(DATA.teamEvents.length,['свежая закрытая задача','свежие закрытые задачи','свежих закрытых задач'])} — по одной от каждого, кто закрывал задачи в выгрузке. Листай вбок.</p>
       </div>
       <div class="timeline-scroller" tabindex="0" aria-label="Командные события года, горизонтальная лента"><div class="timeline-track">${DATA.teamEvents.map((e,i) => renderEvent(e,i,true)).join('')}</div></div>
     </div>
   </section>`;
 }
 
-/* ---------- barriers ---------- */
-function renderBarriers(){
-  return `<section class="barriers-band" id="barriers">
+/* ---------- трудозатраты: раскрываемые записи ---------- */
+function timelogEntry(row, i, opts = {}){
+  const open = opts.open ? ' open' : '';
+  const comment = row.comment ? `<div class="log-comment">${escapeHtml(row.comment)}</div>` : `<div class="log-comment log-comment--empty">Без комментария</div>`;
+  return `<details class="log-record"${open} data-log-entry>
+    <summary class="log-summary">
+      <span class="log-hours"><strong>${fmtHours(row.hours)}</strong><small>ч</small></span>
+      <span class="log-main"><span class="log-meta-line">${escapeHtml(row.date)} · ${escapeHtml(row.project)}</span><span class="log-task">${escapeHtml(row.task)}</span></span>
+      <span class="log-toggle" aria-hidden="true">+</span>
+    </summary>
+    <div class="log-body">
+      <div class="log-facts">
+        <span><small>Проект</small>${escapeHtml(row.project)}</span>
+        <span><small>Дата</small>${escapeHtml(row.date)}</span>
+        <span><small>Деятельность</small>${escapeHtml(row.activity)}</span>
+        <span><small>Сотрудник</small>${escapeHtml(row.user)}</span>
+      </div>
+      <div class="log-comment-wrap"><div class="log-comment-label">Комментарий из выгрузки</div>${comment}</div>
+      ${row.source ? `<div class="log-source">Источник: ${escapeHtml(row.source)}</div>` : ''}
+    </div>
+  </details>`;
+}
+function renderTimelog(p){
+  const t = p.timelog;
+  const rows = (t && t.rows) || [];
+  if (!rows.length) return '';
+  return `<section class="section timelog-section" id="timelog-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">трудозатраты</span>куда ушли часы</span><h2 class="display-title">Часы <em>в выгрузке</em></h2></div>
+      <p class="section-note">В файле трудозатрат — ${rows.length} ${plural(rows.length,['запись','записи','записей'])} на ${fmtHours(t.hours)} ч. Это все часы участника в выгрузке: раскрой запись, чтобы увидеть задачу, активность и комментарий.</p>
+    </div>
+    <div class="timelog-list">${rows.map((row,i) => timelogEntry(row,i,{open:true})).join('')}</div>
+  </section>`;
+}
+
+/* ---------- team: что уже собрано из данных ---------- */
+function renderCoverage(){
+  const noTasks = people.filter(p => !p.taskStats).map(p => p.name);
+  const noKpi = people.filter(p => !(p.kpi || []).length).map(p => p.name);
+  const shortName = p => p.id === 'p05' ? 'Ира Лободина' : p.id === 'p06' ? 'Ира Фролова' : p.name;
+  const noPersonal = people.filter(p => !(p.offtime || []).length && !(p.lifeEvents || []).length).map(p => p.name);
+  const yesPersonal = people.filter(p => (p.offtime || []).length || (p.lifeEvents || []).length).map(shortName);
+  const noTimelog = people.filter(p => !p.timelog).map(p => p.name);
+  const logRows = people.flatMap(p => (p.timelog && p.timelog.rows) ? p.timelog.rows : []);
+  const timelogExtra = logRows.length ? `<details class="coverage-log">
+    <summary><span>Раскрыть, куда списаны часы</span><b>${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} · ${fmtHours(TOTAL_TIMELOG_HOURS)} ч</b></summary>
+    <div class="coverage-log-list">${logRows.map((r,i) => timelogEntry(r,i)).join('')}</div>
+  </details>` : '';
+  const cards = [
+    {num:'01', title:'Авторские задачи', text:`${TOTAL_TASKS} задач, ${TOTAL_CLOSED} закрыто. Выгрузки загружены по ${TASKS_FILLED} из ${people.length} менеджеров.${noTasks.length ? ` Задачи из Redmine не выгружались: ${noTasks.join(', ')} (файл пустой).` : ''}`, foot:`${TASKS_FILLED} / ${people.length} · выгрузки задач`, filled:TASKS_FILLED, color:'#d6ff3f'},
+    {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} авторская карточка о сборке отчёта` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
+    {num:'03', title:'Личные события', text:`Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
+    {num:'04', title:'Трудозатраты', text:`Всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' По остальным данных пока нет.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
+  ];
+  return `<section class="barriers-band" id="coverage">
     <div class="section-head">
-      <div><span class="eyebrow eyebrow--light"><span class="idx">05</span>что было сложно</span><h2 class="display-title">Барьеры, которые <em>мы взяли</em></h2></div>
-      <p class="section-note">${DATA.barriers.length} ${plural(DATA.barriers.length,['история','истории','историй'])} без поиска виноватых. Только то, как команда шла через сложное.</p>
+      <div><span class="eyebrow eyebrow--light"><span class="idx">05</span>данные 2026</span><h2 class="display-title">Что уже <em>собрано</em></h2></div>
+      <p class="section-note">Отчёт собран только из живых данных: годовой отчёт УРИТ, матрица личного вклада, авторские задачи и личные истории. Часть информации ещё в пути — блоки покажут её, как только она появится.</p>
     </div>
     <div class="barrier-grid">
-      ${DATA.barriers.map((b,i) => `<article class="barrier-card reveal" style="--accent:${BARRIER_ACCENTS[i % BARRIER_ACCENTS.length]};--delay:${i * 60}ms">
-        <div class="barrier-top"><span class="barrier-num">${String(i + 1).padStart(2,'0')}</span><span class="barrier-arrow" aria-hidden="true">↗</span></div>
-        <h3>${b.title}</h3><p>${b.text}</p><div class="barrier-result">${b.result}</div>
+      ${cards.map((c,i) => `<article class="barrier-card reveal" style="--accent:${c.color};--delay:${i * 60}ms">
+        <div class="barrier-top"><span class="barrier-num">${c.num}</span><span class="barrier-arrow" aria-hidden="true">↗</span></div>
+        <h3>${c.title}</h3><p>${c.text}</p>
+        <div class="coverage-meter" aria-hidden="true"><i style="width:${(c.filled / people.length * 100).toFixed(0)}%"></i></div>
+        <div class="barrier-result">${c.foot}</div>
+        ${c.extra || ''}
       </article>`).join('')}
     </div>
   </section>`;
@@ -1927,11 +2440,11 @@ function renderBarriers(){
 function renderTeamCta(){
   return `<section class="wrap"><div class="cta-banner reveal">
     <div class="cta-copy"><span class="eyebrow">дальше</span><h2>Год — это люди.</h2><p>Девять характеров, девять личных дашбордов и одна общая дистанция. Познакомься с каждым.</p></div>
-    <div class="cta-actions"><button class="btn btn-lime" type="button" data-goto="personal">Личные старты <span class="btn-ic">→</span></button><button class="btn btn-ghost-light" type="button" data-goto="final">К финалу <span>↗</span></button></div>
+    <div class="cta-actions"><button class="btn btn-lime" type="button" data-goto="personal">Личные события <span class="btn-ic">→</span></button><button class="btn btn-ghost-light" type="button" data-goto="final">К финалу <span>↗</span></button></div>
   </div></section>`;
 }
 function renderTeam(){
-  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderBarriers() + renderTeamCta();
+  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderCoverage() + renderTeamCta();
 }
 
 /* ---------- profile ---------- */
@@ -1941,16 +2454,45 @@ function renderVital(s,i){
     <div><div class="vital-value">${s.value}${s.suffix ? `<small>${s.suffix}</small>` : ''}</div><div class="vital-label">${s.label}</div><div class="vital-note">${s.note}</div></div>
   </article>`;
 }
-function achievementCard(id,i){
-  const info = DATA.achievements[id];
-  const count = achCount[id] || 0;
-  const rc = rarityKey(count);
-  return `<article class="ach-card rarity-${rc} reveal" style="--delay:${i * 55}ms">
-    <div class="ach-top"><div class="ach-medal">${achIcon(id)}</div><svg class="ach-stamp" viewBox="0 0 64 64" aria-hidden="true"><use href="#horseshoe"></use></svg></div>
-    <h3 class="ach-title">${info.title}</h3>
-    <p class="ach-desc">${info.desc}</p>
-    <div class="ach-meta"><i></i>${count} из ${teamSize} · ${rarityName(count)}</div>
+const KPI_TONE = ['#d6ff3f','#63e2ff','#ff8a4c','#ff9ed2','#a996ff','#59e6a8','#ffd84a','#ff7164'];
+function kpiCard(it,i){
+  const custom = !!it.custom;
+  const limit = 280;
+  const long = it.text.length > limit;
+  let excerpt = it.text;
+  if (long) {
+    let end = it.text.lastIndexOf(' ', limit);
+    if (end < limit * 0.55) end = limit;
+    excerpt = it.text.slice(0, end).replace(/[,\s;:.]+$/, '') + '…';
+  }
+  return `<article class="kcard${custom ? ' kcard--custom' : ''} reveal"${custom ? ' data-kpi-custom="true"' : ''} style="--kp-color:${KPI_TONE[i % KPI_TONE.length]};--delay:${Math.min(i,8) * 40}ms">
+    <div class="kcard-top"><span class="kcard-num">${custom ? (it.num || '★') : String(it.num).padStart(2,'0')}</span><span class="kcard-tag">${it.label}</span><span class="kcard-icon">${symbol(it.icon)}</span></div>
+    <p class="kcard-text">${excerpt}</p>
+    ${long ? `<details class="kcard-full"><summary>Читать полностью</summary><p>${it.text}</p></details>` : ''}
   </article>`;
+}
+function renderKpiAchievements(p){
+  const items = p.kpi || [];
+  if (!items.length) return `<section class="section" id="achievements-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">достижения</span>матрица личного вклада</span><h2 class="display-title">Личные <em>достижения</em></h2></div>
+      <p class="section-note">Личные достижения ещё собираются: по этому участнику матрица пока не заполнена.</p>
+    </div>
+    <div class="empty-panel"><div class="empty-panel-mark">${symbol('horseshoe')}</div><div><h3>Достижения ещё собираются</h3><p>Информации о личных достижениях по этому участнику пока нет. Как только она появится, блок заполнится автоматически.</p></div></div>
+  </section>`;
+  const matrixCount = items.filter(it => !it.custom).length;
+  const customCount = items.length - matrixCount;
+  const sectionEyebrow = customCount ? 'личные достижения' : 'матрица личного вклада';
+  const sectionNote = customCount
+    ? `${matrixCount} ${plural(matrixCount,['факт','факта','фактов'])} вклада из матрицы эффективности + ${customCount === 1 ? 'авторская карточка' : 'авторские карточки'} о сборке отчёта. Тексты из матрицы и отдельная карточка автора.`
+    : `${items.length} ${plural(items.length,['факт','факта','фактов'])} вклада из матрицы эффективности. Формулировки — из исходных данных участника.`;
+  return `<section class="section" id="achievements-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">достижения</span>${sectionEyebrow}</span><h2 class="display-title">Личные <em>достижения</em></h2></div>
+      <p class="section-note">${sectionNote}</p>
+    </div>
+    <div class="kpi-grid">${items.map(kpiCard).join('')}</div>
+  </section>`;
 }
 function renderProfile(p, options = {}){
   const solo = options.solo === true;
@@ -1958,7 +2500,27 @@ function renderProfile(p, options = {}){
   const idx = people.findIndex(x => x.id === p.id);
   const prev = people[(idx - 1 + people.length) % people.length];
   const next = people[(idx + 1) % people.length];
-  const uniqueProjects = new Set(p.events.map(e => e.project)).size;
+  const projectCount = (p.projects || []).length;
+  const kpiItems = p.kpi || [];
+  const kpiCount = kpiItems.length;
+  const hasCustomKpi = kpiItems.some(it => it.custom);
+  const rhythmNote = [
+    p.taskStats ? `${p.taskStats.total} ${plural(p.taskStats.total,['задача','задачи','задач'])} в выгрузке, ${p.taskStats.closed} ${plural(p.taskStats.closed,['закрыта','закрыты','закрыто'])}` : 'задачи из Redmine не выгружались',
+    projectCount ? `${projectCount} ${plural(projectCount,['проект','проекта','проектов'])} в годовом отчёте` : 'проектов в годовом отчёте пока нет',
+    `${kpiCount} ${plural(kpiCount,['достижение','достижения','достижений'])}`
+  ].join(' · ');
+  const taskEventCount = p.events.filter(e => !e.custom).length;
+  const editorialEventCount = p.events.length - taskEventCount;
+  let timelineNote;
+  if (p.events.length) {
+    const parts = [];
+    if (taskEventCount) parts.push(`${taskEventCount} ${plural(taskEventCount,['закрытая задача','закрытые задачи','закрытых задач'])} из авторской выгрузки`);
+    if (editorialEventCount) parts.push(editorialEventCount === 1 ? 'рабочий эпизод из личного отчёта за 1-е полугодие 2026' : `${editorialEventCount} рабочих эпизода из личного отчёта`);
+    const joined = parts.join(' · ');
+    timelineNote = joined.charAt(0).toUpperCase() + joined.slice(1) + '. Листай вбок, чтобы пройти по событиям года.';
+  } else {
+    timelineNote = p.taskStats ? 'В авторской выгрузке пока нет закрытых задач.' : 'Задачи из Redmine не выгружались — как только появится выгрузка, здесь появятся закрытые задачи.';
+  }
   const pStyle = `--accent:${ps.accent};--tint:${ps.tint}`;
   return `<div class="profile-view" data-person="${p.id}" style="${pStyle}">
   <section class="profile-hero">
@@ -1973,7 +2535,7 @@ function renderProfile(p, options = {}){
       <div class="profile-art" aria-hidden="true">
         <span class="watermark">${p.num}</span><div class="orbit"></div><div class="disc"></div>
         <div class="profile-frame"><img src="${ART[p.id]}" alt=""></div>
-        <div class="profile-sticker"><strong>${p.achievements.length}</strong>${plural(p.achievements.length,['подкова','подковы','подков'])}<br>в активе</div>
+        <div class="profile-sticker"><strong>${kpiCount || '—'}</strong>${kpiCount ? plural(kpiCount,['достижение','достижения','достижений']) : 'данные<br>собираются'}<br>${kpiCount ? (hasCustomKpi ? 'в личном зачёте' : 'в матрице') : ''}</div>
       </div>
     </div>
   </section>
@@ -1982,7 +2544,7 @@ function renderProfile(p, options = {}){
     <section class="section" id="profile-${p.id}">
       <div class="section-head section-head--compact">
         <div><span class="eyebrow"><span class="idx">личный дашборд</span>сезон 2026</span><h2 class="display-title">Ритм <em>года</em></h2></div>
-        <p class="section-note">${p.events.length} ${plural(p.events.length,['событие','события','событий'])} в ленте, ${uniqueProjects} ${plural(uniqueProjects,['проект','проекта','проектов'])} и ${p.achievements.length} ${plural(p.achievements.length,['подкова','подковы','подков'])}. Личный срез общего забега.</p>
+        <p class="section-note">${rhythmNote}.</p>
       </div>
       <div class="profile-dash-grid">
         <article class="card chart-card profile-activity reveal">
@@ -1996,28 +2558,23 @@ function renderProfile(p, options = {}){
           <div class="activity-chart" data-profile-chart role="img" aria-label="${activitySummary(p.id)}">${activityBars(p.id)}</div>
           <div class="chart-insight" data-profile-insight>${activitySummary(p.id)}</div>
         </article>
-        <blockquote class="quote-card reveal" style="--delay:70ms">
-          <div class="quote-mark" aria-hidden="true">“</div>
-          <p class="quote-text">${p.quote}</p>
-          <footer class="quote-foot"><i></i>${p.name} · стартовый номер ${p.num}</footer>
+        <blockquote class="quote-card quote-card--fact reveal" style="--delay:70ms">
+          <div class="quote-mark" aria-hidden="true">✦</div>
+          <p class="quote-text">${p.highlight.text}</p>
+          <footer class="quote-foot"><i></i>${p.highlight.label} · ${p.fullName}</footer>
         </blockquote>
       </div>
     </section>
     ${renderProfileProjects(p)}
-    <section class="section" id="achievements-${p.id}">
-      <div class="section-head section-head--compact">
-        <div><span class="eyebrow"><span class="idx">подковы</span>личные достижения</span><h2 class="display-title">Чем <em>запомнился</em></h2></div>
-        <p class="section-note">${p.achievements.length} ${plural(p.achievements.length,['подкова','подковы','подков'])}. Редкость — по числу людей, у которых есть такая же.</p>
-      </div>
-      <div class="ach-grid">${p.achievements.map(achievementCard).join('')}</div>
-    </section>
+    ${renderKpiAchievements(p)}
     <section class="section" id="storyline-${p.id}">
       <div class="section-head section-head--compact">
         <div><span class="eyebrow"><span class="idx">хронология</span>лента дистанции</span><h2 class="display-title">Твои <em>повороты</em></h2></div>
-        <p class="section-note">${p.events.length} ${plural(p.events.length,['событие','события','событий'])} в 2026 году. Листай вбок, чтобы пройти дистанцию от первого до последнего.</p>
+        <p class="section-note">${timelineNote}</p>
       </div>
-      <div class="timeline-scroller" tabindex="0" aria-label="Личные события года, горизонтальная лента"><div class="timeline-track timeline-track--compact">${p.events.map((e,i) => renderEvent(e,i,false)).join('')}</div></div>
+      ${p.events.length ? `<div class="timeline-scroller" tabindex="0" aria-label="События года, горизонтальная лента"><div class="timeline-track timeline-track--compact${p.events.length === 1 ? ' timeline-track--single' : ''}">${p.events.map((e,i) => renderEvent(e,i,false)).join('')}</div></div>` : `<div class="empty-panel empty-panel--soft"><div class="empty-panel-mark">${symbol('ic-flag-checkered')}</div><div><h3>Закрытых задач пока нет</h3><p>${p.taskStats ? 'В авторской выгрузке пока нет задач со статусом «Закрыто».' : (p.taskStatsNote || 'Авторская выгрузка задач по этому участнику пока не загружена.')}</p></div></div>`}
     </section>
+    ${renderTimelog(p)}
     ${renderOfftime(p)}
     ${solo ? `<footer class="cta-banner solo-outro reveal">
       <div class="cta-copy"><span class="eyebrow">личный финиш · 2026</span><h2>${p.name},<br>твой год.</h2><p>Спасибо за этот забег. Дальше — только вперёд.</p></div>
@@ -2038,7 +2595,7 @@ function renderPersonalHero(){
     <div class="wrap inner-hero-grid">
       <div class="inner-hero-copy">
         <span class="pill pill--ink">вне трассы</span>
-        <h1><span>Личные</span><span><em>старты.</em></span></h1>
+        <h1><span>Личные</span><span><em>истории.</em></span></h1>
         <p class="inner-hero-lead">Вне трассы, но в том же седле. Здесь только то, чем захотели поделиться.</p>
         <p class="inner-hero-note">Участие добровольное. Без рейтингов, цифр и шуток — просто человеческие истории, которые делают табун живым.</p>
         <div class="hero-cta"><button class="btn btn-dark" type="button" data-scroll="stories">Читать истории <span class="btn-ic">↓</span></button></div>
@@ -2046,7 +2603,7 @@ function renderPersonalHero(){
       <div class="inner-art" aria-hidden="true">
         <div class="orbit"></div><div class="disc"></div>
         <div class="inner-photo"><img src="${MEDIA.personal}" alt=""></div>
-        <div class="inner-sticker"><strong>${people.length}</strong>историй<br>вне офиса</div>
+        <div class="inner-sticker"><strong>${PERSONAL_FILLED}</strong>из ${people.length}<br>рассказали</div>
         <div class="inner-float"><small>Вне трассы</small><strong>То, что делает нас живыми</strong></div>
       </div>
     </div>
@@ -2054,11 +2611,12 @@ function renderPersonalHero(){
 }
 function renderStoryCard(p,i){
   const ps = styleOf(p.id);
+  const photos = photoCount(p);
   return `<button class="story-card reveal" type="button" data-goto="${p.id}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 40}ms" aria-label="Открыть профиль: ${p.name}">
     <span class="story-head"><span class="story-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span><span class="story-name" style="display:block">${p.name}</span><span class="story-role" style="display:block">${p.role}</span></span></span>
     <span class="story-quote-mark" aria-hidden="true">“</span>
     <span class="story-text" style="display:block">${p.personal}</span>
-    <span class="story-foot"><span>Личный старт · ${p.num}</span><span class="story-arrow" aria-hidden="true">↗</span></span>
+    <span class="story-foot"><span>Личные события · ${p.num}${photos ? ` · ${photos} фото` : ''}</span><span class="story-arrow" aria-hidden="true">↗</span></span>
   </button>`;
 }
 function renderPersonal(){
@@ -2067,10 +2625,11 @@ function renderPersonal(){
   <section class="section" id="stories">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">люди</span>вне работы</span><h2 class="display-title">Карточки <em>стартов</em></h2></div>
-        <p class="section-note">${stories.length} ${plural(stories.length,['история','истории','историй'])}. Маленькие личные победы, путешествия и увлечения — то, из чего тоже складывается команда.</p>
+        <div><span class="eyebrow"><span class="idx">люди</span>вне работы</span><h2 class="display-title">Личные <em>события</em></h2></div>
+        <p class="section-note">${stories.length} из ${people.length} уже поделились${TOTAL_PHOTOS ? `, а в их историях — ${TOTAL_PHOTOS} фотографий` : ''}. Поездки, хобби и маленькие личные победы — то, из чего тоже складывается команда. Остальные истории ещё собираются.</p>
       </div>
       <div class="stories-grid">${stories.map(renderStoryCard).join('')}</div>
+      ${stories.length < people.length ? `<div class="stories-missing"><b>Ждём истории от:</b> ${people.filter(p => !p.personal).map(p => p.name).join(', ')}.</div>` : ''}
     </div>
   </section>`;
 }
@@ -2082,54 +2641,61 @@ function renderFinalHero(){
       <div class="inner-hero-copy">
         <span class="pill" style="background:var(--lime);color:var(--ink)">Финал · 2026</span>
         <h1><span>Финишная</span><span><em>прямая.</em></span></h1>
-        <p class="inner-hero-lead">Шесть номинаций, девять характеров и один табун.</p>
-        <p class="inner-hero-note">Главное — не скорость на одном отрезке, а то, что мы дошли до этого круга вместе. Пора раздать подковы.</p>
-        <div class="hero-cta"><button class="btn btn-lime" type="button" data-scroll="awards">К номинациям <span class="btn-ic">↓</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные старты <span>↗</span></button></div>
+        <p class="inner-hero-lead">Девять человек, ${TOTAL_PROJECTS} проектов и один общий финиш.</p>
+        <p class="inner-hero-note">Год собран из реальных отчётов, задач и историй. Ниже — карта данных: что уже есть по каждому менеджеру и что ещё в пути.</p>
+        <div class="hero-cta"><button class="btn btn-lime" type="button" data-scroll="datamap">К карте данных <span class="btn-ic">↓</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные истории <span>↗</span></button></div>
       </div>
       <div class="inner-art" aria-hidden="true">
         <div class="orbit"></div><div class="disc"></div>
         <div class="inner-photo"><img src="${MEDIA.final}" alt=""></div>
-        <div class="inner-sticker"><strong>${DATA.nominations.length}</strong>номинаций<br>без рейтинга</div>
-        <div class="inner-float"><small>Призовой круг</small><strong>Финиш. Аплодисменты.</strong></div>
+        <div class="inner-sticker"><strong>${TOTAL_PROJECTS}</strong>проектов<br>в отчёте</div>
+        <div class="inner-float"><small>Данные 2026</small><strong>${people.length} участников · ${TASKS_FILLED} выгрузок</strong></div>
       </div>
     </div>
   </section>`;
 }
-function renderAward(n,i){
-  const ids = n.winnerIds || [];
-  return `<article class="award reveal" style="--award-bg:${AWARD_COLORS[i % AWARD_COLORS.length]};--delay:${i * 55}ms">
-    <div class="award-top"><span class="award-index">номинация ${String(i + 1).padStart(2,'0')}</span><span class="award-star" aria-hidden="true">✦</span></div>
-    <h3 class="award-title">${n.title}</h3>
-    <div class="award-winner">
-      ${ids.length > 1 && n.winnerLabel ? `<span class="award-team">${n.winnerLabel}</span>` : ''}
-      <div class="award-people">${ids.map(id => { const p = PEOPLE_MAP[id]; if (!p) return ''; return `<button class="winner-chip" type="button" data-goto="${id}" style="--accent:${styleOf(id).accent}" aria-label="Победитель: ${p.name}. Открыть профиль"><i>${initials(p.name)}</i>${p.name}</button>`; }).join('')}</div>
-    </div>
-    <p class="award-reason">${n.reason}</p>
-  </article>`;
+function renderDataCard(p,i){
+  const ps = styleOf(p.id);
+  const ts = p.taskStats;
+  const stories = (p.offtime || []).length + (p.lifeEvents || []).length;
+  const row = (ok, label, val) => `<span class="dmap-row ${ok ? 'is-ok' : 'is-wait'}"><i></i><span>${label}</span><b>${val}</b></span>`;
+  return `<button class="dmap-card reveal" type="button" data-goto="${p.id}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 35}ms" aria-label="Открыть дашборд: ${p.fullName}">
+    <span class="dmap-top"><span class="dmap-num">${p.num}</span><span class="dmap-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span></span>
+    <span class="dmap-name">${p.fullName}</span><span class="dmap-role">${p.role}</span>
+    <span class="dmap-list">
+      ${row(!!ts, 'Задачи', ts ? `${ts.total} · ${ts.closed} закрыто` : 'не выгружались')}
+      ${row((p.kpi || []).length > 0, 'Достижения', (p.kpi || []).length ? `${p.kpi.length} шт.` : 'пока нет')}
+      ${row(stories > 0, 'Личные события', stories > 0 ? `${stories} шт.` : 'ещё не прислали')}
+      ${row(!!p.timelog, 'Трудозатраты', p.timelog ? `${fmtHours(p.timelog.hours)} ч` : '—')}
+    </span>
+    <span class="dmap-foot"><span>Открыть дашборд</span><b>→</b></span>
+  </button>`;
 }
 function renderFinal(){
+  const totalStories = people.reduce((sum,p) => sum + (p.offtime || []).length + (p.lifeEvents || []).length, 0);
   const credits = ART_CREDITS.map(c => {
     const license = c.licenseUrl ? `<a href="${c.licenseUrl}" target="_blank" rel="noreferrer">${c.license}</a>` : c.license;
     const title = c.url ? `<a href="${c.url}" target="_blank" rel="noreferrer">${c.title}</a>` : c.title;
     return `<li><strong>${c.role}:</strong> ${title} — ${c.author}, ${license}</li>`;
   }).join('');
   return `${renderFinalHero()}
-  <section class="section" id="awards">
+  <section class="section" id="datamap">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">призовой круг</span>финал 2026</span><h2 class="display-title">Шесть <em>номинаций</em></h2></div>
-        <p class="section-note">Шесть равноправных номинаций. Без рейтинга и звания «лучший» — только признание характера и вклада в общий забег.</p>
+        <div><span class="eyebrow"><span class="idx">данные 2026</span>что уже есть</span><h2 class="display-title">Карта <em>данных</em></h2></div>
+        <p class="section-note">${TOTAL_PROJECTS} проектов, ${TOTAL_TASKS} задач, ${TOTAL_KPI} личных достижений и ${totalStories} личных историй. Нажми на карточку — откроется дашборд участника; серые строки показывают, чего ещё ждём.</p>
       </div>
-      <div class="awards-grid">${DATA.nominations.map(renderAward).join('')}</div>
+      <div class="dmap-legend" aria-hidden="true"><span><i class="is-ok"></i>данные есть</span><span><i class="is-wait"></i>ещё собираются</span></div>
+      <div class="dmap-grid">${people.map(renderDataCard).join('')}</div>
     </div>
   </section>
   <section class="closing reveal">
     <h2><span class="lime">${people.length} лошадиных сил</span><span class="sub">Одна команда.</span></h2>
     <p>Спасибо за год. Спасибо, что были в седле. Дальше — только вперёд.</p>
     <div class="lineup">${people.map(p => `<button class="lineup-person" type="button" data-goto="${p.id}" style="--accent:${styleOf(p.id).accent}" aria-label="Открыть профиль: ${p.name}"><span class="lineup-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span class="lineup-name">${p.name}</span><span class="lineup-num">№ ${p.num}</span></button>`).join('')}</div>
-    <div class="closing-actions"><button class="btn btn-lime" type="button" data-goto="team">К началу <span class="btn-ic">↑</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные старты <span>↗</span></button></div>
-    <details class="photo-credits"><summary>Иллюстрации, шрифты и лицензии</summary><ul>${credits}</ul><small>Иллюстрации лошадей — рисованные векторные переработки Twemoji (Twitter/X, CC BY 4.0): изменены цвета и пропорции сцен, добавлены плакатные фоны, обложки и сюжеты. Шрифт Manrope — SIL OFL. Иконки — <a href="https://fontawesome.com/license/free" target="_blank" rel="noreferrer">Font Awesome Free 6.7.2</a>, CC BY 4.0, и собственная подкова проекта. Демо-данные, цифры и истории — заглушки для примерки дизайна.</small></details>
-    <div class="credits">Год в галопе · v4 · рисованные лошади · демо-данные · 2026</div>
+    <div class="closing-actions"><button class="btn btn-lime" type="button" data-goto="team">К началу <span class="btn-ic">↑</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные истории <span>↗</span></button></div>
+    <details class="photo-credits"><summary>Иллюстрации, источники и лицензии</summary><ul>${credits}</ul><small>Иллюстрации лошадей — рисованные векторные переработки Twemoji (Twitter/X, CC BY 4.0): изменены цвета и пропорции сцен, добавлены плакатные фоны, обложки и сюжеты. Шрифт Manrope — SIL OFL. Иконки — <a href="https://fontawesome.com/license/free" target="_blank" rel="noreferrer">Font Awesome Free 6.7.2</a>, CC BY 4.0, и собственная подкова проекта.<br>Источники живых данных: годовой отчёт УРИТ за 2026 год, матрица личного вклада сотрудников, выгрузки авторских задач, личные события и трудозатраты из папки «Отчеты за 2026». Там, где данных пока нет, интерфейс честно показывает «ещё собирается».</small></details>
+    <div class="credits">Год в галопе · живые данные 2026 · рисованные лошади</div>
   </section>`;
 }
 
@@ -2276,6 +2842,28 @@ function toggleFullscreen(){
     }
   } catch {}
 }
+function ensurePhotoLightbox(){
+  let dialog = document.getElementById('photoLightbox');
+  if (dialog) return dialog;
+  dialog = document.createElement('dialog');
+  dialog.id = 'photoLightbox';
+  dialog.className = 'photo-lightbox';
+  dialog.setAttribute('aria-label', 'Просмотр фотографии');
+  dialog.innerHTML = '<div class="photo-lightbox-inner"><button type="button" class="photo-lightbox-close" aria-label="Закрыть фото">×</button><img class="photo-lightbox-img" src="" alt=""><div class="photo-lightbox-caption"></div></div>';
+  document.body.appendChild(dialog);
+  dialog.addEventListener('click', ev => { if (ev.target === dialog) dialog.close(); });
+  dialog.querySelector('.photo-lightbox-close').addEventListener('click', () => dialog.close());
+  return dialog;
+}
+function openPhotoLightbox(src, caption){
+  const dialog = ensurePhotoLightbox();
+  const img = dialog.querySelector('.photo-lightbox-img');
+  img.src = src;
+  img.alt = caption || 'Фото из личного архива';
+  dialog.querySelector('.photo-lightbox-caption').textContent = caption || '';
+  if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
+  else dialog.setAttribute('open', '');
+}
 
 let revealObserver;
 function renderAll(){
@@ -2303,6 +2891,12 @@ activate(REPORT_MODE === 'manager' && SOLO_PERSON ? 'manager' : (VIEW_IDS.includ
 revealIn(app);
 
 document.addEventListener('click', e => {
+  const photoTrigger = e.target.closest('[data-lightbox]');
+  if (photoTrigger) {
+    e.preventDefault();
+    openPhotoLightbox(photoTrigger.dataset.lightbox, photoTrigger.dataset.photoCaption || '');
+    return;
+  }
   const crewToggle = e.target.closest('#crewBtn');
   if (crewToggle) {
     const open = !document.getElementById('crewMenu').classList.contains('is-open');
@@ -2346,6 +2940,7 @@ document.addEventListener('change', e => {
 
 document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
 document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog.photo-lightbox[open]')) return;
   if (e.key === 'Escape') { setCrewOpen(false); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const a = document.activeElement;
