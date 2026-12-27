@@ -1294,20 +1294,28 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .meme-quote{font-size:24px}
 }
 
-/* ---------- топ-10 интернет-мемов года ---------- */
-.top-memes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.top-meme{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:20px;padding:23px 25px 22px;border-radius:28px;background:var(--tint);border:1px solid rgba(17,21,19,.12);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
-.top-meme:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 23px 38px -29px rgba(17,21,19,.45)}
+/* ---------- топ-10 интернет-мемов года: раскрывающиеся карточки ---------- */
+.top-memes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.top-meme{position:relative;overflow:hidden;border-radius:28px;background:var(--tint);border:1px solid rgba(17,21,19,.12);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.top-meme:hover,.top-meme[open]{border-color:var(--ink);box-shadow:0 23px 38px -29px rgba(17,21,19,.45)}
+.top-meme[open]{transform:translateY(-2px)}
 .top-meme::after{content:"";position:absolute;right:-54px;bottom:-64px;width:175px;height:175px;border-radius:50%;background:var(--accent);opacity:.22;pointer-events:none}
+.top-meme-summary{position:relative;z-index:1;display:flex;align-items:center;gap:18px;padding:22px 24px;cursor:pointer;list-style:none}
+.top-meme-summary::-webkit-details-marker{display:none}
+.top-meme-summary:hover{background:rgba(17,21,19,.025)}
 .top-meme-rank{position:relative;z-index:1;flex:none;width:76px;height:76px;border-radius:24px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:32px;font-weight:800;letter-spacing:-.05em;transform:rotate(-3deg)}
 .top-meme--podium .top-meme-rank{background:var(--accent);color:var(--ink);border:1.5px solid var(--ink)}
-.top-meme-body{position:relative;z-index:1;min-width:0;flex:1}
-.top-meme-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.top-meme-title{font-size:clamp(22px,1.8vw,30px);line-height:1.03;font-weight:800;letter-spacing:-.04em;margin:0}
-.top-meme-mentions{display:inline-flex;align-items:center;border-radius:999px;background:var(--ink);color:#fff;padding:6px 9px;font-size:9.5px;line-height:1;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.top-meme-title{flex:1;min-width:0;font-size:clamp(22px,1.8vw,30px);line-height:1.07;font-weight:800;letter-spacing:-.04em}
+.top-meme-toggle{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:21px;line-height:1;transition:transform .22s var(--ease),background .22s}
+.top-meme[open] .top-meme-toggle{transform:rotate(45deg);background:var(--blue)}
+.top-meme-body{position:relative;z-index:1;padding:0 25px 24px 118px;border-top:1px solid rgba(17,21,19,.1)}
+.top-meme-mentions{display:inline-flex;align-items:center;border-radius:999px;background:var(--ink);color:#fff;padding:6px 9px;font-size:9.5px;line-height:1;font-weight:800;letter-spacing:.04em;white-space:nowrap;margin-top:16px}
 .top-meme-def{font-size:14px;line-height:1.46;font-weight:700;margin-top:12px;color:rgba(17,21,19,.86)}
 .top-meme-detail{font-size:13px;line-height:1.5;font-weight:500;color:rgba(17,21,19,.65);margin-top:7px}
-.memes-foot{margin-top:22px;padding:18px 22px;border:1.5px dashed rgba(17,21,19,.22);border-radius:22px;display:flex;flex-direction:column;gap:7px}
+.top-meme--bonus{margin-top:14px;border-width:1.5px;border-style:dashed}
+.top-meme--bonus .top-meme-rank{background:var(--accent);color:var(--ink);font-size:33px;border:1.5px solid var(--ink)}
+.memes-source--inline{margin-top:12px}
+.memes-foot{margin-top:16px;padding:18px 22px;border:1.5px dashed rgba(17,21,19,.22);border-radius:22px;display:flex;flex-direction:column;gap:7px}
 .memes-almost{font-size:12.5px;line-height:1.5;font-weight:600;color:rgba(17,21,19,.75)}
 .memes-almost b{color:var(--ink);font-weight:800}
 .memes-source{font-size:10.5px;line-height:1.45;font-weight:600;color:var(--muted)}
@@ -1316,9 +1324,12 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .top-memes-grid{grid-template-columns:1fr}
 }
 @media (max-width:700px){
-  .top-meme{padding:19px 18px 20px;gap:13px;border-radius:24px}
+  .top-meme{border-radius:24px}
+  .top-meme-summary{padding:18px 18px;gap:13px}
   .top-meme-rank{width:56px;height:56px;border-radius:18px;font-size:24px}
   .top-meme-title{font-size:22px}
+  .top-meme-toggle{width:31px;height:31px;font-size:18px}
+  .top-meme-body{padding:0 18px 20px}
   .top-meme-mentions{font-size:9px}
   .memes-foot{padding:16px 18px}
 }
@@ -2653,31 +2664,50 @@ function renderHumor(){
   if (!items.length) return '';
   const source = DATA.memesSource || {};
   const almost = DATA.memesAlmost;
+  const bonus = DATA.memesBonus;
   const palette = [
     ['#d6ff3f','#efffc0'], ['#63e2ff','#daf8ff'], ['#ff8a4c','#ffe1d0'],
     ['#ff9ed2','#ffe0ef'], ['#ffd84a','#fff2bb'], ['#ff7164','#ffe0db'],
     ['#a996ff','#e9e4ff'], ['#59e6a8','#d5f9e8'], ['#f7b267','#ffe7ca'],
     ['#3155ff','#dfe5ff']
   ];
+  const bonusHtml = bonus ? `<details class="top-meme top-meme--bonus reveal" style="--accent:#f7b267;--tint:#ffe7ca;--delay:${items.length * 35}ms">
+    <summary class="top-meme-summary" aria-label="${bonus.title} — раскрыть описание">
+      <span class="top-meme-rank" aria-hidden="true">🐹</span>
+      <span class="top-meme-title">${bonus.title}</span>
+      <span class="top-meme-toggle" aria-hidden="true">+</span>
+    </summary>
+    <div class="top-meme-body">
+      <span class="top-meme-mentions">${bonus.kicker}</span>
+      <p class="top-meme-def">${bonus.definition}</p>
+      <p class="top-meme-detail">${bonus.detail}</p>
+      ${bonus.sources && bonus.sources.length ? `<p class="memes-source memes-source--inline">Источники: ${bonus.sources.map(s => `<a href="${s.url}" target="_blank" rel="noreferrer">${s.label}</a>`).join(' · ')}</p>` : ''}
+    </div>
+  </details>` : '';
   return `<section class="section humor-section" id="humor">
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">05</span>юмор</span><h2 class="display-title">Мемы <em>года</em></h2></div>
-        <p class="section-note">Топ-10 по версии «Медиалогии»: 2,1 млн упоминаний у лидера. Что именно русскоязычный интернет обсуждал с 1 января по 12 декабря 2026 года.</p>
+        <p class="section-note">Топ-10 по версии «Медиалогии»: 2,1 млн упоминаний у лидера. Что именно русскоязычный интернет обсуждал с 1 января по 12 декабря 2026 года. Пока карточка закрыта — только название; раскрой, чтобы узнать, что это и сколько раз это упоминали.</p>
       </div>
       <div class="top-memes-grid">
         ${items.map((m,i) => {
           const col = palette[i % palette.length];
-          return `<article class="top-meme reveal${m.rank <= 3 ? ' top-meme--podium' : ''}" style="--accent:${col[0]};--tint:${col[1]};--delay:${i * 35}ms">
-            <div class="top-meme-rank" aria-hidden="true">${String(m.rank).padStart(2,'0')}</div>
+          return `<details class="top-meme reveal${m.rank <= 3 ? ' top-meme--podium' : ''}" data-meme-rank="${m.rank}" style="--accent:${col[0]};--tint:${col[1]};--delay:${i * 35}ms">
+            <summary class="top-meme-summary" aria-label="${m.title} — раскрыть описание">
+              <span class="top-meme-rank" aria-hidden="true">${String(m.rank).padStart(2,'0')}</span>
+              <span class="top-meme-title">${m.title}</span>
+              <span class="top-meme-toggle" aria-hidden="true">+</span>
+            </summary>
             <div class="top-meme-body">
-              <div class="top-meme-top"><h3 class="top-meme-title">${m.title}</h3><span class="top-meme-mentions">${m.mentions} упоминаний</span></div>
+              <span class="top-meme-mentions">${m.mentions} упоминаний</span>
               <p class="top-meme-def">${m.definition}</p>
               <p class="top-meme-detail">${m.detail}</p>
             </div>
-          </article>`;
+          </details>`;
         }).join('')}
       </div>
+      ${bonusHtml}
       <div class="memes-foot">
         ${almost ? `<p class="memes-almost"><b>В шаге от топ-10:</b> ${almost.title} — ${almost.mentions} упоминаний. ${almost.text}</p>` : ''}
         ${source.url ? `<p class="memes-source">Источник: <a href="${source.url}" target="_blank" rel="noreferrer">«${source.label}», ${source.publisher}</a> · ${source.note}.</p>` : ''}
@@ -2685,6 +2715,7 @@ function renderHumor(){
     </div>
   </section>`;
 }
+
 function renderTeam(){
   return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderHumor() + renderTeamCta();
 }

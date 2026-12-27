@@ -103,7 +103,12 @@ async function go(viewId, selector=null, offset=18){
   console.log('timelog-p03-zero-open', await evaluate(`document.querySelector('#timelog-p03 .year-log-empty')?.innerText.replace(/\\s+/g,' ').trim()`));
   await go('p09','#offtime-p09',100); await shot('live-36-margarita-offtime.png');
   await go('team','#humor',100); await shot('live-44-humor.png');
-  console.log('memes', await evaluate(`JSON.stringify({cards:document.querySelectorAll('#humor .top-meme').length,podium:document.querySelectorAll('#humor .top-meme--podium').length,titles:[...document.querySelectorAll('#humor .top-meme-title')].map(x=>x.textContent),mentions:[...document.querySelectorAll('#humor .top-meme-mentions')].map(x=>x.textContent),source:document.querySelector('#humor .memes-source')?.innerText.replace(/\\s+/g,' ').trim()})`));
+  console.log('memes-closed', await evaluate(`JSON.stringify({cards:document.querySelectorAll('#humor details.top-meme').length,top:document.querySelectorAll('#humor .top-memes-grid > .top-meme').length,open:[...document.querySelectorAll('#humor details.top-meme')].filter(d=>d.open).length,summaries:[...document.querySelectorAll('#humor details.top-meme > summary')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()),bonus:document.querySelector('#humor .top-meme--bonus .top-meme-title')?.textContent})`));
+  await evaluate(`document.querySelector('#humor .top-memes-grid > .top-meme > summary').click()`); await sleep(350); await shot('live-45-meme-expanded.png');
+  console.log('memes-opened', await evaluate(`JSON.stringify({open:[...document.querySelectorAll('#humor details.top-meme')].filter(d=>d.open).length,title:document.querySelector('#humor .top-memes-grid > .top-meme[open] .top-meme-title')?.textContent,mentions:document.querySelector('#humor .top-memes-grid > .top-meme[open] .top-meme-mentions')?.textContent})`));
+  await evaluate(`document.querySelector('#humor .top-meme--bonus > summary').click()`); await sleep(350);
+  await evaluate(`document.querySelector('#humor .top-meme--bonus').scrollIntoView({block:'center'})`); await sleep(250); await shot('live-46-karbysh.png');
+  console.log('karbysh', await evaluate(`JSON.stringify({open:document.querySelector('#humor .top-meme--bonus').open,title:document.querySelector('#humor .top-meme--bonus .top-meme-title')?.textContent,defs:document.querySelector('#humor .top-meme--bonus .top-meme-def')?.innerText,links:[...document.querySelectorAll('#humor .top-meme--bonus .memes-source a')].map(a=>a.href)})`));
   // просмотрщик фото
   await go('p09','#offtime-p09',100);
   await evaluate(`document.querySelector('#view-p09 .offtime-photo').click()`); await sleep(500);
