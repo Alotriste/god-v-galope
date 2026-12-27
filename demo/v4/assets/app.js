@@ -641,32 +641,44 @@ function renderTeamCta(){
   </div></section>`;
 }
 function renderHumor(){
-  const items = DATA.humor || [];
+  const items = DATA.memes || [];
   if (!items.length) return '';
+  const source = DATA.memesSource || {};
+  const almost = DATA.memesAlmost;
+  const palette = [
+    ['#d6ff3f','#efffc0'], ['#63e2ff','#daf8ff'], ['#ff8a4c','#ffe1d0'],
+    ['#ff9ed2','#ffe0ef'], ['#ffd84a','#fff2bb'], ['#ff7164','#ffe0db'],
+    ['#a996ff','#e9e4ff'], ['#59e6a8','#d5f9e8'], ['#f7b267','#ffe7ca'],
+    ['#3155ff','#dfe5ff']
+  ];
   return `<section class="section humor-section" id="humor">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">06</span>юмор</span><h2 class="display-title">Мемы <em>года</em></h2></div>
-        <p class="section-note">${items.length} ${plural(items.length,['мем','мема','мемов'])} из ваших же историй и рабочих будней. Ничего не придумывали — только бережно выписали и добавили чуть-чуть иронии.</p>
+        <div><span class="eyebrow"><span class="idx">05</span>юмор</span><h2 class="display-title">Мемы <em>года</em></h2></div>
+        <p class="section-note">Топ-10 по версии «Медиалогии»: 2,1 млн упоминаний у лидера. Что именно русскоязычный интернет обсуждал с 1 января по 12 декабря 2026 года.</p>
       </div>
-      <div class="humor-grid">
+      <div class="top-memes-grid">
         ${items.map((m,i) => {
-          const p = PEOPLE_MAP[m.pid];
-          if (!p) return '';
-          const ps = styleOf(p.id);
-          return `<article class="meme-card reveal" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 50}ms">
-            <div class="meme-top"><span class="meme-tag">${m.tag}</span><span class="meme-mark" aria-hidden="true">“</span></div>
-            <p class="meme-quote">${m.quote}</p>
-            <p class="meme-caption">${m.caption}</p>
-            <footer class="meme-foot"><span class="meme-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span><b>${p.fullName}</b><small>${m.source || '2026'}</small></span></footer>
+          const col = palette[i % palette.length];
+          return `<article class="top-meme reveal${m.rank <= 3 ? ' top-meme--podium' : ''}" style="--accent:${col[0]};--tint:${col[1]};--delay:${i * 35}ms">
+            <div class="top-meme-rank" aria-hidden="true">${String(m.rank).padStart(2,'0')}</div>
+            <div class="top-meme-body">
+              <div class="top-meme-top"><h3 class="top-meme-title">${m.title}</h3><span class="top-meme-mentions">${m.mentions} упоминаний</span></div>
+              <p class="top-meme-def">${m.definition}</p>
+              <p class="top-meme-detail">${m.detail}</p>
+            </div>
           </article>`;
         }).join('')}
+      </div>
+      <div class="memes-foot">
+        ${almost ? `<p class="memes-almost"><b>В шаге от топ-10:</b> ${almost.title} — ${almost.mentions} упоминаний. ${almost.text}</p>` : ''}
+        ${source.url ? `<p class="memes-source">Источник: <a href="${source.url}" target="_blank" rel="noreferrer">«${source.label}», ${source.publisher}</a> · ${source.note}.</p>` : ''}
       </div>
     </div>
   </section>`;
 }
 function renderTeam(){
-  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderCoverage() + renderHumor() + renderTeamCta();
+  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderHumor() + renderTeamCta();
 }
 
 /* ---------- profile ---------- */
