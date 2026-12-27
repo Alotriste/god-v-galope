@@ -41,11 +41,11 @@ STYLES = {
  'p02': dict(bg=INK,       sun=CYAN,   coat=PAPER,     hair=CYAN,   shade='#b8b3a3', hoof=ORANGE, detail=INK,   pop=PINK,   flip=True,  accent=CYAN),
  'p03': dict(bg=ORANGE,    sun=LIME,   coat='#27211d', hair=LIME,   shade='#44352c', hoof=INK,   detail=LIME,  pop=BLUE,   flip=False, accent=ORANGE),
  'p04': dict(bg=PINK,      sun=BLUE,   coat='#2d201a', hair=YELLOW, shade='#54352a', hoof=INK,   detail=YELLOW, pop=LIME,   flip=True,  accent=PINK),
- 'p05': dict(bg=YELLOW,    sun=BLUE,   coat='#8c5a33', hair=CYAN,   shade='#5b3820', hoof=INK,   detail=PAPER, pop=PINK,   flip=False, accent=YELLOW),
- 'p06': dict(bg=INK,       sun=RED,    coat='#ffc6a4', hair=RED,    shade='#cf7b5e', hoof=INK,   detail=INK,   pop=CYAN,   flip=True,  accent=RED),
+ 'p05': dict(bg=INK,       sun=RED,    coat='#ffc6a4', hair=RED,    shade='#cf7b5e', hoof=INK,   detail=INK,   pop=CYAN,   flip=False, accent=RED),
+ 'p06': dict(bg=INK,       sun=ORANGE, coat='#ffd877', hair=CYAN,   shade='#d79a31', hoof=ORANGE, detail=INK,  pop=PINK,   flip=True,  accent=YELLOW),
  'p07': dict(bg=VIOLET,    sun=LIME,   coat='#ffd28c', hair=BLUE,   shade='#c98b3f', hoof=INK,   detail=INK,   pop=PINK,   flip=False, accent=VIOLET),
  'p08': dict(bg=MINT,      sun=PAPER,  coat=INK,       hair=ORANGE, shade='#264a3d', hoof=INK,   detail=MINT,  pop=LIME,   flip=True,  accent=MINT),
- 'p09': dict(bg=INK,       sun=ORANGE, coat='#ffd877', hair=CYAN,   shade='#d79a31', hoof=ORANGE, detail=INK,  pop=PINK,   flip=False, accent=YELLOW),
+ 'p09': dict(bg=YELLOW,    sun=BLUE,   coat='#8c5a33', hair=CYAN,   shade='#5b3820', hoof=INK,   detail=PAPER, pop=PINK,   flip=False, accent=YELLOW),
 }
 
 RAW = SRC.read_text(encoding='utf-8')
@@ -53,7 +53,7 @@ SRC_FACE = HERE / 'vendor' / 'twemoji-horse-face.svg'
 RAW_FACE = SRC_FACE.read_text(encoding='utf-8')
 FACE_TAGS = re.findall(r'<path fill="([^"]+)" d="([^"]+)"/>', RAW_FACE)
 assert len(FACE_TAGS) == 8
-AVATAR_ACCENT = {'p01':LIME,'p02':CYAN,'p03':ORANGE,'p04':PINK,'p05':YELLOW,'p06':'#ff7164','p07':VIOLET,'p08':MINT,'p09':'#f7b267'}
+AVATAR_ACCENT = {'p01':LIME,'p02':CYAN,'p03':ORANGE,'p04':PINK,'p05':'#ff7164','p06':'#f7b267','p07':VIOLET,'p08':MINT,'p09':YELLOW}
 
 PATHS = re.findall(r'<path fill="([^"]+)" d="([^"]+)"/>', RAW)
 CIRCLE = re.search(r'<circle fill="([^"]+)" cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/>', RAW)
