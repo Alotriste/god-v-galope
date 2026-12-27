@@ -1257,6 +1257,34 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .timeline-track--single{grid-auto-columns:minmax(0,1fr);width:100%}
 }
 
+/* ---------- мемы года ---------- */
+.humor-section{position:relative}
+.meme-card .meme-mark{color:var(--accent)}
+.humor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.meme-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:315px;background:var(--tint);border:1.5px solid var(--ink);border-radius:30px;padding:25px 27px 22px;transition:transform .25s var(--ease),box-shadow .25s}
+.meme-card:hover{transform:translateY(-5px) rotate(-.45deg);box-shadow:0 24px 40px -29px rgba(17,21,19,.45)}
+.meme-card::before{content:"";position:absolute;right:-46px;top:-54px;width:155px;height:155px;border-radius:50%;background:var(--accent);opacity:.35;pointer-events:none}
+.meme-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.meme-tag{display:inline-flex;align-items:center;background:var(--ink);color:#fff;border-radius:999px;padding:7px 10px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.meme-mark{font-family:Georgia,'Times New Roman',serif;font-size:68px;line-height:.55;font-weight:800;letter-spacing:-.08em;height:32px;display:block}
+.meme-quote{position:relative;z-index:1;font-size:clamp(21px,1.75vw,29px);line-height:1.17;font-weight:800;letter-spacing:-.035em;margin-top:19px;text-wrap:balance}
+.meme-caption{position:relative;z-index:1;font-size:13px;line-height:1.45;font-weight:600;color:rgba(17,21,19,.62);margin-top:12px}
+.meme-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:24px;position:relative;z-index:1}
+.meme-avatar{width:36px;height:36px;border-radius:12px;border:1.5px solid var(--ink);overflow:hidden;transform:rotate(-2deg);flex:none;background:var(--accent)}
+.meme-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.meme-foot b{display:block;font-size:11.5px;line-height:1.1;font-weight:800}
+.meme-foot small{display:block;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:3px}
+.rpr-owner--plain{cursor:default;background:var(--paper);color:var(--muted);padding:6px 10px;border-style:dashed;border-color:rgba(17,21,19,.25)}
+.rpr-owner--plain:hover{background:var(--paper)}
+@media (max-width:1180px){
+  .humor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .humor-grid{grid-template-columns:1fr}
+  .meme-card{min-height:0;padding:22px 21px 20px;border-radius:26px}
+  .meme-quote{font-size:24px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}

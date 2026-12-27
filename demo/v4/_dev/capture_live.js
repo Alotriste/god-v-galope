@@ -108,6 +108,8 @@ async function go(viewId, selector=null, offset=18){
   await evaluate(`document.querySelector('#coverage .coverage-log').open = true`); await sleep(350);
   await shot('live-37-coverage-log.png');
   console.log('coverage-log', await evaluate(`JSON.stringify({open:document.querySelector('#coverage .coverage-log').open,records:document.querySelectorAll('#coverage .coverage-log .log-record').length})`));
+  await go('team','#humor',100); await shot('live-44-humor.png');
+  console.log('humor', await evaluate(`JSON.stringify({cards:document.querySelectorAll('#humor .meme-card').length,titles:[...document.querySelectorAll('#humor .meme-quote')].map(x=>x.textContent)})`));
   // просмотрщик фото
   await go('p09','#offtime-p09',100);
   await evaluate(`document.querySelector('#view-p09 .offtime-photo').click()`); await sleep(500);

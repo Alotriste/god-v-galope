@@ -1266,6 +1266,34 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .timeline-track--single{grid-auto-columns:minmax(0,1fr);width:100%}
 }
 
+/* ---------- мемы года ---------- */
+.humor-section{position:relative}
+.meme-card .meme-mark{color:var(--accent)}
+.humor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.meme-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:315px;background:var(--tint);border:1.5px solid var(--ink);border-radius:30px;padding:25px 27px 22px;transition:transform .25s var(--ease),box-shadow .25s}
+.meme-card:hover{transform:translateY(-5px) rotate(-.45deg);box-shadow:0 24px 40px -29px rgba(17,21,19,.45)}
+.meme-card::before{content:"";position:absolute;right:-46px;top:-54px;width:155px;height:155px;border-radius:50%;background:var(--accent);opacity:.35;pointer-events:none}
+.meme-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.meme-tag{display:inline-flex;align-items:center;background:var(--ink);color:#fff;border-radius:999px;padding:7px 10px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.meme-mark{font-family:Georgia,'Times New Roman',serif;font-size:68px;line-height:.55;font-weight:800;letter-spacing:-.08em;height:32px;display:block}
+.meme-quote{position:relative;z-index:1;font-size:clamp(21px,1.75vw,29px);line-height:1.17;font-weight:800;letter-spacing:-.035em;margin-top:19px;text-wrap:balance}
+.meme-caption{position:relative;z-index:1;font-size:13px;line-height:1.45;font-weight:600;color:rgba(17,21,19,.62);margin-top:12px}
+.meme-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:24px;position:relative;z-index:1}
+.meme-avatar{width:36px;height:36px;border-radius:12px;border:1.5px solid var(--ink);overflow:hidden;transform:rotate(-2deg);flex:none;background:var(--accent)}
+.meme-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.meme-foot b{display:block;font-size:11.5px;line-height:1.1;font-weight:800}
+.meme-foot small{display:block;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:3px}
+.rpr-owner--plain{cursor:default;background:var(--paper);color:var(--muted);padding:6px 10px;border-style:dashed;border-color:rgba(17,21,19,.25)}
+.rpr-owner--plain:hover{background:var(--paper)}
+@media (max-width:1180px){
+  .humor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .humor-grid{grid-template-columns:1fr}
+  .meme-card{min-height:0;padding:22px 21px 20px;border-radius:26px}
+  .meme-quote{font-size:24px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -1349,7 +1377,7 @@ const DATA = {
   "year": 2026,
   "team": {
     "kicker": "Проектный офис · 2026",
-    "lead": "Итоги года проектного офиса. Девять человек, 37 проектов и год, который мы проскакали вместе.",
+    "lead": "Итоги года проектного офиса. Девять человек, 32 проекта и год, который мы проскакали вместе.",
     "manifesto": "В отчёте — проекты и результаты из годового отчёта УРИТ, авторские задачи из выгрузок, личные достижения из матрицы вклада и события, которыми поделились сами участники."
   },
   "people": [
@@ -1370,7 +1398,7 @@ const DATA = {
           "value": "100",
           "suffix": "",
           "label": "СЦР на продуктиве",
-          "note": "тестовая группа ФЛ, ЮЛ и ИП"
+          "note": "тестовая группа · операции доступны"
         },
         {
           "value": "400+",
@@ -1393,7 +1421,7 @@ const DATA = {
       ],
       "highlight": {
         "label": "Главное в работе",
-        "text": "На продуктиве открыты СЦР ФЛ, ЮЛ и ИП (100 СЦР); по Чёрным спискам настроено более 400 правил."
+        "text": "Открыты СЦР на продуктиве (100 СЦР); по Чёрным спискам настроено свыше 400 правил."
       },
       "taskStats": {
         "total": 70,
@@ -1496,7 +1524,7 @@ const DATA = {
       },
       "projects": [
         {
-          "id": "prj02",
+          "id": "prj05",
           "code": "38001",
           "name": "Цифровой рубль",
           "state": "work",
@@ -1513,17 +1541,20 @@ const DATA = {
             "p04"
           ],
           "ownersRaw": "Каграманова Р. Тоцкий М.",
+          "coOwners": [
+            "Тоцкий М."
+          ],
           "summary": "Банком успешно пройдены тестовые испытания взаимодействия с ЦБ по ЮЛ и ФЛ (Альбомы 01.26, 07.26, 09.26 и 11.26).",
           "description": "Банком успешно пройдены тестовые испытания взаимодействия с ЦБ по ЮЛ и ФЛ (Альбомы 01.26, 07.26, 09.26 и 11.26). Открыты СЦР ФЛ и ЮЛ на продуктиве (100 СЦР). Все разрешенные операции ЦБ доступны тестовой группе."
         },
         {
-          "id": "prj06",
+          "id": "prj11",
           "code": "37572",
           "name": "Внедрение системы ведения черных списков клиентов и ПОД/ФТ",
           "state": "work",
           "status": "В работе",
-          "due": "31.03.2028",
-          "period": "до 31.03.2028",
+          "due": "31.03.2027",
+          "period": "до 31.03.2027",
           "section": "Основные задачи",
           "tags": [
             "Оптимизация"
@@ -1533,11 +1564,12 @@ const DATA = {
             "p04"
           ],
           "ownersRaw": "Каграманова Р.",
-          "summary": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS и PROD).",
-          "description": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS и PROD). В процессе реализация проверки клиентов/операций из ТВЦМС, ТВО, ЖК (для ЦР), БПМ, АБС, Анкеты клиентов (согласованы шаблоны Анкет и правила расчета рисков). Настроены более 400 правил для проверки клиентов и операций. Настроены правила для расчета рисков.На тестовом стенде завершено тестирование и отладка КП, ожидает переноса на PROD."
+          "coOwners": [],
+          "summary": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS, PROD).",
+          "description": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS, PROD). В процессе реализация проверки клиентов/операций из ТВЦМС, ТВО, ЖК (для ЦР), БПМ, АБС, Анкеты клиентов (настроено свыше 400 правил, согласованы шаблоны Анкет и правила расчета рисков)."
         },
         {
-          "id": "prj16",
+          "id": "prj25",
           "code": "27877",
           "name": "Выбор и внедрение новой АБС",
           "state": "work",
@@ -1553,8 +1585,9 @@ const DATA = {
             "p04"
           ],
           "ownersRaw": "Каграманова Р.",
+          "coOwners": [],
           "summary": "Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения.",
-          "description": "Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения. Актуализация swot-анализа."
+          "description": "Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения. Планируется начало предпроектного обследования в 1-2 кв. 2027 г."
         }
       ],
       "kpi": [
@@ -1562,7 +1595,7 @@ const DATA = {
           "num": "19",
           "label": "Крупные результаты",
           "icon": "ic-trophy",
-          "text": "На продуктиве открыты СЦР ФЛ и ИП, операции выполняются. \nВ рамках ЦР: Удалось свести к 0 стоимость за доработки по ЦР для ФЛ в рамках Альбома 07.26 (изначально сумма была более 5 млн. за лицензии + оплата ТП)."
+          "text": "На продуктиве открыты СЦР ФЛ и ИП, операции выполняются.\nВ рамках ЦР: Удалось свести к 0 стоимость за доработки по ЦР для ФЛ в рамках Альбома 07.26 (изначально сумма была более 5 млн. за лицензии + оплата ТП)."
         },
         {
           "num": "20",
@@ -1604,7 +1637,7 @@ const DATA = {
           "num": "5",
           "label": "Многозадачность",
           "icon": "ic-gauge-high",
-          "text": "Ведет и непосредственно участвует в 2-х наиболее крупных проектах - Цифровой рубль и Черные списки."
+          "text": "Ведет и непосредственно участвует в 2-х наиболее крупных проектах - Цифровой рубль и Черные списки ."
         }
       ],
       "events": [
@@ -1684,16 +1717,31 @@ const DATA = {
           ]
         }
       ],
-      "offtime": [],
-      "lifeEvents": [],
-      "personal": "",
+      "offtime": [
+        {
+          "kind": "Отпуск",
+          "title": "Таиланд",
+          "place": "",
+          "dates": "2026",
+          "story": "Съездила в Таиланд — моя дебютная поездка в Азию. Обычно посещала Европу. Было специфично и интересно, но в ближайшие пару лет снова хочется в Европу. За классное море и возможность расслабиться — спасибо, Таиланд!",
+          "tags": [
+            "Таиланд",
+            "дебют в Азии",
+            "море"
+          ]
+        }
+      ],
+      "lifeEvents": [
+        "Прошло недели три после возвращения домой: том-ям, роллы, манго и жареная рыба не была съедена ни разу)"
+      ],
+      "personal": "Дебютная Азия: Таиланд, море и ни одного том-яма после возвращения.",
       "timelog": null,
       "h1Report": "Проект #38001 Цифровой рубль\nБанком успешно пройдены тестовые испытания взаимодействия с ЦБ по ЮЛ и ФЛ (Альбомы 01.26, 07.26, 09.26 и 11.26 (2 ч. 09.26)). Открыты СЦР ФЛ, ЮЛ и ИП для тестовой группы на продуктиве (100 СЦР). Все разрешенные операции ЦБ доступны тестовой группе.\nПроект #37572 Внедрение системы по Черным спискам  и ПОД/ФТ\nЗагрузка всех списков в Диасофт - на DEV, QAS, PROD/\nПроверка клиентов/операций из ТВЦМС, ТВО, ЖК (для ЦР), БПМ, АБС- настроено более 400 правил, идет отладка функционала и сверка результата с действующими настройками.\nАнкеты:Согласованы шаблоны Анкет и расчета рисков с бизнесом и Диасофт - настроены правила для расчета рисков. Актуализируются Анкеты в т.ч. и с учетом внесенных изменений в декабре.\nПроект #27877 Выбор и внедрение новой АБС\nПринимаем участие в мероприятиях связанных с участием вендоров для анализа изменений по внедренным модулям среди других Банков. Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения. Актуализация swot-анализа."
     }
   ],
   "projects": [
     {
-      "id": "prj02",
+      "id": "prj05",
       "code": "38001",
       "name": "Цифровой рубль",
       "state": "work",
@@ -1710,17 +1758,20 @@ const DATA = {
         "p04"
       ],
       "ownersRaw": "Каграманова Р. Тоцкий М.",
+      "coOwners": [
+        "Тоцкий М."
+      ],
       "summary": "Банком успешно пройдены тестовые испытания взаимодействия с ЦБ по ЮЛ и ФЛ (Альбомы 01.26, 07.26, 09.26 и 11.26).",
       "description": "Банком успешно пройдены тестовые испытания взаимодействия с ЦБ по ЮЛ и ФЛ (Альбомы 01.26, 07.26, 09.26 и 11.26). Открыты СЦР ФЛ и ЮЛ на продуктиве (100 СЦР). Все разрешенные операции ЦБ доступны тестовой группе."
     },
     {
-      "id": "prj06",
+      "id": "prj11",
       "code": "37572",
       "name": "Внедрение системы ведения черных списков клиентов и ПОД/ФТ",
       "state": "work",
       "status": "В работе",
-      "due": "31.03.2028",
-      "period": "до 31.03.2028",
+      "due": "31.03.2027",
+      "period": "до 31.03.2027",
       "section": "Основные задачи",
       "tags": [
         "Оптимизация"
@@ -1730,11 +1781,12 @@ const DATA = {
         "p04"
       ],
       "ownersRaw": "Каграманова Р.",
-      "summary": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS и PROD).",
-      "description": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS и PROD). В процессе реализация проверки клиентов/операций из ТВЦМС, ТВО, ЖК (для ЦР), БПМ, АБС, Анкеты клиентов (согласованы шаблоны Анкет и правила расчета рисков). Настроены более 400 правил для проверки клиентов и операций. Настроены правила для расчета рисков.На тестовом стенде завершено тестирование и отладка КП, ожидает переноса на PROD."
+      "coOwners": [],
+      "summary": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS, PROD).",
+      "description": "Реализован функционал загрузки всех списков в ПО Диасофт (DEV, QAS, PROD). В процессе реализация проверки клиентов/операций из ТВЦМС, ТВО, ЖК (для ЦР), БПМ, АБС, Анкеты клиентов (настроено свыше 400 правил, согласованы шаблоны Анкет и правила расчета рисков)."
     },
     {
-      "id": "prj16",
+      "id": "prj25",
       "code": "27877",
       "name": "Выбор и внедрение новой АБС",
       "state": "work",
@@ -1750,8 +1802,9 @@ const DATA = {
         "p04"
       ],
       "ownersRaw": "Каграманова Р.",
+      "coOwners": [],
       "summary": "Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения.",
-      "description": "Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения. Актуализация swot-анализа."
+      "description": "Регулярный анализ и отслеживание изменений по внедренным модулям среди вендоров АБС в рамках импортозамещения. Планируется начало предпроектного обследования в 1-2 кв. 2027 г."
     }
   ],
   "teamEvents": []
@@ -2145,13 +2198,13 @@ function iconArrow(){ return '→'; }
 /* ---------- team: hero ---------- */
 function renderTicker(){
   const items = [
-    `${TOTAL_PROJECTS} проектов в годовом отчёте`,
+    `${TOTAL_PROJECTS} ${plural(TOTAL_PROJECTS,['проект','проекта','проектов'])} в годовом отчёте`,
     `${STATUS_COUNTS.done} завершено · ${STATUS_COUNTS.work} в работе`,
     `${TOTAL_KPI} личных достижений`,
     `${TOTAL_TASKS} задач в авторских выгрузках`,
     `${TOTAL_CLOSED} задач закрыто`,
     `${people.length} человек · один табун`,
-    `${PERSONAL_FILLED} из ${people.length} рассказали о личном`,
+    `${PERSONAL_FILLED === people.length ? 'все ' + people.length : PERSONAL_FILLED + ' из ' + people.length} рассказали о личном`,
     `${TASKS_FILLED} из ${people.length} выгрузок задач уже в отчёте`
   ];
   const group = `<div class="ticker-group">${items.map(t => `<span class="ticker-item"><i>✦</i>${t}</span>`).join('')}</div>`;
@@ -2315,12 +2368,13 @@ function projectCard(pr,i){
   const state = STATUS_KEYS.includes(pr.state) ? pr.state : 'work';
   const meta = STATUS_META[state];
   const owners = pr.owners.map(id => PEOPLE_MAP[id]).filter(Boolean);
+  const coOwners = pr.coOwners || [];
   return `<article class="rpr-card reveal" data-rpr data-state="${state}" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${Math.min(i,12) * 28}ms">
     <div class="rpr-top"><span class="rpr-code">${pr.code ? '#' + pr.code : pr.section}</span><span class="rpr-state" style="--state-color:${meta.color}"><i></i>${pr.status}</span></div>
     <h3 class="rpr-title">${pr.name}</h3>
     <p class="rpr-desc">${pr.summary || pr.description}</p>
     <div class="rpr-foot">
-      <div class="rpr-owners">${owners.map(o => `<button class="rpr-owner" type="button" data-goto="${o.id}" aria-label="Открыть профиль: ${o.name}"><span class="owner-avatar"><img src="${AVATARS[o.id]}" alt="" loading="lazy"></span>${o.name}</button>`).join('')}</div>
+      <div class="rpr-owners">${owners.map(o => `<button class="rpr-owner" type="button" data-goto="${o.id}" aria-label="Открыть профиль: ${o.name}"><span class="owner-avatar"><img src="${AVATARS[o.id]}" alt="" loading="lazy"></span>${o.name}</button>`).join('')}${coOwners.map(name => `<span class="rpr-owner rpr-owner--plain">${escapeHtml(name)}</span>`).join('')}</div>
       <div class="rpr-tags">${(pr.tags || []).map(t => `<span>${t}</span>`).join('')}</div>
     </div>
   </article>`;
@@ -2339,7 +2393,7 @@ function renderProjects(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">03</span>портфель</span><h2 class="display-title">Проекты <em>года</em></h2></div>
-        <p class="section-note">${TOTAL_PROJECTS} проектов годового отчёта УРИТ: ${STATUS_COUNTS.done} завершено, ${STATUS_COUNTS.work} в работе. Фильтруй по статусу и открывай профиль ответственного.</p>
+        <p class="section-note">${TOTAL_PROJECTS} ${plural(TOTAL_PROJECTS,['проект','проекта','проектов'])} годового отчёта УРИТ: ${STATUS_COUNTS.done} завершено, ${STATUS_COUNTS.work} в работе. Фильтруй по статусу и открывай профиль ответственного.</p>
       </div>
       <div class="filter-row" id="projectFilters" aria-label="Фильтр проектов по статусу">${projectFilters()}</div>
       <div class="rpr-grid" id="projectGrid">${projectCards(state.projectFilter)}</div>
@@ -2433,7 +2487,7 @@ function renderCoverage(){
   const cards = [
     {num:'01', title:'Авторские задачи', text:`${TOTAL_TASKS} задач, ${TOTAL_CLOSED} закрыто. Выгрузки загружены по ${TASKS_FILLED} из ${people.length} менеджеров.${noTasks.length ? ` Задачи из Redmine не выгружались: ${noTasks.join(', ')} (файл пустой).` : ''}`, foot:`${TASKS_FILLED} / ${people.length} · выгрузки задач`, filled:TASKS_FILLED, color:'#d6ff3f'},
     {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} авторская карточка о сборке отчёта` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
-    {num:'03', title:'Личные события', text:`Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
+    {num:'03', title:'Личные события', text:noPersonal.length ? `Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}` : `Личные события прислали все ${people.length} участников.${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
     {num:'04', title:'Списанные часы за весь год', text:`В выгрузке всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' У остальных — 0&nbsp;ч.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
   ];
   return `<section class="barriers-band" id="coverage">
@@ -2458,8 +2512,33 @@ function renderTeamCta(){
     <div class="cta-actions"><button class="btn btn-lime" type="button" data-goto="personal">Личные события <span class="btn-ic">→</span></button><button class="btn btn-ghost-light" type="button" data-goto="final">К финалу <span>↗</span></button></div>
   </div></section>`;
 }
+function renderHumor(){
+  const items = DATA.humor || [];
+  if (!items.length) return '';
+  return `<section class="section humor-section" id="humor">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow"><span class="idx">06</span>юмор</span><h2 class="display-title">Мемы <em>года</em></h2></div>
+        <p class="section-note">${items.length} ${plural(items.length,['мем','мема','мемов'])} из ваших же историй и рабочих будней. Ничего не придумывали — только бережно выписали и добавили чуть-чуть иронии.</p>
+      </div>
+      <div class="humor-grid">
+        ${items.map((m,i) => {
+          const p = PEOPLE_MAP[m.pid];
+          if (!p) return '';
+          const ps = styleOf(p.id);
+          return `<article class="meme-card reveal" style="--accent:${ps.accent};--tint:${ps.tint};--delay:${i * 50}ms">
+            <div class="meme-top"><span class="meme-tag">${m.tag}</span><span class="meme-mark" aria-hidden="true">“</span></div>
+            <p class="meme-quote">${m.quote}</p>
+            <p class="meme-caption">${m.caption}</p>
+            <footer class="meme-foot"><span class="meme-avatar"><img src="${AVATARS[p.id]}" alt="" loading="lazy"></span><span><b>${p.fullName}</b><small>${m.source || '2026'}</small></span></footer>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+}
 function renderTeam(){
-  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderCoverage() + renderTeamCta();
+  return renderHero() + renderPulse() + renderCrew() + renderProjects() + renderTimelineSection() + renderCoverage() + renderHumor() + renderTeamCta();
 }
 
 /* ---------- profile ---------- */
@@ -2641,7 +2720,7 @@ function renderPersonal(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">люди</span>вне работы</span><h2 class="display-title">Личные <em>события</em></h2></div>
-        <p class="section-note">${stories.length} из ${people.length} уже поделились${TOTAL_PHOTOS ? `, а в их историях — ${TOTAL_PHOTOS} фотографий` : ''}. Поездки, хобби и маленькие личные победы — то, из чего тоже складывается команда. Остальные истории ещё собираются.</p>
+        <p class="section-note">${stories.length === people.length ? `Все ${people.length} участников уже поделились${TOTAL_PHOTOS ? `, а в их историях — ${TOTAL_PHOTOS} фотографий` : ''}.` : `${stories.length} из ${people.length} уже поделились${TOTAL_PHOTOS ? `, а в их историях — ${TOTAL_PHOTOS} фотографий` : ''}. Остальные истории ещё собираются.`} Поездки, хобби и маленькие личные победы — то, из чего тоже складывается команда.</p>
       </div>
       <div class="stories-grid">${stories.map(renderStoryCard).join('')}</div>
       ${stories.length < people.length ? `<div class="stories-missing"><b>Ждём истории от:</b> ${people.filter(p => !p.personal).map(p => p.name).join(', ')}.</div>` : ''}
@@ -2656,7 +2735,7 @@ function renderFinalHero(){
       <div class="inner-hero-copy">
         <span class="pill" style="background:var(--lime);color:var(--ink)">Финал · 2026</span>
         <h1><span>Финишная</span><span><em>прямая.</em></span></h1>
-        <p class="inner-hero-lead">Девять человек, ${TOTAL_PROJECTS} проектов и один общий финиш.</p>
+        <p class="inner-hero-lead">Девять человек, ${TOTAL_PROJECTS} ${plural(TOTAL_PROJECTS,['проект','проекта','проектов'])} и один общий финиш.</p>
         <p class="inner-hero-note">Год собран из реальных отчётов, задач и историй. Ниже — карта данных: что уже есть по каждому менеджеру и что ещё в пути.</p>
         <div class="hero-cta"><button class="btn btn-lime" type="button" data-scroll="datamap">К карте данных <span class="btn-ic">↓</span></button><button class="btn btn-ghost-light" type="button" data-goto="personal">Личные истории <span>↗</span></button></div>
       </div>
@@ -2698,7 +2777,7 @@ function renderFinal(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">данные 2026</span>что уже есть</span><h2 class="display-title">Карта <em>данных</em></h2></div>
-        <p class="section-note">${TOTAL_PROJECTS} проектов, ${TOTAL_TASKS} задач, ${TOTAL_KPI} личных достижений и ${totalStories} личных историй. Нажми на карточку — откроется дашборд участника; серые строки показывают, чего ещё ждём.</p>
+        <p class="section-note">${TOTAL_PROJECTS} ${plural(TOTAL_PROJECTS,['проект','проекта','проектов'])}, ${TOTAL_TASKS} задач, ${TOTAL_KPI} личных достижений и ${totalStories} личных историй. Нажми на карточку — откроется дашборд участника; серые строки показывают, чего ещё ждём.</p>
       </div>
       <div class="dmap-legend" aria-hidden="true"><span><i class="is-ok"></i>данные есть</span><span><i class="is-wait"></i>ещё собираются</span></div>
       <div class="dmap-grid">${people.map(renderDataCard).join('')}</div>
