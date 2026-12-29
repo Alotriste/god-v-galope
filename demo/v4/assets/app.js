@@ -644,7 +644,7 @@ function renderHumor(){
   const items = DATA.memes || [];
   if (!items.length) return '';
   const source = DATA.memesSource || {};
-  const almost = DATA.memesAlmost;
+  const game = DATA.memesGame || {};
   const bonus = DATA.memesBonus;
   const palette = [
     ['#d6ff3f','#efffc0'], ['#63e2ff','#daf8ff'], ['#ff8a4c','#ffe1d0'],
@@ -652,46 +652,67 @@ function renderHumor(){
     ['#a996ff','#e9e4ff'], ['#59e6a8','#d5f9e8'], ['#f7b267','#ffe7ca'],
     ['#3155ff','#dfe5ff']
   ];
-  const bonusHtml = bonus ? `<details class="top-meme top-meme--bonus reveal" style="--accent:#f7b267;--tint:#ffe7ca;--delay:${items.length * 35}ms">
-    <summary class="top-meme-summary" aria-label="${bonus.title} — раскрыть описание">
-      <span class="top-meme-rank" aria-hidden="true">🐹</span>
-      <span class="top-meme-title">${bonus.title}</span>
-      <span class="top-meme-toggle" aria-hidden="true">+</span>
+  const bonusHtml = bonus ? `<details class="game-bonus reveal">
+    <summary class="game-bonus-summary" aria-label="Бонусный раунд вне рейтинга — раскрыть ответ">
+      <span class="game-bonus-star" aria-hidden="true">★</span>
+      <span class="game-bonus-label">Бонус</span>
+      <span class="game-bonus-note">вне рейтинга · нажми, когда ответ назван</span>
+      <span class="game-slot-plus" aria-hidden="true">+</span>
     </summary>
-    <div class="top-meme-body">
-      <span class="top-meme-mentions">${bonus.kicker}</span>
-      <p class="top-meme-def">${bonus.definition}</p>
-      <p class="top-meme-detail">${bonus.detail}</p>
-      ${bonus.sources && bonus.sources.length ? `<p class="memes-source memes-source--inline">Источники: ${bonus.sources.map(s => `<a href="${s.url}" target="_blank" rel="noreferrer">${s.label}</a>`).join(' · ')}</p>` : ''}
+    <div class="game-answer">
+      <figure class="game-answer-picture"><img src="${bonus.image}" alt="${bonus.imageAlt || ''}" loading="eager"></figure>
+      <div class="game-answer-copy">
+        <span class="game-answer-kicker">${bonus.kicker}</span>
+        <h3 class="game-answer-title">${bonus.title}</h3>
+        <p class="game-answer-def">${bonus.definition}</p>
+        <p class="game-answer-detail">${bonus.detail}</p>
+        ${bonus.sources && bonus.sources.length ? `<p class="game-answer-sources">Источники: ${bonus.sources.map(s => `<a href="${s.url}" target="_blank" rel="noreferrer">${s.label}</a>`).join(' · ')}</p>` : ''}
+      </div>
     </div>
   </details>` : '';
   return `<section class="section humor-section" id="humor">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow"><span class="idx">05</span>юмор</span><h2 class="display-title">Мемы <em>года</em></h2></div>
-        <p class="section-note">Топ-10 по версии «Медиалогии»: 2,1 млн упоминаний у лидера. Что именно русскоязычный интернет обсуждал с 1 января по 12 декабря 2026 года. Пока карточка закрыта — только название; раскрой, чтобы узнать, что это и сколько раз это упоминали.</p>
+        <div><span class="eyebrow"><span class="idx">05</span>юмор · игра</span><h2 class="display-title">Мемы <em>года</em></h2></div>
+        <p class="section-note">Небольшая игра по принципу «Сто к одному» — только про мемы 2026 года. На табло 20 позиций из рейтинга «Медиалогии»: чем популярнее мем, тем меньше баллов. У самого частого — 10, у самого редкого — 1000.</p>
       </div>
-      <div class="top-memes-grid">
+      <div class="game-intro">
+        <div class="game-intro-copy">
+          <span class="game-badge">${game.title || '100 к 1 · игра наоборот'}</span>
+          <h3 class="game-question">Вопрос: «${game.question || 'Назовите мем 2026 года'}»</h3>
+          <p class="game-rule">Ведущий читает вопрос — игроки называют мемы. Если ответ есть на табло, ведущий нажимает на его позицию и раскрывает ответ. Чем реже мем, тем дороже: <b>10 баллов</b> за самый популярный и <b>1000</b> за самый редкий. Позиции расставлены по числу упоминаний — от первого места к двадцатому.</p>
+        </div>
+        <div class="game-hud" aria-live="polite">
+          <div class="game-hud-cell"><b data-meme-found>0</b><span>из ${items.length} открыто</span></div>
+          <div class="game-hud-cell"><b data-meme-bank>0</b><span>баллов в банке</span></div>
+          <button type="button" class="game-reset" data-meme-reset>Сбросить игру</button>
+        </div>
+      </div>
+      <div class="game-board" aria-label="Игровое табло: 20 мемов 2026 года">
         ${items.map((m,i) => {
           const col = palette[i % palette.length];
-          return `<details class="top-meme reveal${m.rank <= 3 ? ' top-meme--podium' : ''}" data-meme-rank="${m.rank}" style="--accent:${col[0]};--tint:${col[1]};--delay:${i * 35}ms">
-            <summary class="top-meme-summary" aria-label="${m.title} — раскрыть описание">
-              <span class="top-meme-rank" aria-hidden="true">${String(m.rank).padStart(2,'0')}</span>
-              <span class="top-meme-title">${m.title}</span>
-              <span class="top-meme-toggle" aria-hidden="true">+</span>
+          return `<details class="game-slot reveal" data-game-rank="${m.rank}" data-points="${m.points}" style="--slot:${col[0]};--slot-tint:${col[1]};--delay:${Math.min(i,12) * 24}ms">
+            <summary class="game-slot-summary" aria-label="Позиция ${m.rank}. ${m.points} баллов. Нажмите, чтобы открыть ответ">
+              <span class="game-slot-pos"><small>позиция</small>${String(m.rank).padStart(2,'0')}</span>
+              <span class="game-slot-points"><b>${m.points}</b><small>баллов</small></span>
+              <span class="game-slot-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="top-meme-body">
-              <span class="top-meme-mentions">${m.mentions} упоминаний</span>
-              <p class="top-meme-def">${m.definition}</p>
-              <p class="top-meme-detail">${m.detail}</p>
+            <div class="game-answer">
+              <figure class="game-answer-picture"><img src="${m.image}" alt="${m.imageAlt || ''}" loading="eager"></figure>
+              <div class="game-answer-copy">
+                <span class="game-answer-kicker">позиция ${String(m.rank).padStart(2,'0')} · ${m.points} баллов</span>
+                <h3 class="game-answer-title">${m.title}</h3>
+                <p class="game-answer-mentions">${m.mentions} упоминаний · «Медиалогия»</p>
+                <p class="game-answer-def">${m.definition}</p>
+                <p class="game-answer-detail">${m.detail}</p>
+              </div>
             </div>
           </details>`;
         }).join('')}
       </div>
       ${bonusHtml}
-      <div class="memes-foot">
-        ${almost ? `<p class="memes-almost"><b>В шаге от топ-10:</b> ${almost.title} — ${almost.mentions} упоминаний. ${almost.text}</p>` : ''}
-        ${source.url ? `<p class="memes-source">Источник: <a href="${source.url}" target="_blank" rel="noreferrer">«${source.label}», ${source.publisher}</a> · ${source.note}.</p>` : ''}
+      <div class="game-foot">
+        ${source.url ? `<p class="game-source">Позиции и число упоминаний: <a href="${source.url}" target="_blank" rel="noreferrer">«${source.label}», ${source.publisher}</a> · ${source.note}. Баллы — авторские, для игры: они не равны числу упоминаний.</p>` : ''}
       </div>
     </div>
   </section>`;
@@ -1145,6 +1166,13 @@ activate(REPORT_MODE === 'manager' && SOLO_PERSON ? 'manager' : (VIEW_IDS.includ
 revealIn(app);
 
 document.addEventListener('click', e => {
+  const memeReset = e.target.closest('[data-meme-reset]');
+  if (memeReset) {
+    e.preventDefault();
+    document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
+    updateMemeBank();
+    return;
+  }
   const photoTrigger = e.target.closest('[data-lightbox]');
   if (photoTrigger) {
     e.preventDefault();
@@ -1187,6 +1215,19 @@ document.addEventListener('click', e => {
     scrollToId(scrollBtn.dataset.scroll);
   }
 });
+
+function updateMemeBank(){
+  const slots = [...document.querySelectorAll('#humor details.game-slot')];
+  const open = slots.filter(d => d.open);
+  const bank = open.reduce((sum,d) => sum + Number(d.dataset.points || 0), 0);
+  const found = document.querySelector('[data-meme-found]');
+  const bankEl = document.querySelector('[data-meme-bank]');
+  if (found) found.textContent = open.length;
+  if (bankEl) bankEl.textContent = bank;
+}
+document.addEventListener('toggle', e => {
+  if (e.target && e.target.matches && e.target.matches('#humor details.game-slot')) updateMemeBank();
+}, true);
 
 document.addEventListener('change', e => {
   if (e.target && e.target.id === 'activityPerson') updateActivity(e.target.value);

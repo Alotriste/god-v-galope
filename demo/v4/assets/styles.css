@@ -1285,44 +1285,92 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .meme-quote{font-size:24px}
 }
 
-/* ---------- топ-10 интернет-мемов года: раскрывающиеся карточки ---------- */
-.top-memes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
-.top-meme{position:relative;overflow:hidden;border-radius:28px;background:var(--tint);border:1px solid rgba(17,21,19,.12);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
-.top-meme:hover,.top-meme[open]{border-color:var(--ink);box-shadow:0 23px 38px -29px rgba(17,21,19,.45)}
-.top-meme[open]{transform:translateY(-2px)}
-.top-meme::after{content:"";position:absolute;right:-54px;bottom:-64px;width:175px;height:175px;border-radius:50%;background:var(--accent);opacity:.22;pointer-events:none}
-.top-meme-summary{position:relative;z-index:1;display:flex;align-items:center;gap:18px;padding:22px 24px;cursor:pointer;list-style:none}
-.top-meme-summary::-webkit-details-marker{display:none}
-.top-meme-summary:hover{background:rgba(17,21,19,.025)}
-.top-meme-rank{position:relative;z-index:1;flex:none;width:76px;height:76px;border-radius:24px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:32px;font-weight:800;letter-spacing:-.05em;transform:rotate(-3deg)}
-.top-meme--podium .top-meme-rank{background:var(--accent);color:var(--ink);border:1.5px solid var(--ink)}
-.top-meme-title{flex:1;min-width:0;font-size:clamp(22px,1.8vw,30px);line-height:1.07;font-weight:800;letter-spacing:-.04em}
-.top-meme-toggle{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:21px;line-height:1;transition:transform .22s var(--ease),background .22s}
-.top-meme[open] .top-meme-toggle{transform:rotate(45deg);background:var(--blue)}
-.top-meme-body{position:relative;z-index:1;padding:0 25px 24px 118px;border-top:1px solid rgba(17,21,19,.1)}
-.top-meme-mentions{display:inline-flex;align-items:center;border-radius:999px;background:var(--ink);color:#fff;padding:6px 9px;font-size:9.5px;line-height:1;font-weight:800;letter-spacing:.04em;white-space:nowrap;margin-top:16px}
-.top-meme-def{font-size:14px;line-height:1.46;font-weight:700;margin-top:12px;color:rgba(17,21,19,.86)}
-.top-meme-detail{font-size:13px;line-height:1.5;font-weight:500;color:rgba(17,21,19,.65);margin-top:7px}
-.top-meme--bonus{margin-top:14px;border-width:1.5px;border-style:dashed}
-.top-meme--bonus .top-meme-rank{background:var(--accent);color:var(--ink);font-size:33px;border:1.5px solid var(--ink)}
-.memes-source--inline{margin-top:12px}
-.memes-foot{margin-top:16px;padding:18px 22px;border:1.5px dashed rgba(17,21,19,.22);border-radius:22px;display:flex;flex-direction:column;gap:7px}
-.memes-almost{font-size:12.5px;line-height:1.5;font-weight:600;color:rgba(17,21,19,.75)}
-.memes-almost b{color:var(--ink);font-weight:800}
-.memes-source{font-size:10.5px;line-height:1.45;font-weight:600;color:var(--muted)}
-.memes-source a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+/* ---------- «Мемы года»: игра 100 к 1 наоборот ---------- */
+.game-intro{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:26px;align-items:stretch;margin:32px 0 16px;padding:28px 30px;background:var(--ink);color:#fff;border-radius:32px}
+.game-intro::after{content:"";position:absolute;right:-150px;bottom:-220px;width:520px;height:520px;border:58px solid rgba(255,255,255,.055);border-radius:50%;pointer-events:none}
+.game-intro-copy,.game-hud{position:relative;z-index:1}
+.game-badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:10.5px;line-height:1;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.game-question{font-size:clamp(30px,2.7vw,52px);line-height:1;font-weight:800;letter-spacing:-.05em;margin:16px 0 13px;color:#fff}
+.game-rule{font-size:15px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.72);max-width:790px}
+.game-rule b{color:var(--lime);font-weight:800}
+.game-hud{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.game-hud-cell{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.08)}
+.game-hud-cell:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.game-hud-cell b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.05em}
+.game-hud-cell span{font-size:10.5px;line-height:1.2;letter-spacing:.07em;text-transform:uppercase;font-weight:800;opacity:.7;text-align:right}
+.game-reset{align-self:flex-start;border:1.5px solid rgba(255,255,255,.32);background:transparent;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.game-reset:hover{background:#fff;color:var(--ink);border-color:#fff}
+.game-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
+.game-slot{background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:25px;overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s}
+.game-slot:hover{transform:translateY(-3px);border-color:var(--slot);box-shadow:0 24px 38px -30px rgba(17,21,19,.65)}
+.game-slot[open]{grid-column:1/-1;background:var(--slot-tint);color:var(--ink);box-shadow:0 34px 58px -39px rgba(17,21,19,.55);transform:none}
+.game-slot[open] .game-slot-summary{background:var(--ink);color:#fff}
+.game-slot[open] .game-slot-summary:hover{background:var(--ink)}
+.game-slot-summary{display:flex;align-items:center;gap:10px;min-height:110px;padding:17px 18px 15px 20px;cursor:pointer;list-style:none;position:relative}
+.game-slot-summary::-webkit-details-marker{display:none}
+.game-slot-summary:hover{background:rgba(255,255,255,.045)}
+.game-slot-summary:focus-visible{outline:3px solid var(--slot);outline-offset:-5px;border-radius:22px}
+.game-slot-pos{flex:1;min-width:0;font-size:52px;line-height:.9;font-weight:800;letter-spacing:-.075em;color:var(--slot)}
+.game-slot-pos small{display:block;margin-bottom:6px;font-size:8px;line-height:1;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.5)}
+.game-slot-points{display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:rgba(255,255,255,.6);font-size:10px;line-height:1.1;font-weight:800;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.game-slot-points b{font-size:24px;line-height:1;letter-spacing:-.05em;color:#fff;text-transform:none}
+.game-slot-plus{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--slot);color:var(--ink);font-size:19px;line-height:1;font-weight:800;transition:transform .22s var(--ease),background .22s}
+.game-slot[open] .game-slot-plus{transform:rotate(45deg);background:var(--slot);color:var(--ink)}
+.game-answer{display:grid;grid-template-columns:minmax(250px,42%) minmax(0,1fr);gap:26px;align-items:center;padding:24px 28px 28px}
+.game-answer-picture{margin:0;border-radius:23px;overflow:hidden;border:1.5px solid var(--ink);background:var(--ink);box-shadow:8px 9px 0 var(--ink)}
+.game-answer-picture img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.game-answer-copy{min-width:0}
+.game-answer-kicker{display:inline-flex;align-items:center;border-radius:999px;background:var(--ink);color:#fff;padding:7px 10px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.game-answer-title{font-size:clamp(30px,3.1vw,54px);line-height:.98;font-weight:800;letter-spacing:-.055em;margin:13px 0 10px}
+.game-answer-mentions{font-size:11px;line-height:1.3;font-weight:800;letter-spacing:.055em;text-transform:uppercase;color:rgba(17,21,19,.55)}
+.game-answer-def{font-size:17px;line-height:1.4;font-weight:700;margin-top:14px;color:rgba(17,21,19,.9)}
+.game-answer-detail{font-size:14px;line-height:1.55;font-weight:500;color:rgba(17,21,19,.63);margin-top:8px}
+.game-answer-sources{font-size:10.5px;line-height:1.45;font-weight:600;color:rgba(17,21,19,.58);margin-top:12px}
+.game-answer-sources a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.game-bonus{margin-top:14px;border:1.5px dashed var(--ink);border-radius:27px;background:#ffe7ca;overflow:hidden}
+.game-bonus-summary{display:flex;align-items:center;gap:13px;padding:18px 24px;cursor:pointer;list-style:none}
+.game-bonus-summary::-webkit-details-marker{display:none}
+.game-bonus-summary:focus-visible{outline:3px dashed var(--blue);outline-offset:-5px;border-radius:24px}
+.game-bonus-star{font-size:28px;line-height:1;color:var(--ink);transform:rotate(-8deg)}
+.game-bonus-label{font-size:26px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.game-bonus-note{flex:1;font-size:11px;line-height:1.25;font-weight:700;letter-spacing:.02em;color:rgba(17,21,19,.6)}
+.game-bonus .game-slot-plus{background:var(--ink);color:var(--lime)}
+.game-bonus[open] .game-slot-plus{transform:rotate(45deg);background:var(--blue);color:#fff}
+.game-bonus .game-answer{padding-top:16px}
+.game-foot{margin-top:16px;padding:16px 20px;border:1.5px dashed rgba(17,21,19,.22);border-radius:20px}
+.game-source{font-size:10.5px;line-height:1.5;font-weight:600;color:var(--muted);max-width:1120px}
+.game-source a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:1180px){
-  .top-memes-grid{grid-template-columns:1fr}
+  .game-intro{grid-template-columns:1fr;gap:20px;padding:24px}
+  .game-hud{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .game-reset{grid-column:1/-1;justify-self:start}
+  .game-board{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .game-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-answer{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .game-answer-picture{max-width:540px}
 }
 @media (max-width:700px){
-  .top-meme{border-radius:24px}
-  .top-meme-summary{padding:18px 18px;gap:13px}
-  .top-meme-rank{width:56px;height:56px;border-radius:18px;font-size:24px}
-  .top-meme-title{font-size:22px}
-  .top-meme-toggle{width:31px;height:31px;font-size:18px}
-  .top-meme-body{padding:0 18px 20px}
-  .top-meme-mentions{font-size:9px}
-  .memes-foot{padding:16px 18px}
+  .game-intro{margin-top:24px;padding:21px 18px;border-radius:26px}
+  .game-hud{grid-template-columns:1fr}
+  .game-reset{grid-column:auto}
+  .game-board{gap:10px}
+  .game-slot{border-radius:22px}
+  .game-slot-summary{gap:6px;min-height:102px;padding:14px 14px 13px 16px}
+  .game-slot-pos{font-size:43px}
+  .game-slot-points{font-size:8.5px}
+  .game-slot-points b{font-size:20px}
+  .game-slot-plus{width:23px;height:23px;font-size:17px}
+  .game-answer{padding:18px 16px 22px}
+  .game-answer-title{font-size:32px}
+  .game-answer-def{font-size:15px}
+  .game-answer-detail{font-size:13px}
+  .game-bonus-summary{flex-wrap:wrap;padding:16px 18px}
+  .game-bonus-note{order:3;flex-basis:100%}
+  .game-bonus-label{font-size:23px}
+  .game-bonus .game-answer{padding-top:14px}
+  .game-foot{padding:14px 16px}
 }
 
 @media (prefers-reduced-motion:reduce){
