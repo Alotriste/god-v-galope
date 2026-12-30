@@ -83,7 +83,13 @@ async function go(viewId, selector=null, offset=18){
   await go('p05','#offtime-p05',100); await shot('live-23-loboddina-offtime.png');
   await go('p06','#offtime-p06',100); await shot('live-24-frolova-offtime.png');
   await go('p09'); await shot('live-25-margarita-hero.png');
-  await go('p09','#projects-p09',100); await shot('live-26-margarita-empty.png');
+  console.log('margarita-hero', await evaluate(`JSON.stringify({vitals:[...document.querySelectorAll('#view-p09 .vital')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()),quote:document.querySelector('#view-p09 .quote-text')?.innerText,bad:/undefined|NaN/.test(document.querySelector('#view-p09').innerText)})`));
+  await go('p09','#projects-p09',100); await shot('live-26-margarita-help-projects.png');
+  console.log('margarita-help', await evaluate(`JSON.stringify({cards:document.querySelectorAll('#view-p09 .help-project').length,with:[...document.querySelectorAll('#view-p09 .help-project-with')].map(x=>x.innerText),titles:[...document.querySelectorAll('#view-p09 .help-project h3')].map(x=>x.innerText),officialProjects:document.querySelectorAll('#view-p09 .pf-card').length})`));
+  await go('p09','#achievements-p09',100); await shot('live-48-margarita-kpi.png');
+  console.log('margarita-kpi', await evaluate(`JSON.stringify({cards:document.querySelectorAll('#view-p09 .kcard').length,custom:document.querySelectorAll('#view-p09 .kcard--custom').length,tags:[...document.querySelectorAll('#view-p09 .kcard-tag')].map(x=>x.innerText),note:document.querySelector('#achievements-p09 .section-note')?.innerText})`));
+  await go('p09','#storyline-p09',100); await shot('live-49-margarita-timeline.png');
+  console.log('margarita-timeline', await evaluate(`JSON.stringify({events:document.querySelectorAll('#view-p09 #storyline-p09 .event-card').length,titles:[...document.querySelectorAll('#view-p09 #storyline-p09 .event-title')].map(x=>x.innerText),note:document.querySelector('#view-p09 #storyline-p09 .section-note')?.innerText,bad:/undefined|NaN/.test(document.querySelector('#view-p09').innerText)})`));
   await go('p02'); await shot('live-27-danil-hero.png');
   await go('p02','#achievements-p02',100); await shot('live-29-danil-achievements.png');
   console.log('danil-achievements', await evaluate(`JSON.stringify({cards:document.querySelectorAll('#view-p02 .kcard').length,custom:document.querySelectorAll('#view-p02 .kcard--custom').length,hasMentorship:[...document.querySelectorAll('#view-p02 .kcard-tag')].some(x=>x.textContent.trim()==='Наставничество'),customText:document.querySelector('#view-p02 .kcard--custom .kcard-text')?.textContent})`));

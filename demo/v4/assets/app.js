@@ -38,7 +38,8 @@ const TYPE_STYLE = {
   'Баг':{bg:'#ff7498', fg:'#111513'},
   'Ошибка':{bg:'#ff7498', fg:'#111513'},
   'Задача':{bg:'#d6ff3f', fg:'#111513'},
-  'Процесс':{bg:'#59e6a8', fg:'#111513'}
+  'Процесс':{bg:'#59e6a8', fg:'#111513'},
+  'Помощь':{bg:'#ffd84a', fg:'#111513'}
 };
 const BARRIER_ACCENTS = ['#d6ff3f','#63e2ff','#ff9b52','#ff9ed2'];
 const AWARD_COLORS = ['#d6ff3f','#63e2ff','#ff9ed2','#ffb86b','#a996ff','#ffd84a'];
@@ -200,6 +201,20 @@ function profileProjectCards(p, filter = 'all'){
 }
 function renderProfileProjects(p){
   const total = (p.projects || []).length;
+  const help = p.helpProjects || [];
+  if (!total && help.length) return `<section class="section profile-projects profile-projects--help" id="projects-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">командный вклад</span>в помощь коллегам</span><h2 class="display-title">Мой <em>вклад</em></h2></div>
+      <p class="section-note">${p.projectsNote || 'Официальных проектов в портфеле пока нет — здесь помощь коллегам и вклад в общие задачи.'}</p>
+    </div>
+    <div class="help-projects">
+      ${help.map((h,i) => `<article class="help-project reveal" style="--delay:${i * 45}ms">
+        <div class="help-project-top"><span class="help-project-with">${h.with}</span><span class="help-project-mark">${symbol('ic-heart')}</span></div>
+        <h3>${h.title}</h3>
+        <p>${h.text}</p>
+      </article>`).join('')}
+    </div>
+  </section>`;
   if (!total) return `<section class="section profile-projects" id="projects-${p.id}">
     <div class="section-head section-head--compact">
       <div><span class="eyebrow"><span class="idx">портфель</span>мои проекты</span><h2 class="display-title">Мой <em>портфель</em></h2></div>
@@ -417,7 +432,7 @@ function renderPulse(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">01</span>дашборд</span><h2 class="display-title">Пульс <em>года</em></h2></div>
-        <p class="section-note">Живая приборная панель сезона: проекты и задачи из рабочих файлов, личные достижения из матрицы вклада и данные, которые уже собраны.</p>
+        <p class="section-note">Живая приборная панель сезона: проекты и задачи из рабочих файлов, личные достижения из матрицы, авторские карточки и данные, которые уже собраны.</p>
       </div>
       <div class="bento">
         <article class="card kpi-main reveal">
@@ -614,7 +629,7 @@ function renderCoverage(){
   </details>` : '';
   const cards = [
     {num:'01', title:'Авторские задачи', text:`${TOTAL_TASKS} задач, ${TOTAL_CLOSED} закрыто. Выгрузки загружены по ${TASKS_FILLED} из ${people.length} менеджеров.${noTasks.length ? ` Задачи из Redmine не выгружались: ${noTasks.join(', ')} (файл пустой).` : ''}`, foot:`${TASKS_FILLED} / ${people.length} · выгрузки задач`, filled:TASKS_FILLED, color:'#d6ff3f'},
-    {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} авторская карточка о сборке отчёта` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
+    {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} ${plural(CUSTOM_KPI_COUNT,['авторская карточка','авторские карточки','авторских карточек'])} о личном и командном вкладе` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
     {num:'03', title:'Личные события', text:noPersonal.length ? `Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}` : `Личные события прислали все ${people.length} участников.${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
     {num:'04', title:'Списанные часы за весь год', text:`В выгрузке всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' У остальных — 0&nbsp;ч.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
   ];
@@ -758,8 +773,11 @@ function renderKpiAchievements(p){
   const matrixCount = items.filter(it => !it.custom).length;
   const customCount = items.length - matrixCount;
   const sectionEyebrow = customCount ? 'личные достижения' : 'матрица личного вклада';
+  const customTail = p.id === 'p02'
+    ? `${customCount === 1 ? 'авторская карточка' : 'авторские карточки'} о сборке отчёта`
+    : `${customCount} ${plural(customCount,['карточка','карточки','карточек'])} о командной помощи и вкладе в общие задачи`;
   const sectionNote = customCount
-    ? `${matrixCount} ${plural(matrixCount,['факт','факта','фактов'])} вклада из матрицы эффективности + ${customCount === 1 ? 'авторская карточка' : 'авторские карточки'} о сборке отчёта. Тексты из матрицы и отдельная карточка автора.`
+    ? `${matrixCount ? `${matrixCount} ${plural(matrixCount,['факт','факта','фактов'])} вклада из матрицы эффективности + ` : ''}${customTail}. ${matrixCount ? 'Тексты из матрицы и отдельная карточка автора.' : 'Собраны по рассказам команды; это не строки официальной матрицы и не выдуманные цифры.'}`
     : `${items.length} ${plural(items.length,['факт','факта','фактов'])} вклада из матрицы эффективности. Формулировки — из исходных данных участника.`;
   return `<section class="section" id="achievements-${p.id}">
     <div class="section-head section-head--compact">
@@ -779,7 +797,7 @@ function renderProfile(p, options = {}){
   const kpiItems = p.kpi || [];
   const kpiCount = kpiItems.length;
   const hasCustomKpi = kpiItems.some(it => it.custom);
-  const rhythmNote = [
+  const rhythmNote = p.rhythmNote || [
     p.taskStats ? `${p.taskStats.total} ${plural(p.taskStats.total,['задача','задачи','задач'])} в выгрузке, ${p.taskStats.closed} ${plural(p.taskStats.closed,['закрыта','закрыты','закрыто'])}` : 'задачи из Redmine не выгружались',
     projectCount ? `${projectCount} ${plural(projectCount,['проект','проекта','проектов'])} в годовом отчёте` : 'проектов в годовом отчёте пока нет',
     `${kpiCount} ${plural(kpiCount,['достижение','достижения','достижений'])}`
@@ -787,7 +805,9 @@ function renderProfile(p, options = {}){
   const taskEventCount = p.events.filter(e => !e.custom).length;
   const editorialEventCount = p.events.length - taskEventCount;
   let timelineNote;
-  if (p.events.length) {
+  if (p.timelineNote) {
+    timelineNote = p.timelineNote;
+  } else if (p.events.length) {
     const parts = [];
     if (taskEventCount) parts.push(`${taskEventCount} ${plural(taskEventCount,['закрытая задача','закрытые задачи','закрытых задач'])} из авторской выгрузки`);
     if (editorialEventCount) parts.push(editorialEventCount === 1 ? 'рабочий эпизод из личного отчёта за 1-е полугодие 2026' : `${editorialEventCount} рабочих эпизода из личного отчёта`);

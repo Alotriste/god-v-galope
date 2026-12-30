@@ -1382,6 +1382,22 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .game-foot{padding:14px 16px}
 }
 
+/* ---------- командный вклад Маргариты ---------- */
+.profile-projects--help .section-note{max-width:640px}
+.help-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.help-project{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:245px;padding:24px 25px;border-radius:27px;background:var(--tint);border:1.5px solid var(--ink)}
+.help-project::after{content:"";position:absolute;right:-65px;bottom:-95px;width:220px;height:220px;border-radius:50%;background:var(--accent);opacity:.55;pointer-events:none}
+.help-project-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.help-project-with{font-size:10px;line-height:1.2;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(17,21,19,.58)}
+.help-project-mark{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--accent)}
+.help-project-mark svg{width:17px;height:17px;display:block;fill:currentColor}
+.help-project h3{position:relative;z-index:1;margin-top:28px;font-size:clamp(24px,2vw,34px);line-height:1.02;font-weight:800;letter-spacing:-.045em}
+.help-project p{position:relative;z-index:1;margin-top:11px;font-size:14px;line-height:1.55;font-weight:500;color:rgba(17,21,19,.7)}
+@media (max-width:900px){
+  .help-projects{grid-template-columns:1fr}
+  .help-project{min-height:0}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -1483,6 +1499,18 @@ const DATA = {
       "isLeader": false,
       "stats": [
         {
+          "value": "4",
+          "suffix": "",
+          "label": "достижения",
+          "note": "командный вклад в копилку"
+        },
+        {
+          "value": "3",
+          "suffix": "",
+          "label": "направления помощи",
+          "note": "схемы · Edna · отчётность"
+        },
+        {
           "value": "2",
           "suffix": "",
           "label": "задачи в выгрузке",
@@ -1493,23 +1521,11 @@ const DATA = {
           "suffix": "",
           "label": "личные поездки",
           "note": "Питер и Дивноморск"
-        },
-        {
-          "value": "—",
-          "suffix": "",
-          "label": "достижения",
-          "note": "матрица пока не заполнена"
-        },
-        {
-          "value": "—",
-          "suffix": "",
-          "label": "проекты в годовом отчёте",
-          "note": "пока не включена"
         }
       ],
       "highlight": {
         "label": "Главное в работе",
-        "text": "Первые шаги в Проектном офисе: две задачи и знакомство с проектами. А ещё — Питер и Дивноморск."
+        "text": "Помогает коллегам на стыке проектов: схемы взаимодействия, Edna и отчётные материалы. Вклад в общий результат, который виден в делах команды."
       },
       "taskStats": {
         "total": 2,
@@ -1545,8 +1561,80 @@ const DATA = {
         ]
       },
       "projects": [],
-      "kpi": [],
-      "events": [],
+      "kpi": [
+        {
+          "num": "★",
+          "label": "Схемы взаимодействия",
+          "icon": "ic-route",
+          "custom": true,
+          "text": "Помогала Ирине Лободиной собирать схемы взаимодействия: разбирала материалы, уточняла детали и помогала складывать шаги в понятную логику. Подключалась к общей задаче, когда требовалось дополнительное плечо и свежий взгляд."
+        },
+        {
+          "num": "★",
+          "label": "Edna и Push-уведомления",
+          "icon": "ic-bolt",
+          "custom": true,
+          "text": "Вместе с Александром Ананяном работала над проектом Edna: помогала разбирать варианты, искать альтернативные решения и проверять их применимость. Помощь в проработке логики для Push-уведомлений и адаптации Edna."
+        },
+        {
+          "num": "★",
+          "label": "Отчётные материалы",
+          "icon": "ic-shield-halved",
+          "custom": true,
+          "text": "Помогала Ирине Лободиной с отчётными материалами: собирала и приводила в порядок данные, уточняла формулировки и следила за полнотой. Часть общей работы, без которой не собрать итоговый документ."
+        },
+        {
+          "num": "★",
+          "label": "Командная поддержка",
+          "icon": "ic-people-group",
+          "custom": true,
+          "text": "Отзывалась на задачи коллег, когда нужен был дополнительный ресурс или свежий взгляд: помогала разобраться в материале, проверить логику и довести общую работу до результата. Вклад, который не всегда попадает в официальные таблицы, но хорошо заметен команде."
+        }
+      ],
+      "events": [
+        {
+          "date": "2026",
+          "type": "Помощь",
+          "tracker": "Командный вклад",
+          "project": "Схемы взаимодействия",
+          "title": "Схемы взаимодействия для Ирины Лободиной",
+          "desc": "Помогала Ирине Лободиной собирать схемы взаимодействия: разбирала материалы, уточняла детали и помогала выстроить понятную логику.",
+          "result": "Помощь в подготовке схем",
+          "resultLabel": "Вклад",
+          "people": [
+            "p09"
+          ],
+          "custom": true
+        },
+        {
+          "date": "2026",
+          "type": "Помощь",
+          "tracker": "Командный вклад",
+          "project": "Edna · Push-уведомления",
+          "title": "Помощь Александру Ананяну в проекте Edna",
+          "desc": "Вместе с Александром Ананяном разбирала варианты для Edna, искала альтернативные решения и помогала проверять их логику.",
+          "result": "Помощь в проработке решения",
+          "resultLabel": "Вклад",
+          "people": [
+            "p09"
+          ],
+          "custom": true
+        },
+        {
+          "date": "2026",
+          "type": "Помощь",
+          "tracker": "Командный вклад",
+          "project": "Отчётные материалы",
+          "title": "Помощь Ирине Лободиной с отчётами",
+          "desc": "Помогала собирать и сверять материалы для отчётности: уточняла формулировки и следила за полнотой данных.",
+          "result": "Помощь в подготовке отчётности",
+          "resultLabel": "Вклад",
+          "people": [
+            "p09"
+          ],
+          "custom": true
+        }
+      ],
       "offtime": [
         {
           "kind": "Отпуск",
@@ -1588,7 +1676,27 @@ const DATA = {
       "lifeEvents": [],
       "personal": "Питер и Дивноморск.",
       "timelog": null,
-      "h1Report": ""
+      "h1Report": "",
+      "timelineNote": "3 рабочих эпизода командной помощи — из рассказов коллег. Закрытых задач в авторской выгрузке пока нет, но вклад в общую работу уже есть. Листай вбок, чтобы пройти по событиям года.",
+      "rhythmNote": "2 задачи в выгрузке · 4 достижения в личном зачёте · 3 эпизода командной помощи",
+      "projectsNote": "В официальном проектном портфеле УРИТ Маргарита пока не указана ответственной. Её вклад проходит через помощь коллегам: схемы взаимодействия, Edna и отчётные материалы.",
+      "helpProjects": [
+        {
+          "with": "с Ириной Лободиной",
+          "title": "Схемы взаимодействия",
+          "text": "Разбирала материалы, уточняла детали и помогала собирать шаги в понятную логику."
+        },
+        {
+          "with": "с Александром Ананяном",
+          "title": "Edna и Push-уведомления",
+          "text": "Помогала искать альтернативные решения, разбирать варианты и проверять их применимость."
+        },
+        {
+          "with": "с Ириной Лободиной",
+          "title": "Отчётные материалы",
+          "text": "Помогала собирать, сверять и приводить к единому виду данные для отчётности."
+        }
+      ]
     }
   ],
   "projects": [],
@@ -1695,7 +1803,8 @@ const TYPE_STYLE = {
   'Баг':{bg:'#ff7498', fg:'#111513'},
   'Ошибка':{bg:'#ff7498', fg:'#111513'},
   'Задача':{bg:'#d6ff3f', fg:'#111513'},
-  'Процесс':{bg:'#59e6a8', fg:'#111513'}
+  'Процесс':{bg:'#59e6a8', fg:'#111513'},
+  'Помощь':{bg:'#ffd84a', fg:'#111513'}
 };
 const BARRIER_ACCENTS = ['#d6ff3f','#63e2ff','#ff9b52','#ff9ed2'];
 const AWARD_COLORS = ['#d6ff3f','#63e2ff','#ff9ed2','#ffb86b','#a996ff','#ffd84a'];
@@ -1857,6 +1966,20 @@ function profileProjectCards(p, filter = 'all'){
 }
 function renderProfileProjects(p){
   const total = (p.projects || []).length;
+  const help = p.helpProjects || [];
+  if (!total && help.length) return `<section class="section profile-projects profile-projects--help" id="projects-${p.id}">
+    <div class="section-head section-head--compact">
+      <div><span class="eyebrow"><span class="idx">командный вклад</span>в помощь коллегам</span><h2 class="display-title">Мой <em>вклад</em></h2></div>
+      <p class="section-note">${p.projectsNote || 'Официальных проектов в портфеле пока нет — здесь помощь коллегам и вклад в общие задачи.'}</p>
+    </div>
+    <div class="help-projects">
+      ${help.map((h,i) => `<article class="help-project reveal" style="--delay:${i * 45}ms">
+        <div class="help-project-top"><span class="help-project-with">${h.with}</span><span class="help-project-mark">${symbol('ic-heart')}</span></div>
+        <h3>${h.title}</h3>
+        <p>${h.text}</p>
+      </article>`).join('')}
+    </div>
+  </section>`;
   if (!total) return `<section class="section profile-projects" id="projects-${p.id}">
     <div class="section-head section-head--compact">
       <div><span class="eyebrow"><span class="idx">портфель</span>мои проекты</span><h2 class="display-title">Мой <em>портфель</em></h2></div>
@@ -2074,7 +2197,7 @@ function renderPulse(){
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">01</span>дашборд</span><h2 class="display-title">Пульс <em>года</em></h2></div>
-        <p class="section-note">Живая приборная панель сезона: проекты и задачи из рабочих файлов, личные достижения из матрицы вклада и данные, которые уже собраны.</p>
+        <p class="section-note">Живая приборная панель сезона: проекты и задачи из рабочих файлов, личные достижения из матрицы, авторские карточки и данные, которые уже собраны.</p>
       </div>
       <div class="bento">
         <article class="card kpi-main reveal">
@@ -2271,7 +2394,7 @@ function renderCoverage(){
   </details>` : '';
   const cards = [
     {num:'01', title:'Авторские задачи', text:`${TOTAL_TASKS} задач, ${TOTAL_CLOSED} закрыто. Выгрузки загружены по ${TASKS_FILLED} из ${people.length} менеджеров.${noTasks.length ? ` Задачи из Redmine не выгружались: ${noTasks.join(', ')} (файл пустой).` : ''}`, foot:`${TASKS_FILLED} / ${people.length} · выгрузки задач`, filled:TASKS_FILLED, color:'#d6ff3f'},
-    {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} авторская карточка о сборке отчёта` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
+    {num:'02', title:'Личные достижения', text:`${MATRIX_KPI} ${plural(MATRIX_KPI,['факт','факта','фактов'])} вклада из матрицы эффективности${CUSTOM_KPI_COUNT ? ` + ${CUSTOM_KPI_COUNT} ${plural(CUSTOM_KPI_COUNT,['авторская карточка','авторские карточки','авторских карточек'])} о личном и командном вкладе` : ''}. Заполнили ${KPI_FILLED} из ${people.length}.${noKpi.length ? ` Пока нет: ${noKpi.join(', ')}.` : ''}`, foot:`${KPI_FILLED} / ${people.length} · матрица заполнена`, filled:KPI_FILLED, color:'#63e2ff'},
     {num:'03', title:'Личные события', text:noPersonal.length ? `Поездки, хобби и события прислали: ${yesPersonal.join(', ')}.${noPersonal.length ? ` Ждём ещё: ${noPersonal.join(', ')}.` : ''}${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}` : `Личные события прислали все ${people.length} участников.${TOTAL_PHOTOS ? ` В историях уже ${TOTAL_PHOTOS} фото.` : ''}`, foot:`${PERSONAL_FILLED} / ${people.length} · истории есть`, filled:PERSONAL_FILLED, color:'#ff9b52'},
     {num:'04', title:'Списанные часы за весь год', text:`В выгрузке всего ${logRows.length} ${plural(logRows.length,['запись','записи','записей'])} на ${fmtHours(TOTAL_TIMELOG_HOURS)} ч: у Иры Лободиной — 40 ч, у Ярослава — 1 ч.${noTimelog.length ? ' У остальных — 0&nbsp;ч.' : ''}`, foot:`${TIMELOG_FILLED} / ${people.length} · выгрузка неполная`, filled:TIMELOG_FILLED, color:'#ff9ed2', extra:timelogExtra}
   ];
@@ -2415,8 +2538,11 @@ function renderKpiAchievements(p){
   const matrixCount = items.filter(it => !it.custom).length;
   const customCount = items.length - matrixCount;
   const sectionEyebrow = customCount ? 'личные достижения' : 'матрица личного вклада';
+  const customTail = p.id === 'p02'
+    ? `${customCount === 1 ? 'авторская карточка' : 'авторские карточки'} о сборке отчёта`
+    : `${customCount} ${plural(customCount,['карточка','карточки','карточек'])} о командной помощи и вкладе в общие задачи`;
   const sectionNote = customCount
-    ? `${matrixCount} ${plural(matrixCount,['факт','факта','фактов'])} вклада из матрицы эффективности + ${customCount === 1 ? 'авторская карточка' : 'авторские карточки'} о сборке отчёта. Тексты из матрицы и отдельная карточка автора.`
+    ? `${matrixCount ? `${matrixCount} ${plural(matrixCount,['факт','факта','фактов'])} вклада из матрицы эффективности + ` : ''}${customTail}. ${matrixCount ? 'Тексты из матрицы и отдельная карточка автора.' : 'Собраны по рассказам команды; это не строки официальной матрицы и не выдуманные цифры.'}`
     : `${items.length} ${plural(items.length,['факт','факта','фактов'])} вклада из матрицы эффективности. Формулировки — из исходных данных участника.`;
   return `<section class="section" id="achievements-${p.id}">
     <div class="section-head section-head--compact">
@@ -2436,7 +2562,7 @@ function renderProfile(p, options = {}){
   const kpiItems = p.kpi || [];
   const kpiCount = kpiItems.length;
   const hasCustomKpi = kpiItems.some(it => it.custom);
-  const rhythmNote = [
+  const rhythmNote = p.rhythmNote || [
     p.taskStats ? `${p.taskStats.total} ${plural(p.taskStats.total,['задача','задачи','задач'])} в выгрузке, ${p.taskStats.closed} ${plural(p.taskStats.closed,['закрыта','закрыты','закрыто'])}` : 'задачи из Redmine не выгружались',
     projectCount ? `${projectCount} ${plural(projectCount,['проект','проекта','проектов'])} в годовом отчёте` : 'проектов в годовом отчёте пока нет',
     `${kpiCount} ${plural(kpiCount,['достижение','достижения','достижений'])}`
@@ -2444,7 +2570,9 @@ function renderProfile(p, options = {}){
   const taskEventCount = p.events.filter(e => !e.custom).length;
   const editorialEventCount = p.events.length - taskEventCount;
   let timelineNote;
-  if (p.events.length) {
+  if (p.timelineNote) {
+    timelineNote = p.timelineNote;
+  } else if (p.events.length) {
     const parts = [];
     if (taskEventCount) parts.push(`${taskEventCount} ${plural(taskEventCount,['закрытая задача','закрытые задачи','закрытых задач'])} из авторской выгрузки`);
     if (editorialEventCount) parts.push(editorialEventCount === 1 ? 'рабочий эпизод из личного отчёта за 1-е полугодие 2026' : `${editorialEventCount} рабочих эпизода из личного отчёта`);
