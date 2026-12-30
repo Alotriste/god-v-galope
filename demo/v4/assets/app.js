@@ -126,7 +126,9 @@ function activityBars(personId = 'all'){
   return counts.map((n,i) => {
     const peak = n === max && n > 0;
     const h = n === 0 ? 0 : Math.max(8, Math.round(n / max * 100));
+    const premiumMonth = i === 7 || i === 11;
     return `<div class="ac-col${peak ? ' is-peak' : ''}${n === 0 ? ' is-zero' : ''}" title="${MONTHS_NOM[i]}: ${n}">
+      ${premiumMonth ? '<span class="ac-premium" aria-hidden="true">премия</span>' : ''}
       <span class="ac-value">${n || ''}</span>
       <span class="ac-track"><i class="ac-bar" style="--h:${h}%"></i></span>
       <span class="ac-month">${MONTHS_SHORT[i]}</span>

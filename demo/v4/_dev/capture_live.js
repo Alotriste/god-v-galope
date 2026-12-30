@@ -38,6 +38,7 @@ async function go(viewId, selector=null, offset=18){
   console.log('init',init);
   await shot('live-01-hero.png');
   await go('team','#pulse'); await shot('live-02-pulse.png');
+  console.log('premium-team', await evaluate(`JSON.stringify([...document.querySelectorAll('#activityChart .ac-col')].filter(c=>c.querySelector('.ac-premium')).map(c=>c.querySelector('.ac-month').textContent+': '+c.querySelector('.ac-value').textContent))`));
   // chart select p03
   console.log('activity-test', await evaluate(`(() => { const s=document.getElementById('activityPerson'); s.value='p03'; s.dispatchEvent(new Event('change',{bubbles:true})); const r={nonzero:[...document.querySelectorAll('#activityChart .ac-col:not(.is-zero)')].map(x=>x.querySelector('.ac-month').textContent),insight:document.getElementById('activityInsight').textContent}; s.value='all'; s.dispatchEvent(new Event('change',{bubbles:true})); return JSON.stringify(r); })()`));
   console.log('activity-danil', await evaluate(`(() => { const s=document.getElementById('activityPerson'); s.value='p02'; s.dispatchEvent(new Event('change',{bubbles:true})); const r=document.getElementById('activityInsight').textContent; s.value='all'; s.dispatchEvent(new Event('change',{bubbles:true})); return r; })()`));
@@ -57,7 +58,7 @@ async function go(viewId, selector=null, offset=18){
     await go('team');
     const got=await evaluate(`(() => { const c=document.querySelectorAll('.crew-card')[${i-1}]; if(!c)return null; const id=c.dataset.goto; c.click(); return id; })()`);
     await sleep(400);
-    const rep=JSON.parse(await evaluate(`JSON.stringify((() => { const v=document.querySelector('.view.is-active'); const p=v.querySelector('.profile-view'); return {active:v.dataset.view,name:p?.querySelector('.profile-name')?.textContent,projects:p?.querySelectorAll('.pf-card').length||0,kpi:p?.querySelectorAll('.kcard').length||0,events:p?.querySelectorAll('#storyline-'+v.dataset.view+' .event-card').length||0,offtime:p?.querySelectorAll('.offtime-card').length||0,life:p?.querySelectorAll('.life-list li').length||0,empty:p?.querySelectorAll('.empty-panel').length||0}; })())`));
+    const rep=JSON.parse(await evaluate(`JSON.stringify((() => { const v=document.querySelector('.view.is-active'); const p=v.querySelector('.profile-view'); return {active:v.dataset.view,name:p?.querySelector('.profile-name')?.textContent,projects:p?.querySelectorAll('.pf-card').length||0,kpi:p?.querySelectorAll('.kcard').length||0,events:p?.querySelectorAll('#storyline-'+v.dataset.view+' .event-card').length||0,offtime:p?.querySelectorAll('.offtime-card').length||0,life:p?.querySelectorAll('.life-list li').length||0,empty:p?.querySelectorAll('.empty-panel').length||0,premium:p?.querySelectorAll('.ac-premium').length||0}; })())`));
     console.log('profile',i,got,JSON.stringify(rep));
   }
   // detailed p03
