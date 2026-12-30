@@ -34,7 +34,7 @@ async function go(viewId, selector=null, offset=18){
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable');
   await viewport(1920,1080); await send('Page.navigate',{url:pathToFileURL(TARGET).href}); await sleep(2500); await evaluate('document.fonts.ready.then(()=>true)'); await sleep(250);
   console.log('opened',TARGET,'|',await evaluate('document.title'));
-  const init=await evaluate(`JSON.stringify({active:document.querySelector('.view.is-active')?.dataset.view,views:document.querySelectorAll('.view').length,crew:document.querySelectorAll('.crew-card').length,projects:document.querySelectorAll('.rpr-card').length,teamEvents:document.querySelectorAll('#timeline .event-card').length,memes:document.querySelectorAll('.game-slot').length,dataCards:document.querySelectorAll('.dmap-card').length,overflow:document.documentElement.scrollWidth-innerWidth,images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,textBad:/undefined|NaN/.test(document.getElementById('app').innerText)})`);
+  const init=await evaluate(`JSON.stringify({active:document.querySelector('.view.is-active')?.dataset.view,views:document.querySelectorAll('.view').length,crew:document.querySelectorAll('.crew-card').length,projects:document.querySelectorAll('.rpr-card').length,teamTimeline:!!document.querySelector('#timeline'),memes:document.querySelectorAll('.game-slot').length,dataCards:document.querySelectorAll('.dmap-card').length,overflow:document.documentElement.scrollWidth-innerWidth,images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,textBad:/undefined|NaN/.test(document.getElementById('app').innerText)})`);
   console.log('init',init);
   await shot('live-01-hero.png');
   await go('team','#pulse'); await shot('live-02-pulse.png');
@@ -47,7 +47,6 @@ async function go(viewId, selector=null, offset=18){
   await go('team','#projects'); await shot('live-04-projects.png');
   console.log('projects-info', await evaluate(`JSON.stringify({filters:[...document.querySelectorAll('#projectFilters .filter-btn')].map(x=>x.textContent.trim()),cards:[...document.querySelectorAll('#projectGrid .rpr-card')].slice(0,3).map(x=>({title:x.querySelector('.rpr-title').textContent,code:x.querySelector('.rpr-code').textContent,status:x.querySelector('.rpr-state').textContent.trim()}))})`));
   console.log('header-owner-chip',await evaluate(`(() => { const b=document.querySelector('#view-team .rpr-owner'); const t=b?.textContent.trim(); return t; })()`));
-  await go('team','#timeline'); await shot('live-05-timeline.png');
   await go('personal'); await shot('live-07-personal.png');
   await go('personal','#stories'); await shot('live-08-stories.png');
   await go('final'); await shot('live-09-final-hero.png');
