@@ -1302,13 +1302,48 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
 .game-question{font-size:clamp(30px,2.7vw,52px);line-height:1;font-weight:800;letter-spacing:-.05em;margin:16px 0 13px;color:#fff}
 .game-rule{font-size:15px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.72);max-width:790px}
 .game-rule b{color:var(--lime);font-weight:800}
-.game-hud{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.game-rule--timer{margin-top:8px}
+.game-goal-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+.game-goal-item{flex:1 1 200px;max-width:310px;display:flex;flex-direction:column;gap:5px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:17px;background:rgba(255,255,255,.055)}
+.game-goal-item span{font-size:9px;line-height:1.2;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.5)}
+.game-goal-item strong{font-size:18px;line-height:1.05;letter-spacing:-.025em;font-weight:800;color:var(--lime)}
+.game-progress{max-width:620px;margin-top:14px;padding-bottom:17px}
+.game-progress-track{position:relative;height:11px;border-radius:999px;background:rgba(255,255,255,.13)}
+.game-progress-track i{display:block;height:100%;width:0%;border-radius:inherit;background:var(--lime);transition:width .45s var(--ease)}
+.game-progress-mark{position:absolute;left:60%;top:100%;transform:translateX(-50%);padding-top:7px;font-size:8px;line-height:1;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.55)}
+.game-progress-mark::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:17px;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.game-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:center;align-items:stretch;gap:10px}
 .game-hud-cell{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.08)}
 .game-hud-cell:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .game-hud-cell b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.05em}
 .game-hud-cell span{font-size:10.5px;line-height:1.2;letter-spacing:.07em;text-transform:uppercase;font-weight:800;opacity:.7;text-align:right}
-.game-reset{align-self:flex-start;border:1.5px solid rgba(255,255,255,.32);background:transparent;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.game-hud-cell--timer{grid-column:1/-1;align-items:baseline}
+.game-hud-cell--timer b{font-size:52px;letter-spacing:-.04em}
+.game-hud-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.game-hud-actions [hidden]{display:none!important}
+.game-btn{border:1.5px solid transparent;border-radius:999px;padding:11px 17px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.game-btn:hover{transform:translateY(-2px)}
+.game-btn--start{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.game-btn--start:hover{background:#fff;border-color:#fff}
+.game-btn--finish{background:#ff7164;color:var(--ink);border-color:#ff7164}
+.game-btn--finish:hover{background:#fff;border-color:#fff}
+.game-reset{border:1.5px solid rgba(255,255,255,.32);background:transparent;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .game-reset:hover{background:#fff;color:var(--ink);border-color:#fff}
+.game-result{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 0 16px;padding:25px 30px;border:1.5px solid var(--ink);border-radius:30px;background:var(--lime);color:var(--ink);box-shadow:0 24px 38px -31px rgba(17,21,19,.45)}
+.game-result[hidden],.game-result-extra[hidden]{display:none!important}
+.game-result.is-lose{background:#ffe0db}
+.game-result-copy{min-width:0}
+.game-result-kicker{display:inline-flex;align-items:center;padding:7px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:9px;line-height:1;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.game-result-title{font-size:clamp(30px,2.8vw,50px);line-height:1;font-weight:800;letter-spacing:-.055em;margin:13px 0 8px}
+.game-result-text{font-size:16px;line-height:1.45;font-weight:600;max-width:760px}
+.game-result-extra{font-size:12px;line-height:1.45;font-weight:600;opacity:.6;margin-top:8px}
+.game-result-score{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-left:22px;border-left:1.5px solid rgba(17,21,19,.2)}
+.game-result-score b{font-size:56px;line-height:.82;font-weight:800;letter-spacing:-.07em}
+.game-result-score span{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.65}
+.game-result-score em{font-style:normal;font-size:20px;font-weight:800;letter-spacing:-.04em;margin-top:3px}
+#humor[data-game-state="idle"] .game-slot-summary,#humor[data-game-state="idle"] .game-bonus-summary,#humor[data-game-state="finished"] .game-slot-summary,#humor[data-game-state="finished"] .game-bonus-summary{cursor:not-allowed}
+#humor[data-game-state="idle"] .game-slot-plus,#humor[data-game-state="finished"] .game-slot-plus{opacity:.45}
+#humor[data-game-state="finished"] .game-slot:not([open]){opacity:.62}
 .game-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
 .game-slot{background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:25px;overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s}
 .game-slot:hover{transform:translateY(-3px);border-color:var(--slot);box-shadow:0 24px 38px -30px rgba(17,21,19,.65)}
@@ -1380,6 +1415,11 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .game-bonus-label{font-size:23px}
   .game-bonus .game-answer{padding-top:14px}
   .game-foot{padding:14px 16px}
+  .game-hud-cell--timer b{font-size:46px}
+  .game-result{flex-direction:column;align-items:flex-start;gap:18px;padding:22px 18px;border-radius:26px}
+  .game-result-title{font-size:33px}
+  .game-result-score{flex-direction:row;flex-wrap:wrap;align-items:baseline;width:100%;padding:16px 0 0;border-left:0;border-top:1.5px solid rgba(17,21,19,.2);gap:8px}
+  .game-result-score b{font-size:46px}
 }
 
 /* ---------- командный вклад Маргариты ---------- */

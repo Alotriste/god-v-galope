@@ -96,6 +96,12 @@ const TOTAL_CLOSED = people.reduce((sum,p) => sum + (p.taskStats ? p.taskStats.c
 const TOTAL_PHOTOS = people.reduce((sum,p) => sum + photoCount(p), 0);
 const TOTAL_TIMELOG_HOURS = people.reduce((sum,p) => sum + (p.timelog ? p.timelog.hours : 0), 0);
 const TOTAL_ACH = TOTAL_KPI;
+const MEME_GAME_META = DATA.memesGame || {};
+const MEME_MAX_POINTS = (DATA.memes || []).reduce((sum,m) => sum + Number(m.points || 0), 0);
+const MEME_TIME_LIMIT = Number(MEME_GAME_META.timeLimit) || 1800;
+const MEME_WIN_PERCENT = Number(MEME_GAME_META.winPercent) || 60;
+const MEME_WIN_THRESHOLD = MEME_MAX_POINTS * MEME_WIN_PERCENT / 100;
+const MEME_GAME_STATE = {status:'idle',remaining:MEME_TIME_LIMIT,endsAt:0,timerId:null};
 
 /* ---------- данные графиков ---------- */
 function activityCounts(personId = 'all'){
@@ -687,7 +693,7 @@ function renderHumor(){
       </div>
     </div>
   </details>` : '';
-  return `<section class="section humor-section" id="humor">
+  return `<section class="section humor-section" id="humor" data-game-state="idle">
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">04</span>юмор · игра</span><h2 class="display-title">Мемы <em>года</em></h2></div>
@@ -698,12 +704,32 @@ function renderHumor(){
           <span class="game-badge">${game.title || '100 к 1 · игра наоборот'}</span>
           <h3 class="game-question">Вопрос: «${game.question || 'Назовите мем 2026 года'}»</h3>
           <p class="game-rule">Ведущий читает вопрос — игроки называют мемы. Если ответ есть на табло, ведущий нажимает на его позицию и раскрывает ответ. Чем реже мем, тем дороже: <b>10 баллов</b> за самый популярный и <b>1000</b> за самый редкий. Позиции расставлены по числу упоминаний — от первого места к двадцатому.</p>
+          <p class="game-rule game-rule--timer">Нажми <b>«Старт»</b> — таймер пойдёт на <b>${MEME_TIME_LIMIT / 60} минут</b>. Игра завершается кнопкой <b>«Завершить игру»</b> или когда время выйдет. Победа — набрать <b>больше ${MEME_WIN_PERCENT}%</b> от максимума.</p>
+          <div class="game-goal-row">
+            <div class="game-goal-item"><span>Всего можно набрать</span><strong>${MEME_MAX_POINTS} баллов</strong></div>
+            <div class="game-goal-item"><span>Порог победы · ${MEME_WIN_PERCENT}% от максимума</span><strong>больше ${Math.floor(MEME_WIN_THRESHOLD)} баллов</strong></div>
+          </div>
+          <div class="game-progress" aria-hidden="true"><div class="game-progress-track"><i data-meme-progress></i><span class="game-progress-mark" style="left:${MEME_WIN_PERCENT}%">${MEME_WIN_PERCENT}%</span></div></div>
         </div>
-        <div class="game-hud" aria-live="polite">
+        <div class="game-hud">
+          <div class="game-hud-cell game-hud-cell--timer"><b data-meme-timer>${Math.floor(MEME_TIME_LIMIT / 60)}:${String(MEME_TIME_LIMIT % 60).padStart(2,'0')}</b><span>на таймере</span></div>
           <div class="game-hud-cell"><b data-meme-found>0</b><span>из ${items.length} открыто</span></div>
           <div class="game-hud-cell"><b data-meme-bank>0</b><span>баллов в банке</span></div>
-          <button type="button" class="game-reset" data-meme-reset>Сбросить игру</button>
+          <div class="game-hud-actions">
+            <button type="button" class="game-btn game-btn--start" data-meme-start>Старт</button>
+            <button type="button" class="game-btn game-btn--finish" data-meme-finish hidden>Завершить игру</button>
+            <button type="button" class="game-reset" data-meme-reset hidden>Сбросить игру</button>
+          </div>
         </div>
+      </div>
+      <div class="game-result" data-meme-result hidden role="status" aria-live="polite">
+        <div class="game-result-copy">
+          <span class="game-result-kicker" data-meme-result-kicker>Игра завершена</span>
+          <h3 class="game-result-title" data-meme-result-title></h3>
+          <p class="game-result-text" data-meme-result-text></p>
+          <p class="game-result-extra" data-meme-result-extra hidden></p>
+        </div>
+        <div class="game-result-score"><b data-meme-result-bank>0</b><span>из ${MEME_MAX_POINTS} баллов</span><em data-meme-result-percent>0%</em></div>
       </div>
       <div class="game-board" aria-label="Игровое табло: 20 мемов 2026 года">
         ${items.map((m,i) => {
@@ -1188,11 +1214,27 @@ activate(REPORT_MODE === 'manager' && SOLO_PERSON ? 'manager' : (VIEW_IDS.includ
 revealIn(app);
 
 document.addEventListener('click', e => {
+  const memeStart = e.target.closest('[data-meme-start]');
+  if (memeStart) {
+    e.preventDefault();
+    startMemeGame();
+    return;
+  }
+  const memeFinish = e.target.closest('[data-meme-finish]');
+  if (memeFinish) {
+    e.preventDefault();
+    finishMemeGame(false);
+    return;
+  }
   const memeReset = e.target.closest('[data-meme-reset]');
   if (memeReset) {
     e.preventDefault();
-    document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
-    updateMemeBank();
+    resetMemeGame();
+    return;
+  }
+  const memeSummary = e.target.closest('#humor details.game-slot > summary, #humor details.game-bonus > summary');
+  if (memeSummary && MEME_GAME_STATE.status !== 'running') {
+    e.preventDefault();
     return;
   }
   const photoTrigger = e.target.closest('[data-lightbox]');
@@ -1238,15 +1280,105 @@ document.addEventListener('click', e => {
   }
 });
 
-function updateMemeBank(){
+function memeBankData(){
   const slots = [...document.querySelectorAll('#humor details.game-slot')];
   const open = slots.filter(d => d.open);
   const bank = open.reduce((sum,d) => sum + Number(d.dataset.points || 0), 0);
+  const percent = MEME_MAX_POINTS ? bank / MEME_MAX_POINTS * 100 : 0;
+  return {slots,open,bank,percent};
+}
+function formatMemeClock(seconds){
+  const s = Math.max(0, Math.ceil(seconds));
+  return `${String(Math.floor(s / 60)).padStart(2,'0')}:${String(s % 60).padStart(2,'0')}`;
+}
+function updateMemeTimer(){
+  const el = document.querySelector('[data-meme-timer]');
+  if (el) el.textContent = formatMemeClock(MEME_GAME_STATE.remaining);
+}
+function updateMemeGameUI(){
+  const root = document.getElementById('humor');
+  if (!root) return;
+  root.dataset.gameState = MEME_GAME_STATE.status;
+  const start = root.querySelector('[data-meme-start]');
+  const finish = root.querySelector('[data-meme-finish]');
+  const reset = root.querySelector('[data-meme-reset]');
+  if (start) {
+    start.hidden = MEME_GAME_STATE.status === 'running';
+    start.textContent = MEME_GAME_STATE.status === 'finished' ? 'Играть ещё' : 'Старт';
+  }
+  if (finish) finish.hidden = MEME_GAME_STATE.status !== 'running';
+  if (reset) reset.hidden = MEME_GAME_STATE.status === 'idle';
+  updateMemeTimer();
+}
+function updateMemeBank(){
+  const {open,bank,percent} = memeBankData();
   const found = document.querySelector('[data-meme-found]');
   const bankEl = document.querySelector('[data-meme-bank]');
+  const progress = document.querySelector('[data-meme-progress]');
   if (found) found.textContent = open.length;
   if (bankEl) bankEl.textContent = bank;
+  if (progress) progress.style.width = `${Math.min(100,percent)}%`;
 }
+function resetMemeGame(){
+  if (MEME_GAME_STATE.timerId) { clearInterval(MEME_GAME_STATE.timerId); MEME_GAME_STATE.timerId = null; }
+  MEME_GAME_STATE.status = 'idle';
+  MEME_GAME_STATE.remaining = MEME_TIME_LIMIT;
+  MEME_GAME_STATE.endsAt = 0;
+  document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
+  const result = document.querySelector('[data-meme-result]');
+  if (result) { result.hidden = true; result.classList.remove('is-win','is-lose'); }
+  updateMemeBank();
+  updateMemeGameUI();
+}
+function tickMemeGame(){
+  if (MEME_GAME_STATE.status !== 'running') return;
+  MEME_GAME_STATE.remaining = Math.max(0, (MEME_GAME_STATE.endsAt - Date.now()) / 1000);
+  updateMemeTimer();
+  if (MEME_GAME_STATE.remaining <= 0) finishMemeGame(true);
+}
+function startMemeGame(){
+  if (!document.getElementById('humor')) return;
+  if (MEME_GAME_STATE.timerId) { clearInterval(MEME_GAME_STATE.timerId); MEME_GAME_STATE.timerId = null; }
+  document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
+  const result = document.querySelector('[data-meme-result]');
+  if (result) { result.hidden = true; result.classList.remove('is-win','is-lose'); }
+  MEME_GAME_STATE.status = 'running';
+  MEME_GAME_STATE.remaining = MEME_TIME_LIMIT;
+  MEME_GAME_STATE.endsAt = Date.now() + MEME_TIME_LIMIT * 1000;
+  updateMemeBank();
+  updateMemeGameUI();
+  MEME_GAME_STATE.timerId = setInterval(tickMemeGame,250);
+}
+function finishMemeGame(auto){
+  if (MEME_GAME_STATE.status !== 'running') return;
+  if (MEME_GAME_STATE.timerId) { clearInterval(MEME_GAME_STATE.timerId); MEME_GAME_STATE.timerId = null; }
+  MEME_GAME_STATE.remaining = auto ? 0 : Math.max(0, (MEME_GAME_STATE.endsAt - Date.now()) / 1000);
+  MEME_GAME_STATE.status = 'finished';
+  const {open,bank,percent} = memeBankData();
+  const win = bank > MEME_WIN_THRESHOLD;
+  const result = document.querySelector('[data-meme-result]');
+  if (result) {
+    result.hidden = false;
+    result.classList.toggle('is-win',win);
+    result.classList.toggle('is-lose',!win);
+    result.querySelector('[data-meme-result-kicker]').textContent = `${auto ? 'Время вышло' : 'Игра завершена'} · открыто ${open.length} из ${memeBankData().slots.length}`;
+    result.querySelector('[data-meme-result-title]').textContent = win ? MEME_GAME_META.winTitle : MEME_GAME_META.loseTitle;
+    result.querySelector('[data-meme-result-text]').textContent = win ? MEME_GAME_META.winText : MEME_GAME_META.loseText;
+    const extra = result.querySelector('[data-meme-result-extra]');
+    const extraText = win ? (MEME_GAME_META.winExtra || '') : '';
+    extra.textContent = extraText;
+    extra.hidden = !extraText;
+    result.querySelector('[data-meme-result-bank]').textContent = bank;
+    result.querySelector('[data-meme-result-percent]').textContent = `${percent.toFixed(1).replace('.0','')}%`;
+  }
+  updateMemeBank();
+  updateMemeGameUI();
+  if (result && !result.hidden) {
+    requestAnimationFrame(() => result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+  }
+}
+updateMemeBank();
+updateMemeGameUI();
 document.addEventListener('toggle', e => {
   if (e.target && e.target.matches && e.target.matches('#humor details.game-slot')) updateMemeBank();
 }, true);

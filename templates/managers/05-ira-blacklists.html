@@ -1303,13 +1303,48 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
 .game-question{font-size:clamp(30px,2.7vw,52px);line-height:1;font-weight:800;letter-spacing:-.05em;margin:16px 0 13px;color:#fff}
 .game-rule{font-size:15px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.72);max-width:790px}
 .game-rule b{color:var(--lime);font-weight:800}
-.game-hud{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.game-rule--timer{margin-top:8px}
+.game-goal-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+.game-goal-item{flex:1 1 200px;max-width:310px;display:flex;flex-direction:column;gap:5px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:17px;background:rgba(255,255,255,.055)}
+.game-goal-item span{font-size:9px;line-height:1.2;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.5)}
+.game-goal-item strong{font-size:18px;line-height:1.05;letter-spacing:-.025em;font-weight:800;color:var(--lime)}
+.game-progress{max-width:620px;margin-top:14px;padding-bottom:17px}
+.game-progress-track{position:relative;height:11px;border-radius:999px;background:rgba(255,255,255,.13)}
+.game-progress-track i{display:block;height:100%;width:0%;border-radius:inherit;background:var(--lime);transition:width .45s var(--ease)}
+.game-progress-mark{position:absolute;left:60%;top:100%;transform:translateX(-50%);padding-top:7px;font-size:8px;line-height:1;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.55)}
+.game-progress-mark::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:17px;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.game-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:center;align-items:stretch;gap:10px}
 .game-hud-cell{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.08)}
 .game-hud-cell:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .game-hud-cell b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.05em}
 .game-hud-cell span{font-size:10.5px;line-height:1.2;letter-spacing:.07em;text-transform:uppercase;font-weight:800;opacity:.7;text-align:right}
-.game-reset{align-self:flex-start;border:1.5px solid rgba(255,255,255,.32);background:transparent;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.game-hud-cell--timer{grid-column:1/-1;align-items:baseline}
+.game-hud-cell--timer b{font-size:52px;letter-spacing:-.04em}
+.game-hud-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.game-hud-actions [hidden]{display:none!important}
+.game-btn{border:1.5px solid transparent;border-radius:999px;padding:11px 17px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.game-btn:hover{transform:translateY(-2px)}
+.game-btn--start{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.game-btn--start:hover{background:#fff;border-color:#fff}
+.game-btn--finish{background:#ff7164;color:var(--ink);border-color:#ff7164}
+.game-btn--finish:hover{background:#fff;border-color:#fff}
+.game-reset{border:1.5px solid rgba(255,255,255,.32);background:transparent;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .game-reset:hover{background:#fff;color:var(--ink);border-color:#fff}
+.game-result{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 0 16px;padding:25px 30px;border:1.5px solid var(--ink);border-radius:30px;background:var(--lime);color:var(--ink);box-shadow:0 24px 38px -31px rgba(17,21,19,.45)}
+.game-result[hidden],.game-result-extra[hidden]{display:none!important}
+.game-result.is-lose{background:#ffe0db}
+.game-result-copy{min-width:0}
+.game-result-kicker{display:inline-flex;align-items:center;padding:7px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:9px;line-height:1;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.game-result-title{font-size:clamp(30px,2.8vw,50px);line-height:1;font-weight:800;letter-spacing:-.055em;margin:13px 0 8px}
+.game-result-text{font-size:16px;line-height:1.45;font-weight:600;max-width:760px}
+.game-result-extra{font-size:12px;line-height:1.45;font-weight:600;opacity:.6;margin-top:8px}
+.game-result-score{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-left:22px;border-left:1.5px solid rgba(17,21,19,.2)}
+.game-result-score b{font-size:56px;line-height:.82;font-weight:800;letter-spacing:-.07em}
+.game-result-score span{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.65}
+.game-result-score em{font-style:normal;font-size:20px;font-weight:800;letter-spacing:-.04em;margin-top:3px}
+#humor[data-game-state="idle"] .game-slot-summary,#humor[data-game-state="idle"] .game-bonus-summary,#humor[data-game-state="finished"] .game-slot-summary,#humor[data-game-state="finished"] .game-bonus-summary{cursor:not-allowed}
+#humor[data-game-state="idle"] .game-slot-plus,#humor[data-game-state="finished"] .game-slot-plus{opacity:.45}
+#humor[data-game-state="finished"] .game-slot:not([open]){opacity:.62}
 .game-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
 .game-slot{background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:25px;overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s}
 .game-slot:hover{transform:translateY(-3px);border-color:var(--slot);box-shadow:0 24px 38px -30px rgba(17,21,19,.65)}
@@ -1381,6 +1416,11 @@ dialog.photo-lightbox::backdrop{background:rgba(10,13,11,.86);backdrop-filter:bl
   .game-bonus-label{font-size:23px}
   .game-bonus .game-answer{padding-top:14px}
   .game-foot{padding:14px 16px}
+  .game-hud-cell--timer b{font-size:46px}
+  .game-result{flex-direction:column;align-items:flex-start;gap:18px;padding:22px 18px;border-radius:26px}
+  .game-result-title{font-size:33px}
+  .game-result-score{flex-direction:row;flex-wrap:wrap;align-items:baseline;width:100%;padding:16px 0 0;border-left:0;border-top:1.5px solid rgba(17,21,19,.2);gap:8px}
+  .game-result-score b{font-size:46px}
 }
 
 /* ---------- командный вклад Маргариты ---------- */
@@ -2207,6 +2247,12 @@ const TOTAL_CLOSED = people.reduce((sum,p) => sum + (p.taskStats ? p.taskStats.c
 const TOTAL_PHOTOS = people.reduce((sum,p) => sum + photoCount(p), 0);
 const TOTAL_TIMELOG_HOURS = people.reduce((sum,p) => sum + (p.timelog ? p.timelog.hours : 0), 0);
 const TOTAL_ACH = TOTAL_KPI;
+const MEME_GAME_META = DATA.memesGame || {};
+const MEME_MAX_POINTS = (DATA.memes || []).reduce((sum,m) => sum + Number(m.points || 0), 0);
+const MEME_TIME_LIMIT = Number(MEME_GAME_META.timeLimit) || 1800;
+const MEME_WIN_PERCENT = Number(MEME_GAME_META.winPercent) || 60;
+const MEME_WIN_THRESHOLD = MEME_MAX_POINTS * MEME_WIN_PERCENT / 100;
+const MEME_GAME_STATE = {status:'idle',remaining:MEME_TIME_LIMIT,endsAt:0,timerId:null};
 
 /* ---------- данные графиков ---------- */
 function activityCounts(personId = 'all'){
@@ -2798,7 +2844,7 @@ function renderHumor(){
       </div>
     </div>
   </details>` : '';
-  return `<section class="section humor-section" id="humor">
+  return `<section class="section humor-section" id="humor" data-game-state="idle">
     <div class="wrap">
       <div class="section-head">
         <div><span class="eyebrow"><span class="idx">04</span>юмор · игра</span><h2 class="display-title">Мемы <em>года</em></h2></div>
@@ -2809,12 +2855,32 @@ function renderHumor(){
           <span class="game-badge">${game.title || '100 к 1 · игра наоборот'}</span>
           <h3 class="game-question">Вопрос: «${game.question || 'Назовите мем 2026 года'}»</h3>
           <p class="game-rule">Ведущий читает вопрос — игроки называют мемы. Если ответ есть на табло, ведущий нажимает на его позицию и раскрывает ответ. Чем реже мем, тем дороже: <b>10 баллов</b> за самый популярный и <b>1000</b> за самый редкий. Позиции расставлены по числу упоминаний — от первого места к двадцатому.</p>
+          <p class="game-rule game-rule--timer">Нажми <b>«Старт»</b> — таймер пойдёт на <b>${MEME_TIME_LIMIT / 60} минут</b>. Игра завершается кнопкой <b>«Завершить игру»</b> или когда время выйдет. Победа — набрать <b>больше ${MEME_WIN_PERCENT}%</b> от максимума.</p>
+          <div class="game-goal-row">
+            <div class="game-goal-item"><span>Всего можно набрать</span><strong>${MEME_MAX_POINTS} баллов</strong></div>
+            <div class="game-goal-item"><span>Порог победы · ${MEME_WIN_PERCENT}% от максимума</span><strong>больше ${Math.floor(MEME_WIN_THRESHOLD)} баллов</strong></div>
+          </div>
+          <div class="game-progress" aria-hidden="true"><div class="game-progress-track"><i data-meme-progress></i><span class="game-progress-mark" style="left:${MEME_WIN_PERCENT}%">${MEME_WIN_PERCENT}%</span></div></div>
         </div>
-        <div class="game-hud" aria-live="polite">
+        <div class="game-hud">
+          <div class="game-hud-cell game-hud-cell--timer"><b data-meme-timer>${Math.floor(MEME_TIME_LIMIT / 60)}:${String(MEME_TIME_LIMIT % 60).padStart(2,'0')}</b><span>на таймере</span></div>
           <div class="game-hud-cell"><b data-meme-found>0</b><span>из ${items.length} открыто</span></div>
           <div class="game-hud-cell"><b data-meme-bank>0</b><span>баллов в банке</span></div>
-          <button type="button" class="game-reset" data-meme-reset>Сбросить игру</button>
+          <div class="game-hud-actions">
+            <button type="button" class="game-btn game-btn--start" data-meme-start>Старт</button>
+            <button type="button" class="game-btn game-btn--finish" data-meme-finish hidden>Завершить игру</button>
+            <button type="button" class="game-reset" data-meme-reset hidden>Сбросить игру</button>
+          </div>
         </div>
+      </div>
+      <div class="game-result" data-meme-result hidden role="status" aria-live="polite">
+        <div class="game-result-copy">
+          <span class="game-result-kicker" data-meme-result-kicker>Игра завершена</span>
+          <h3 class="game-result-title" data-meme-result-title></h3>
+          <p class="game-result-text" data-meme-result-text></p>
+          <p class="game-result-extra" data-meme-result-extra hidden></p>
+        </div>
+        <div class="game-result-score"><b data-meme-result-bank>0</b><span>из ${MEME_MAX_POINTS} баллов</span><em data-meme-result-percent>0%</em></div>
       </div>
       <div class="game-board" aria-label="Игровое табло: 20 мемов 2026 года">
         ${items.map((m,i) => {
@@ -3299,11 +3365,27 @@ activate(REPORT_MODE === 'manager' && SOLO_PERSON ? 'manager' : (VIEW_IDS.includ
 revealIn(app);
 
 document.addEventListener('click', e => {
+  const memeStart = e.target.closest('[data-meme-start]');
+  if (memeStart) {
+    e.preventDefault();
+    startMemeGame();
+    return;
+  }
+  const memeFinish = e.target.closest('[data-meme-finish]');
+  if (memeFinish) {
+    e.preventDefault();
+    finishMemeGame(false);
+    return;
+  }
   const memeReset = e.target.closest('[data-meme-reset]');
   if (memeReset) {
     e.preventDefault();
-    document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
-    updateMemeBank();
+    resetMemeGame();
+    return;
+  }
+  const memeSummary = e.target.closest('#humor details.game-slot > summary, #humor details.game-bonus > summary');
+  if (memeSummary && MEME_GAME_STATE.status !== 'running') {
+    e.preventDefault();
     return;
   }
   const photoTrigger = e.target.closest('[data-lightbox]');
@@ -3349,15 +3431,105 @@ document.addEventListener('click', e => {
   }
 });
 
-function updateMemeBank(){
+function memeBankData(){
   const slots = [...document.querySelectorAll('#humor details.game-slot')];
   const open = slots.filter(d => d.open);
   const bank = open.reduce((sum,d) => sum + Number(d.dataset.points || 0), 0);
+  const percent = MEME_MAX_POINTS ? bank / MEME_MAX_POINTS * 100 : 0;
+  return {slots,open,bank,percent};
+}
+function formatMemeClock(seconds){
+  const s = Math.max(0, Math.ceil(seconds));
+  return `${String(Math.floor(s / 60)).padStart(2,'0')}:${String(s % 60).padStart(2,'0')}`;
+}
+function updateMemeTimer(){
+  const el = document.querySelector('[data-meme-timer]');
+  if (el) el.textContent = formatMemeClock(MEME_GAME_STATE.remaining);
+}
+function updateMemeGameUI(){
+  const root = document.getElementById('humor');
+  if (!root) return;
+  root.dataset.gameState = MEME_GAME_STATE.status;
+  const start = root.querySelector('[data-meme-start]');
+  const finish = root.querySelector('[data-meme-finish]');
+  const reset = root.querySelector('[data-meme-reset]');
+  if (start) {
+    start.hidden = MEME_GAME_STATE.status === 'running';
+    start.textContent = MEME_GAME_STATE.status === 'finished' ? 'Играть ещё' : 'Старт';
+  }
+  if (finish) finish.hidden = MEME_GAME_STATE.status !== 'running';
+  if (reset) reset.hidden = MEME_GAME_STATE.status === 'idle';
+  updateMemeTimer();
+}
+function updateMemeBank(){
+  const {open,bank,percent} = memeBankData();
   const found = document.querySelector('[data-meme-found]');
   const bankEl = document.querySelector('[data-meme-bank]');
+  const progress = document.querySelector('[data-meme-progress]');
   if (found) found.textContent = open.length;
   if (bankEl) bankEl.textContent = bank;
+  if (progress) progress.style.width = `${Math.min(100,percent)}%`;
 }
+function resetMemeGame(){
+  if (MEME_GAME_STATE.timerId) { clearInterval(MEME_GAME_STATE.timerId); MEME_GAME_STATE.timerId = null; }
+  MEME_GAME_STATE.status = 'idle';
+  MEME_GAME_STATE.remaining = MEME_TIME_LIMIT;
+  MEME_GAME_STATE.endsAt = 0;
+  document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
+  const result = document.querySelector('[data-meme-result]');
+  if (result) { result.hidden = true; result.classList.remove('is-win','is-lose'); }
+  updateMemeBank();
+  updateMemeGameUI();
+}
+function tickMemeGame(){
+  if (MEME_GAME_STATE.status !== 'running') return;
+  MEME_GAME_STATE.remaining = Math.max(0, (MEME_GAME_STATE.endsAt - Date.now()) / 1000);
+  updateMemeTimer();
+  if (MEME_GAME_STATE.remaining <= 0) finishMemeGame(true);
+}
+function startMemeGame(){
+  if (!document.getElementById('humor')) return;
+  if (MEME_GAME_STATE.timerId) { clearInterval(MEME_GAME_STATE.timerId); MEME_GAME_STATE.timerId = null; }
+  document.querySelectorAll('#humor details').forEach(d => { d.open = false; });
+  const result = document.querySelector('[data-meme-result]');
+  if (result) { result.hidden = true; result.classList.remove('is-win','is-lose'); }
+  MEME_GAME_STATE.status = 'running';
+  MEME_GAME_STATE.remaining = MEME_TIME_LIMIT;
+  MEME_GAME_STATE.endsAt = Date.now() + MEME_TIME_LIMIT * 1000;
+  updateMemeBank();
+  updateMemeGameUI();
+  MEME_GAME_STATE.timerId = setInterval(tickMemeGame,250);
+}
+function finishMemeGame(auto){
+  if (MEME_GAME_STATE.status !== 'running') return;
+  if (MEME_GAME_STATE.timerId) { clearInterval(MEME_GAME_STATE.timerId); MEME_GAME_STATE.timerId = null; }
+  MEME_GAME_STATE.remaining = auto ? 0 : Math.max(0, (MEME_GAME_STATE.endsAt - Date.now()) / 1000);
+  MEME_GAME_STATE.status = 'finished';
+  const {open,bank,percent} = memeBankData();
+  const win = bank > MEME_WIN_THRESHOLD;
+  const result = document.querySelector('[data-meme-result]');
+  if (result) {
+    result.hidden = false;
+    result.classList.toggle('is-win',win);
+    result.classList.toggle('is-lose',!win);
+    result.querySelector('[data-meme-result-kicker]').textContent = `${auto ? 'Время вышло' : 'Игра завершена'} · открыто ${open.length} из ${memeBankData().slots.length}`;
+    result.querySelector('[data-meme-result-title]').textContent = win ? MEME_GAME_META.winTitle : MEME_GAME_META.loseTitle;
+    result.querySelector('[data-meme-result-text]').textContent = win ? MEME_GAME_META.winText : MEME_GAME_META.loseText;
+    const extra = result.querySelector('[data-meme-result-extra]');
+    const extraText = win ? (MEME_GAME_META.winExtra || '') : '';
+    extra.textContent = extraText;
+    extra.hidden = !extraText;
+    result.querySelector('[data-meme-result-bank]').textContent = bank;
+    result.querySelector('[data-meme-result-percent]').textContent = `${percent.toFixed(1).replace('.0','')}%`;
+  }
+  updateMemeBank();
+  updateMemeGameUI();
+  if (result && !result.hidden) {
+    requestAnimationFrame(() => result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+  }
+}
+updateMemeBank();
+updateMemeGameUI();
 document.addEventListener('toggle', e => {
   if (e.target && e.target.matches && e.target.matches('#humor details.game-slot')) updateMemeBank();
 }, true);
